@@ -7,14 +7,36 @@
   "launchApproved": false,
   "allowedCountries": [],
   "minimumAge": 18,
-  "rulesVersion": "draft-2026-11-28",
-  "privacyVersion": "draft-2026-11-28",
+  "rulesVersion": "draft-v2-2026-11-28",
+  "privacyVersion": "draft-v2-2026-11-28",
   "marketingVersion": "draft-2026-11-28",
   "endpoint": "",
   "turnstileSiteKey": "",
   "authPublishableKey": "",
-  "prize": { "package": "app-start", "referenceNOK": 29990, "approximateUSD": 3000, "cashAlternative": false },
-  "paths": { "nb": "/app-challenge", "en": "/en/app-challenge", "de": "/de/app-challenge" },
-  "categories": ["productivity", "community", "health", "education", "business", "other"],
-  "retention": { "unverifiedHours": 48, "afterDrawDays": 90, "rateLimitHours": 25 }
+  "prize": {
+    "package": "app-start",
+    "referenceNOK": 29990,
+    "approximateUSD": 3000,
+    "cashAlternative": false
+  },
+  "paths": {
+    "nb": "/app-challenge",
+    "en": "/en/app-challenge",
+    "de": "/de/app-challenge"
+  },
+  "categories": [
+    "productivity",
+    "community",
+    "health",
+    "education",
+    "business",
+    "other"
+  ],
+  "retention": {
+    "unverifiedHours": 48,
+    "afterDrawDays": 90,
+    "rateLimitHours": 25
+  },
+  "formVersion": 2,
+  "conceptsVersion": "draft-concepts-2026-11-28"
 }

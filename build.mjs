@@ -67,6 +67,12 @@ for (const [id, adresser] of Object.entries(RUTER)) {
 for (const s of oversatte) if (!RUTER[s.id] || RUTER[s.id][s.sprak] !== s.sti) throw new Error(`${s.sprak}-side ${s.sti} står ikke i ruter.mjs`);
 for (const k of Object.keys(TEKSTER)) if (!SPRAK[k]) throw new Error('Ukjent språk ' + k);
 sider.push(...lagChallengeSider(json('config/challenge.json'), priser));
+// Reviewed admin exports become static pages on the next approved build/deploy.
+const campaignDir=join(rot,'config/challenges');
+for(const file of readdirSync(campaignDir).filter(f=>f.endsWith('.json')).sort()) {
+ const exported=json('config/challenges/'+file), config=exported.config || exported;
+ sider.push(...lagChallengeSider(config,priser,false));
+}
 
 // Språkversjoner av samme side (hreflang) og hvilke sider som finnes på hvert språk (meny og bunntekst).
 const grupper = new Map();

@@ -7,7 +7,10 @@ import {test} from 'node:test';
 import {randomUUID,createHash} from 'node:crypto';
 import {verifyDraw} from '../backend/challenge/verify-draw.mjs';
 import {verifyAudit} from '../backend/challenge/verify-audit.mjs';
+import {answers} from './challenge-fixtures.mjs';
 import {createHandler} from '../backend/challenge/handler.mjs';
+import {draftCampaign,reviewedCopy} from '../backend/challenge/model.mjs';
+import {TEXT} from '../src/challenge/tekst.mjs';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const modulePath=process.env.PGLITE_MODULE;
 const pgModule=process.env.PG_MODULE;
@@ -46,7 +49,7 @@ test('isolated PostgreSQL: permissions, concurrent cap, duplicates, deadline, mo
  });
  await db.exec('set role service_role');
  const newEntry=async(i,extra={})=>{
-  const token=sha(`token-${i}`),p={emailKey:sha(`email-${i}`),emailCipher:'encrypted',ideaCipher:'encrypted',tokenCipher:'encrypted',country:'NO',locale:'nb',adult:true,onePerson:true,marketing:false,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion,tokenHash:token,turnstileHash:sha(`captcha-${i}`),...extra};
+  const token=sha(`token-${i}`),p={emailKey:sha(`email-${i}`),emailCipher:'encrypted',ideaCipher:'encrypted',tokenCipher:'encrypted',country:'NO',locale:'nb',adult:true,onePerson:true,marketing:false,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion,tokenHash:token,turnstileHash:sha(`captcha-${i}`),...extra};
   const r=await rpc('submit',p);return {...r,tokenHash:token};
  };
  const moderate=(id,extra={})=>rpc('moderate',{...admin,id,decision:'approved',category:'other',reason:'Eligibility reviewed',eligibilityChecked:true,...extra});
@@ -115,7 +118,7 @@ test('isolated PostgreSQL: permissions, concurrent cap, duplicates, deadline, mo
   await db.exec('reset role');
   await db.query('insert into vortex_challenge_private.campaigns(id,config,opened) values($1,$2,true)',['parallel-submit',configTest]);
   await db.exec('set role service_role');
-  const p={campaign:'parallel-submit',emailKey:sha('one-person'),emailCipher:'encrypted',ideaCipher:'encrypted',tokenCipher:'encrypted',country:'NO',locale:'nb',adult:true,onePerson:true,marketing:false,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion};
+  const p={campaign:'parallel-submit',emailKey:sha('one-person'),emailCipher:'encrypted',ideaCipher:'encrypted',tokenCipher:'encrypted',country:'NO',locale:'nb',adult:true,onePerson:true,marketing:false,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion};
   const results=await Promise.all(Array.from({length:20},(_,i)=>concurrent('submit',{...p,turnstileHash:sha(`parallel-captcha-${i}`),tokenHash:sha(`parallel-token-${i}`)})));
   assert.equal(results.filter(x=>x.created).length,1);assert.equal((await rpc('status',{campaign:'parallel-submit'})).count,0);
   const replays=await Promise.allSettled(Array.from({length:12},(_,i)=>concurrent('submit',{...p,emailKey:sha(`different-${i}`),turnstileHash:sha('one-replayed-token'),tokenHash:sha(`replay-token-${i}`)})));
@@ -168,20 +171,64 @@ test('isolated PostgreSQL: permissions, concurrent cap, duplicates, deadline, mo
    const r=await handler(new Request(env.CHALLENGE_ORIGIN,{method:'POST',headers:{Origin:env.CHALLENGE_ORIGIN,'Content-Type':'application/json','x-real-ip':'192.0.2.10',...(isAdmin?{Authorization:bearer}:{})},body:JSON.stringify({action,campaign:httpCampaign,...p})}));
    const b=await r.json();assert.equal(r.status,200,JSON.stringify(b));return b;
   };
-  assert.deepEqual(await call('submit',{email:'synthetic@example.com',idea:'A private idea for a local integration test.',locale:'en',country:'NO',adult:true,onePerson:true,rulesAccepted:true,marketing:true,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion,turnstile:'test-real-db-token'}),{ok:true,message:'check_email'});
+  assert.deepEqual(await call('submit',{email:'synthetic@example.com',idea:answers.idea,answers,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,locale:'en',country:'NO',adult:true,onePerson:true,rulesAccepted:true,marketing:true,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion,turnstile:'test-real-db-token'}),{ok:true,message:'check_email'});
   const e=(await db.query('select * from vortex_challenge_private.entries where campaign=$1',[httpCampaign])).rows[0];
   assert.equal(e.mail_sent_at,null);assert.equal(e.email_cipher.includes('synthetic'),false);
   mailFailure=false;assert.equal((await call('retry_mail',{},true)).sent,1);
   const token=sentBody.html.match(/#token=([a-f0-9]{64})/)[1];
   assert.equal((await call('status')).count,0);assert.equal((await call('verify',{token})).ok,true);
   assert.equal((await call('status')).count,0);
-  const detail=await call('detail',{id:e.id},true);assert.equal(detail.email,'synthetic@example.com');assert.equal(detail.idea,'A private idea for a local integration test.');
+  const detail=await call('detail',{id:e.id},true);assert.equal(detail.email,'synthetic@example.com');assert.equal(detail.idea,answers.idea);assert.deepEqual(detail.answers,answers);
+  await call('assess',{id:e.id,revision:0,groupId:null,humanBenefit:null,commercialPotential:null,feasibility:3,heartStage:'none',innovationStage:'none',notes:'General technical note',agreementRef:'',premiumPromise:false},true);
+  assert.equal((await call('detail',{id:e.id},true)).assessment.notes,'General technical note');
+  assert.equal((await call('status')).count,0);
+
   await call('moderate',{id:e.id,decision:'approved',category:'education',reason:'Eligibility reviewed',eligibilityChecked:true},true);
   assert.equal((await call('status')).count,1);
   await call('unsubscribe',{token});assert.equal((await call('status')).count,1);
   assert.equal((await db.query('select marketing from vortex_challenge_private.entries where id=$1',[e.id])).rows[0].marketing,false);
   await call('withdraw',{token});assert.equal((await call('status')).count,0);
   const removed=(await db.query('select email_cipher,idea_cipher from vortex_challenge_private.entries where id=$1',[e.id])).rows[0];assert.deepEqual(removed,{email_cipher:'',idea_cipher:''});
+ });
+ await t.test('assessment and groups never change the counter or frozen draw; optional consent and premium agreement are enforced',async()=>{
+  const cc='concepts-test';
+  await db.exec('reset role');await db.query('insert into vortex_challenge_private.campaigns(id,config,opened) values($1,$2,true)',[cc,configTest]);await db.exec('set role service_role');
+  const first=await newEntry(3000,{campaign:cc,concepts:{heart:true,innovation:true}}),second=await newEntry(3001,{campaign:cc});
+  for(const e of [first,second]) {await rpc('verify',{campaign:cc,tokenHash:e.tokenHash});await rpc('moderate',{...admin,campaign:cc,id:e.id,decision:'approved',category:'other',reason:'Eligibility checked separately',eligibilityChecked:true});}
+  const group=await rpc('create_group',{...admin,campaign:cc,label:'General community ideas'});
+  const review={...admin,campaign:cc,id:first.id,revision:0,groupId:group.id,humanBenefit:5,commercialPotential:0,feasibility:3,notesCipher:'encrypted-notes',heartStage:'consider',innovationStage:'none',agreementRef:'',premiumPromise:false};
+  await rpc('assess',review);assert.equal((await rpc('status',{campaign:cc})).count,2);
+  await assert.rejects(rpc('assess',review),/conflict/);
+  await assert.rejects(rpc('assess',{...review,id:second.id}),/consent_required/);
+  await rpc('assess',{...review,id:second.id,humanBenefit:null,commercialPotential:null,heartStage:'none'});
+  assert.equal((await rpc('list',{...admin,campaign:cc,groupId:group.id})).entries.length,2);
+  await assert.rejects(rpc('assess',{...review,revision:1,innovationStage:'agreed'}),/agreement_required/);
+  await rpc('assess',{...review,revision:1,innovationStage:'agreed',agreementRef:'separate-contract-001',premiumPromise:true});
+  // Close this test campaign without modifying the draw implementation.
+  await db.exec('reset role');await db.query("update vortex_challenge_private.campaigns set closed_at=clock_timestamp(),closed_reason='deadline' where id=$1",[cc]);await db.exec('set role service_role');
+  const frozen=await rpc('prepare_draw',{...admin,campaign:cc,reviewComplete:true,seed:sha('independent-seed')});assert.equal(frozen.ids.length,2);
+  await rpc('assess',{...review,revision:2,humanBenefit:0,commercialPotential:5,innovationStage:'agreed',agreementRef:'separate-contract-001',premiumPromise:true});
+  const unchanged=await rpc('draw_record',{...admin,campaign:cc});assert.deepEqual(unchanged.ids,frozen.ids);assert.equal(unchanged.snapshotHash,frozen.snapshotHash);assert.equal((await rpc('status',{campaign:cc})).count,2);
+  const result=await rpc('reveal_draw',{...admin,campaign:cc});assert.equal(verifyDraw(result).entries,2);
+  await rpc('withdraw_extras',{campaign:cc,tokenHash:first.tokenHash});assert.equal((await rpc('status',{campaign:cc})).count,2);
+  const stored=(await db.query('select human_benefit,commercial_potential,notes_cipher from vortex_challenge_private.assessments where campaign=$1 and entry_id=$2',[cc,first.id])).rows[0];assert.deepEqual(stored,{human_benefit:null,commercial_potential:null,notes_cipher:''});
+  await assert.rejects(rpc('assess',{...review,revision:4}),/consent_required/);
+  const otherGroup=await rpc('create_group',{...admin,campaign,label:'Another campaign group'});
+  await assert.rejects(rpc('assess',{...review,id:second.id,revision:1,groupId:otherGroup.id,humanBenefit:null,commercialPotential:null,heartStage:'none'}),/foreign key/);
+ });
+ await t.test('admin creates an isolated closed campaign, reviews copy and exports; cannot reopen or modify a running campaign',async()=>{
+  const draft=draftCampaign(configTest,{id:'next-challenge',name:'Next Challenge',target:1000,closesAt:'2027-12-31T23:59:59+01:00'});
+  assert.equal((await rpc('create_campaign',{...admin,config:draft})).opened,false);
+  assert.equal((await rpc('status',{campaign:draft.id})).open,false);
+  await assert.rejects(rpc('submit',{campaign:draft.id}),/invalid|closed/);
+  const copy=reviewedCopy(Object.fromEntries(Object.entries(TEXT).map(([l,t])=>[l,Object.fromEntries(['title','lead','cutoff','scope','costs','adult','ruleParagraphs','privacyParagraphs'].map(k=>[k,t[k]]))])));
+  await rpc('save_campaign_copy',{...admin,campaign:draft.id,copy,revision:0});
+  const exported=await rpc('campaign_config',{...admin,campaign:draft.id});assert.equal(exported.revision,1);await assert.rejects(rpc('save_campaign_copy',{...admin,campaign:draft.id,copy,revision:0}),/conflict/);assert.equal(exported.config.copyReviewed,true);assert.equal(exported.config.launchApproved,false);assert.equal(exported.config.target,1000);assert.deepEqual(exported.config.allowedCountries,[]);
+  assert.ok((await rpc('campaigns',admin)).campaigns.some(c=>c.id===draft.id));
+  await assert.rejects(rpc('save_campaign_copy',{...admin,copy}),/draft_only/);
+  await assert.rejects(rpc('create_campaign',{...admin,config:draft}),/already_exists/);
+  await assert.rejects(rpc('create_campaign',{...admin,aal:'aal1',config:{...draft,id:'forbidden-clone'}}),/forbidden/);
+  const noLaunch={...draft,id:'cannot-open',launchApproved:true};await assert.rejects(rpc('create_campaign',{...admin,config:noLaunch}),/invalid/);
  });
  await db.close();
 });

@@ -60,7 +60,7 @@
   if(!form.reportValidity() || !turnstileToken) {say(T.captcha);return;}
   const f=new FormData(form);busy=true;form.querySelector('button[type=submit]').disabled=true;
   try {
-   await call('submit',{email:f.get('email'),idea:f.get('idea'),country:f.get('country'),locale:c.locale,adult:f.has('adult'),onePerson:f.has('onePerson'),rulesAccepted:f.has('rulesAccepted'),marketing:f.has('marketing'),website:f.get('website'),turnstile:turnstileToken,rulesVersion:c.rulesVersion,privacyVersion:c.privacyVersion,marketingVersion:c.marketingVersion});
+   await call('submit',{email:f.get('email'),idea:f.get('idea'),country:f.get('country'),locale:c.locale,adult:f.has('adult'),onePerson:f.has('onePerson'),rulesAccepted:f.has('rulesAccepted'),marketing:f.has('marketing'),answers:Object.fromEntries(['idea','problem','audience','frequency','improvement','alternatives'].map(k=>[k,f.get(k)])),concepts:{heart:f.has('heart'),innovation:f.has('innovation')},conceptsVersion:c.conceptsVersion,website:f.get('website'),turnstile:turnstileToken,rulesVersion:c.rulesVersion,privacyVersion:c.privacyVersion,marketingVersion:c.marketingVersion});
    form.reset();form.hidden=true;say(T.checkEmail);
    // Only a fixed event name and locale; no email, idea or entry identifier.
    window.vlStatistikk?.('challenge_submission_requested',{sidesprak:c.locale});

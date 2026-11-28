@@ -1,0 +1,1 @@
+export const answers={idea:'An app to organize community events privately.',problem:'Finding accessible community activities is difficult.',audience:'People looking for local activities.',frequency:'weekly',improvement:'Make it easier to find and arrange shared activities.',alternatives:'Existing calendars do not combine the relevant local information.'};

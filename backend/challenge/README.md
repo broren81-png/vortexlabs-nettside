@@ -37,7 +37,7 @@ in the database always come from the campaign row.
 * `schema.sql` is a **review candidate**, not an applied migration. Apply only
   to an approved isolated test database first. The production project is shared
   with HentBilen; do not apply it there without separate explicit approval.
-* Seven private tables have RLS enabled with no public policies. Browser roles
+* Nine private tables have RLS enabled with no public policies. Browser roles
   have neither private-schema access nor permission to execute the public RPC.
   Only the backend service role can call it, using SECURITY INVOKER. The narrow
   `auth.sessions(id,user_id)` read grant supports live session revocation checks.
@@ -186,7 +186,7 @@ RLS configuration and platform delivery must additionally be tested end-to-end.
    secrets from `env.example`, an approved sender, trusted IP handling and a
    dedicated Turnstile widget. Do not repurpose the active contact form's keys.
 5. Deploy a separate function with `verify_jwt=false` only in that approved
-   environment. Public actions require Turnstile/quotas; admin actions verify
+   environment. Submissions require Turnstile and public actions use quotas; admin actions verify
    their own bearer token. Do not change existing functions or global Auth settings.
 6. Test live mail delivery, replay and spoofed IP headers, proxy behavior, user
    sign-out and role revocation, all browser flows, retention, realistic load and

@@ -4,9 +4,10 @@ import {readFileSync} from 'node:fs';
 import {createHandler} from '../backend/challenge/handler.mjs';
 import {cipher,sha,identityEmail} from '../backend/challenge/crypto.mjs';
 import {createAdminAuth} from '../assets/challenge-auth.mjs';
+import {answers} from './challenge-fixtures.mjs';
 const config=JSON.parse(readFileSync('config/challenge.json','utf8'));
 const env={SUPABASE_URL:'https://test.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-service-key',CHALLENGE_AUTH_PUBLIC_KEY:'test-public-key',CHALLENGE_HMAC_KEY:'test-hmac-key-not-for-production',CHALLENGE_ENCRYPTION_KEY:Buffer.alloc(32,7).toString('base64'),CHALLENGE_ORIGIN:'https://vortexlabs.no',CHALLENGE_TURNSTILE_SECRET:'test-turnstile',CHALLENGE_RESEND_KEY:'test-resend',CHALLENGE_FROM:'test@example.com',CHALLENGE_CONTROLLER_EMAIL:'controller@example.com'};
-const input={action:'submit',campaign:config.id,email:'Person@example.com',idea:'An app to organize community events privately.',country:'NO',locale:'en',adult:true,onePerson:true,rulesAccepted:true,marketing:false,website:'',turnstile:'one-time-token',rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion};
+const input={action:'submit',campaign:config.id,email:'Person@example.com',idea:answers.idea,answers,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,country:'NO',locale:'en',adult:true,onePerson:true,rulesAccepted:true,marketing:false,website:'',turnstile:'one-time-token',rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion};
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json'}});
 const fixture=(options={})=>{
  const calls=[];
@@ -32,7 +33,7 @@ test('server validates captcha and encrypts private content; response and email 
  const f=fixture(),r=await f.request();assert.equal(r.status,200);assert.deepEqual(await r.json(),{ok:true,message:'check_email'});
  const submitted=f.calls.find(x=>x.body.p_action==='submit').body.p;
  const crypt=await cipher(env.CHALLENGE_ENCRYPTION_KEY);
- assert.equal(await crypt.open(submitted.ideaCipher,`${config.id}:idea`),input.idea);
+ assert.deepEqual(JSON.parse(await crypt.open(submitted.ideaCipher,`${config.id}:idea`)),{version:2,answers});
  assert.equal(await crypt.open(submitted.emailCipher,`${config.id}:email`),'person@example.com');
  assert.equal(submitted.marketing,false);assert.equal(submitted.emailKey.length,64);
  assert.equal(JSON.stringify(submitted).includes(input.idea),false);assert.equal(JSON.stringify(submitted).includes('person@example.com'),false);
@@ -51,7 +52,7 @@ for(const [name,patch] of Object.entries({wrong_host:{hostname:'evil.example'},w
   const f=fixture({captcha:patch}),r=await f.request();assert.equal(r.status,400);assert.equal(f.calls.some(x=>x.body.p_action==='submit' || x.url.includes('api.resend.com')),false);
  });
 }
-for(const [name,patch] of Object.entries({marketing_required_type:{marketing:undefined},no_adult:{adult:false},no_unique:{onePerson:false},no_rules:{rulesAccepted:false},wrong_rules:{rulesVersion:'old'},bad_country:{country:'US'},bad_locale:{locale:'fr'},short_idea:{idea:'tiny'},bad_email:{email:'not email'},trap:{website:'spam'},missing_captcha:{turnstile:''}})) {
+for(const [name,patch] of Object.entries({marketing_required_type:{marketing:undefined},no_adult:{adult:false},no_unique:{onePerson:false},no_rules:{rulesAccepted:false},wrong_rules:{rulesVersion:'old'},bad_country:{country:'US'},bad_locale:{locale:'fr'},short_idea:{answers:{...answers,idea:'tiny'}},bad_email:{email:'not email'},trap:{website:'spam'},missing_captcha:{turnstile:''}})) {
  test(`invalid ${name} rejected before persistence`,async()=>{
   const f=fixture(),r=await f.request({...input,...patch});assert.equal(r.status,400);assert.equal(f.calls.some(x=>x.body.p_action==='submit'),false);
  });
@@ -60,7 +61,7 @@ test('closed, limited, untrusted origin and oversized requests fail closed',asyn
  const closed=fixture({status:{open:false}});assert.equal((await closed.request()).status,400);assert.equal(closed.calls.some(x=>x.url.includes('siteverify')),false);
  assert.equal((await fixture({rate:false}).request()).status,429);
  const f=fixture();assert.equal((await f.request(input,{Origin:'https://evil.example'})).status,403);assert.equal(f.calls.length,0);
- assert.equal((await f.request({...input,idea:'x'.repeat(20000)})).status,413);
+ assert.equal((await f.request({...input,idea:'x'.repeat(200000)})).status,413);
  assert.equal((await fixture().request(input,{'x-real-ip':''})).status,503);
 });
 test('duplicates do not send email or disclose entry existence; failed delivery remains in outbox',async()=>{
@@ -100,4 +101,25 @@ test('a late login response cannot restore credentials after logout',async()=>{
   await new Promise(r=>{release=r;});return json({access_token:'late',user:{factors:[{id:'factor',factor_type:'totp',status:'verified'}]}});
  });
  const pending=auth.signIn('admin@example.com','password');await auth.signOut();release();await assert.rejects(pending,/Økten er avsluttet/);await assert.rejects(auth.verify('123456'),/gyldig tofaktorkode/);
+});
+test('optional concept choices are explicit, versioned, independent from marketing, and discard unknown personal fields',async()=>{
+ const f=fixture();assert.equal((await f.request({...input,concepts:{heart:true,innovation:true,unexpected:'discard-me'},marketing:false})).status,200);
+ const p=f.calls.find(x=>x.body.p_action==='submit').body.p;
+ assert.deepEqual(p.concepts,{heart:true,innovation:true});assert.equal(p.conceptsVersion,config.conceptsVersion);assert.equal(p.marketing,false);assert.equal(JSON.stringify(p).includes('discard-me'),false);
+ for(const patch of [{concepts:undefined},{concepts:{heart:'yes',innovation:false}},{conceptsVersion:'old'},{answers:{...answers,problem:''}},{answers:{...answers,frequency:'minute'}}]) {
+  const bad=fixture();assert.equal((await bad.request({...input,...patch})).status,400);assert.equal(bad.calls.some(x=>x.body.p_action==='submit'),false);
+ }
+});
+test('legacy campaigns still read/write their original idea format without retroactive optional consent',async()=>{
+ const f=fixture({config:{formVersion:1}});assert.equal((await f.request({...input,answers:undefined,concepts:{heart:true,innovation:true}})).status,200);
+ const p=f.calls.find(x=>x.body.p_action==='submit').body.p;assert.deepEqual(p.concepts,{heart:false,innovation:false});
+ assert.equal(await (await cipher(env.CHALLENGE_ENCRYPTION_KEY)).open(p.ideaCipher,`${config.id}:idea`),input.idea);
+});
+test('assessment inputs are bounded, encrypted and require administrator authentication; caller cannot override actor',async()=>{
+ const body={action:'assess',campaign:config.id,id:'00000000-0000-0000-0000-000000000001',revision:0,groupId:null,humanBenefit:5,commercialPotential:2,feasibility:3,heartStage:'consider',innovationStage:'none',notes:'Internal note without personal information',agreementRef:'',premiumPromise:false,actor:'attacker'};
+ const bearer='Bearer h.'+Buffer.from(JSON.stringify({sub:'00000000-0000-0000-0000-000000000002',aal:'aal2',session_id:'00000000-0000-0000-0000-000000000003',exp:Math.floor(Date.now()/1000)+60})).toString('base64url')+'.s';
+ assert.equal((await fixture().request(body)).status,403);
+ const f=fixture();assert.equal((await f.request(body,{Authorization:bearer})).status,200);
+ const p=f.calls.find(x=>x.body.p_action==='assess').body.p;assert.notEqual(p.actor,'attacker');assert.equal(p.notes,undefined);assert.equal(await (await cipher(env.CHALLENGE_ENCRYPTION_KEY)).open(p.notesCipher,`${config.id}:${body.id}:assessment`),body.notes);
+ for(const patch of [{humanBenefit:6},{revision:-1},{groupId:'bad-id'},{heartStage:'winner'},{notes:'x'.repeat(1001)}]) assert.equal((await fixture().request({...body,...patch},{Authorization:bearer})).status,400);
 });

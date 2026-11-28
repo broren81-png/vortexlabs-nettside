@@ -8,6 +8,7 @@ grant usage on schema vortex_challenge_private to service_role;
 create table vortex_challenge_private.campaigns (
  id text primary key,
  config jsonb not null,
+ revision integer not null default 0,
  opened boolean not null default false,
  closed_at timestamptz,
  closed_reason text,
@@ -33,6 +34,8 @@ create table vortex_challenge_private.entries (
  rules_version text not null, privacy_version text not null,
  marketing_version text not null, marketing boolean not null default false,
  marketing_withdrawn_at timestamptz,
+ concepts jsonb not null default '{"heart":false,"innovation":false}',
+ concepts_version text,
  created_at timestamptz not null default clock_timestamp(),
  token_hash text not null unique check(length(token_hash)=64),
  token_expires timestamptz not null,
@@ -40,6 +43,7 @@ create table vortex_challenge_private.entries (
  status text not null default 'pending' check(status in ('pending','approved','rejected','withdrawn')),
  category text,
  moderated_at timestamptz,
+ unique(campaign,id),
  unique(campaign,email_key)
 );
 create index challenge_entries_queue on vortex_challenge_private.entries(campaign,status,verified_at);
@@ -63,6 +67,29 @@ create table vortex_challenge_private.draws (
  winner uuid, revealed_at timestamptz, revealed_by uuid,
  algorithm text not null default 'sha256-min-v1'
 );
+
+-- Assessments are deliberately separate from participant eligibility and draw data.
+create table vortex_challenge_private.idea_groups (
+ id uuid primary key default gen_random_uuid(), campaign text not null references vortex_challenge_private.campaigns(id),
+ label text not null check(length(label) between 3 and 80), unique(campaign,id), unique(campaign,label)
+);
+create table vortex_challenge_private.assessments (
+ campaign text not null, entry_id uuid not null, group_id uuid,
+ human_benefit integer check(human_benefit between 0 and 5),
+ commercial_potential integer check(commercial_potential between 0 and 5),
+ feasibility integer check(feasibility between 0 and 5), notes_cipher text not null default '',
+ heart_stage text not null default 'none' check(heart_stage in ('none','consider','contacted','agreed')),
+ innovation_stage text not null default 'none' check(innovation_stage in ('none','consider','contacted','agreed')),
+ agreement_ref text not null default '', premium_promise boolean not null default false,
+ revision integer not null default 1, updated_at timestamptz not null default clock_timestamp(), updated_by uuid not null,
+ primary key(campaign,entry_id),
+ foreign key(campaign,entry_id) references vortex_challenge_private.entries(campaign,id) on delete cascade,
+ foreign key(campaign,group_id) references vortex_challenge_private.idea_groups(campaign,id),
+ check((heart_stage <> 'agreed' and innovation_stage <> 'agreed') or length(agreement_ref)>=3),
+ check(innovation_stage <> 'agreed' or premium_promise)
+);
+alter table vortex_challenge_private.idea_groups enable row level security;
+alter table vortex_challenge_private.assessments enable row level security;
 
 -- RLS denies all browser roles. Backend service role bypass is intentional;
 -- no service key or private data is ever delivered to public pages.
@@ -114,7 +141,7 @@ declare
  c vortex_challenge_private.campaigns; e vortex_challenge_private.entries;
  d vortex_challenge_private.draws; n integer; t timestamptz; deadline timestamptz;
  uid uuid; sid uuid; eid uuid; result jsonb; ids uuid[]; seed text;
- b text; hits integer; cap integer; flag boolean;
+ b text; hits integer; cap integer; flag boolean; assessment vortex_challenge_private.assessments;
 begin
  if current_user <> 'service_role' then raise exception 'forbidden'; end if;
  if p_action='rate' then
@@ -146,6 +173,8 @@ begin
    return jsonb_build_object('ok',true);
  end if;
  if p_action='submit' then
+   if (c.config->>'formVersion')::int=2 and (p->>'conceptsVersion' is distinct from c.config->>'conceptsVersion'
+    or jsonb_typeof(p->'concepts'->'heart') is distinct from 'boolean' or jsonb_typeof(p->'concepts'->'innovation') is distinct from 'boolean') then raise exception 'invalid'; end if;
    if not c.opened or c.closed_at is not null or n>=cap then raise exception 'closed'; end if;
    if not (c.config->'allowedCountries' ? (p->>'country')) or p->>'rulesVersion'<>c.config->>'rulesVersion'
      or p->>'privacyVersion'<>c.config->>'privacyVersion' or p->>'marketingVersion'<>c.config->>'marketingVersion'
@@ -154,23 +183,30 @@ begin
    if not found then raise exception 'captcha_replay'; end if;
    -- Generic duplicate result never reveals whether an email has entered.
    insert into vortex_challenge_private.entries(campaign,email_key,email_cipher,idea_cipher,token_cipher,country,locale,created_at,
-     rules_version,privacy_version,marketing_version,marketing,token_hash,token_expires)
+     rules_version,privacy_version,marketing_version,marketing,concepts,concepts_version,token_hash,token_expires)
    values(c.id,p->>'emailKey',p->>'emailCipher',p->>'ideaCipher',p->>'tokenCipher',p->>'country',p->>'locale',t,
-     p->>'rulesVersion',p->>'privacyVersion',p->>'marketingVersion',(p->>'marketing')::boolean,p->>'tokenHash',
+     p->>'rulesVersion',p->>'privacyVersion',p->>'marketingVersion',(p->>'marketing')::boolean,coalesce(p->'concepts','{"heart":false,"innovation":false}'::jsonb),p->>'conceptsVersion',p->>'tokenHash',
      least(t+interval '48 hours',deadline)) on conflict(campaign,email_key) do nothing returning id into eid;
    if eid is not null then
-     perform vortex_challenge_private.log_event(c.id,null,'submitted',eid,jsonb_build_object('rulesVersion',p->>'rulesVersion','privacyVersion',p->>'privacyVersion','marketingVersion',p->>'marketingVersion','marketing',(p->>'marketing')::boolean));
+     perform vortex_challenge_private.log_event(c.id,null,'submitted',eid,jsonb_build_object('rulesVersion',p->>'rulesVersion','privacyVersion',p->>'privacyVersion','marketingVersion',p->>'marketingVersion','marketing',(p->>'marketing')::boolean,'concepts',p->'concepts','conceptsVersion',p->>'conceptsVersion'));
    end if;
    return jsonb_build_object('created',eid is not null,'id',eid);
  end if;
- if p_action in ('verify','withdraw','unsubscribe') then
+ if p_action in ('verify','withdraw','unsubscribe','withdraw_extras') then
    select * into e from vortex_challenge_private.entries where campaign=c.id and token_hash=p->>'tokenHash' for update;
    if not found then return jsonb_build_object('ok',false); end if;
-   if p_action='unsubscribe' then
+   if p_action='withdraw_extras' then
+     update vortex_challenge_private.entries set concepts='{"heart":false,"innovation":false}' where id=e.id;
+     update vortex_challenge_private.assessments set human_benefit=null,commercial_potential=null,notes_cipher='',
+       heart_stage=case when heart_stage='agreed' then 'agreed' else 'none' end,
+       innovation_stage=case when innovation_stage='agreed' then 'agreed' else 'none' end,revision=revision+1,updated_at=t
+       where campaign=c.id and entry_id=e.id;
+   elsif p_action='unsubscribe' then
      update vortex_challenge_private.entries set marketing=false,marketing_withdrawn_at=t where id=e.id;
    elsif p_action='withdraw' then
      if exists(select 1 from vortex_challenge_private.draws where campaign=c.id) then raise exception 'frozen_contact_controller'; end if;
-     update vortex_challenge_private.entries set status='withdrawn',email_cipher='',idea_cipher='',token_cipher='',marketing=false where id=e.id;
+     update vortex_challenge_private.entries set status='withdrawn',email_cipher='',idea_cipher='',token_cipher='',marketing=false,concepts='{"heart":false,"innovation":false}' where id=e.id;
+     delete from vortex_challenge_private.assessments where campaign=c.id and entry_id=e.id;
    else
      if e.verified_at is not null then return jsonb_build_object('ok',true); end if;
      if e.token_expires<=t or c.closed_at is not null or not c.opened or e.status<>'pending' then return jsonb_build_object('ok',false); end if;
@@ -184,7 +220,52 @@ begin
  uid := (p->>'actor')::uuid; sid := (p->>'session')::uuid;
  if p->>'aal'<>'aal2' or not exists(select 1 from vortex_challenge_private.admins where user_id=uid and enabled)
    or not exists(select 1 from auth.sessions where id=sid and user_id=uid) then raise exception 'forbidden'; end if;
- if p_action='maintenance' then
+ if p_action='campaigns' then
+   select coalesce(jsonb_agg(jsonb_build_object('id',id,'name',config->>'name','opened',opened,'copyReviewed',config->'copyReviewed') order by created_at),'[]') into result from vortex_challenge_private.campaigns;
+   perform vortex_challenge_private.log_event(c.id,uid,'campaigns_read',null);
+   return jsonb_build_object('campaigns',result);
+ elsif p_action='campaign_config' then
+   perform vortex_challenge_private.log_event(c.id,uid,'config_export',null);
+   return jsonb_build_object('config',c.config,'revision',c.revision);
+ elsif p_action='create_campaign' then
+   if not (p->'config'->>'id' ~ '^[a-z0-9-]{3,80}$') or p->'config'->>'launchApproved' is distinct from 'false'
+      or jsonb_array_length(p->'config'->'allowedCountries')<>0 then raise exception 'invalid'; end if;
+   insert into vortex_challenge_private.campaigns(id,config,opened) values(p->'config'->>'id',p->'config',false) on conflict do nothing;
+   if not found then raise exception 'already_exists'; end if;
+   perform vortex_challenge_private.log_event(p->'config'->>'id',uid,'draft_created',null,jsonb_build_object('template',c.id,'configHash',encode(sha256(convert_to((p->'config')::text,'UTF8')),'hex')));
+   perform vortex_challenge_private.log_event(c.id,uid,'draft_cloned',null,jsonb_build_object('draft',p->'config'->>'id'));
+   return jsonb_build_object('id',p->'config'->>'id','opened',false);
+ elsif p_action='save_campaign_copy' then
+   if c.opened or exists(select 1 from vortex_challenge_private.entries where campaign=c.id) then raise exception 'draft_only'; end if;
+   if (p->>'revision')::int is distinct from c.revision then raise exception 'conflict'; end if;
+   if not (p->'copy' ?& array['nb','en','de']) then raise exception 'invalid'; end if;
+   update vortex_challenge_private.campaigns set config=jsonb_set(jsonb_set(config,'{copy}',p->'copy'),'{copyReviewed}','true'::jsonb),revision=revision+1 where id=c.id;
+   perform vortex_challenge_private.log_event(c.id,uid,'draft_copy_saved',null,jsonb_build_object('revision',c.revision+1,'copyHash',encode(sha256(convert_to((p->'copy')::text,'UTF8')),'hex')));
+   return jsonb_build_object('ok',true,'revision',c.revision+1);
+ elsif p_action='groups' then
+   select coalesce(jsonb_agg(jsonb_build_object('id',g.id,'label',g.label,'members',(select count(*) from vortex_challenge_private.assessments a where a.campaign=c.id and a.group_id=g.id)) order by g.label),'[]') into result from vortex_challenge_private.idea_groups g where g.campaign=c.id;
+   return jsonb_build_object('groups',result);
+ elsif p_action='create_group' then
+   if length(trim(p->>'label')) not between 3 and 80 then raise exception 'invalid'; end if;
+   insert into vortex_challenge_private.idea_groups(campaign,label) values(c.id,trim(p->>'label')) on conflict(campaign,label) do update set label=excluded.label returning id into eid;
+   perform vortex_challenge_private.log_event(c.id,uid,'group_created',eid);
+   return jsonb_build_object('id',eid);
+ elsif p_action='assess' then
+   select * into e from vortex_challenge_private.entries where campaign=c.id and id=(p->>'id')::uuid;
+   if not found or e.status in ('withdrawn','rejected') or e.verified_at is null then raise exception 'invalid'; end if;
+   if ((p->>'humanBenefit' is not null or p->>'heartStage'<>'none') and e.concepts->>'heart'<>'true')
+      or ((p->>'commercialPotential' is not null or p->>'innovationStage'<>'none' or p->>'premiumPromise'='true') and e.concepts->>'innovation'<>'true') then raise exception 'consent_required'; end if;
+   if (p->>'heartStage'='agreed' or p->>'innovationStage'='agreed') and length(trim(p->>'agreementRef'))<3 then raise exception 'agreement_required'; end if;
+   if p->>'innovationStage'='agreed' and p->>'premiumPromise'<>'true' then raise exception 'agreement_required'; end if;
+   if (p->>'heartStage' in ('contacted','agreed') or p->>'innovationStage' in ('contacted','agreed')) and e.status<>'approved' then raise exception 'closed_or_ineligible'; end if;
+   select * into assessment from vortex_challenge_private.assessments where campaign=c.id and entry_id=e.id for update;
+   if coalesce(assessment.revision,0)<>(p->>'revision')::int then raise exception 'conflict'; end if;
+   insert into vortex_challenge_private.assessments(campaign,entry_id,group_id,human_benefit,commercial_potential,feasibility,notes_cipher,heart_stage,innovation_stage,agreement_ref,premium_promise,updated_by)
+   values(c.id,e.id,(p->>'groupId')::uuid,(p->>'humanBenefit')::int,(p->>'commercialPotential')::int,(p->>'feasibility')::int,coalesce(p->>'notesCipher',''),p->>'heartStage',p->>'innovationStage',coalesce(p->>'agreementRef',''),(p->>'premiumPromise')::boolean,uid)
+   on conflict(campaign,entry_id) do update set group_id=excluded.group_id,human_benefit=excluded.human_benefit,commercial_potential=excluded.commercial_potential,feasibility=excluded.feasibility,notes_cipher=excluded.notes_cipher,heart_stage=excluded.heart_stage,innovation_stage=excluded.innovation_stage,agreement_ref=excluded.agreement_ref,premium_promise=excluded.premium_promise,revision=vortex_challenge_private.assessments.revision+1,updated_at=t,updated_by=uid;
+   perform vortex_challenge_private.log_event(c.id,uid,'assess',e.id,jsonb_build_object('revision',coalesce(assessment.revision,0)+1,'groupId',p->>'groupId','humanBenefit',p->'humanBenefit','commercialPotential',p->'commercialPotential','feasibility',p->'feasibility','heartStage',p->>'heartStage','innovationStage',p->>'innovationStage','premiumPromise',p->'premiumPromise'));
+   return jsonb_build_object('ok',true,'revision',coalesce(assessment.revision,0)+1);
+ elsif p_action='maintenance' then
    delete from vortex_challenge_private.entries where campaign=c.id and verified_at is null and token_expires<t;
    get diagnostics hits = row_count;
    delete from vortex_challenge_private.rate_limits where expires_at<t;
@@ -201,7 +282,7 @@ begin
  elsif p_action='list' then
    select coalesce(jsonb_agg(to_jsonb(x)),'[]') into result from (
      select id,country,locale,created_at,verified_at,status,category,moderated_at,marketing
-     from vortex_challenge_private.entries where campaign=c.id order by created_at,id limit 50 offset greatest(0,least(10000,coalesce((p->>'offset')::int,0)))
+     from vortex_challenge_private.entries ent where campaign=c.id and (p->>'groupId' is null or exists(select 1 from vortex_challenge_private.assessments a where a.campaign=c.id and a.entry_id=ent.id and a.group_id=(p->>'groupId')::uuid)) order by created_at,id limit 50 offset greatest(0,least(10000,coalesce((p->>'offset')::int,0)))
    ) x;
    perform vortex_challenge_private.log_event(c.id,uid,'list',null,jsonb_build_object('offset',p->>'offset'));
    return jsonb_build_object('entries',result,'count',n);
@@ -209,7 +290,7 @@ begin
    select * into e from vortex_challenge_private.entries where id=(p->>'id')::uuid and campaign=c.id;
    if not found then raise exception 'missing'; end if;
    perform vortex_challenge_private.log_event(c.id,uid,'read',e.id);
-   return jsonb_build_object('id',e.id,'emailCipher',e.email_cipher,'ideaCipher',e.idea_cipher);
+   return jsonb_build_object('id',e.id,'emailCipher',e.email_cipher,'ideaCipher',e.idea_cipher,'concepts',e.concepts,'assessment',(select to_jsonb(a) from vortex_challenge_private.assessments a where a.campaign=c.id and a.entry_id=e.id));
  elsif p_action='moderate' then
    if exists(select 1 from vortex_challenge_private.draws where campaign=c.id) then raise exception 'frozen'; end if;
    select * into e from vortex_challenge_private.entries where id=(p->>'id')::uuid and campaign=c.id for update;
@@ -258,6 +339,8 @@ begin
    update vortex_challenge_private.entries set email_cipher='',idea_cipher='',token_cipher='',marketing=false,
      email_key=encode(sha256(convert_to(gen_random_uuid()::text,'UTF8')),'hex'),
      token_hash=encode(sha256(convert_to(gen_random_uuid()::text,'UTF8')),'hex') where campaign=c.id;
+   delete from vortex_challenge_private.assessments where campaign=c.id;
+   delete from vortex_challenge_private.idea_groups where campaign=c.id;
    delete from vortex_challenge_private.rate_limits where expires_at<t;
    delete from vortex_challenge_private.used_tokens where expires_at<t;
    perform vortex_challenge_private.log_event(c.id,uid,'purge',null);

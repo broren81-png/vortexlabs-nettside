@@ -15,6 +15,10 @@ are rendered from `src/challenge/tekst.mjs`.
 | Tax/prize duties | No promise of tax exemption | Accountant/legal review per eligible country; determine valuation, payer, reporting and any withholding; assess whether organizer covers any amount |
 | Draw and winner | One equal-chance documented draw after close | Fix draw date, winner-contact procedure, response window, proof custody, witness and legally reviewed non-response/disqualification handling |
 | Idea/IP | Private; author keeps rights | Separate voluntary permission for publication, video coverage, licensing or commercial use; no condition transferring all entry rights |
+| Heart Project | Optional, discretionary, human benefit; no guaranteed extra prize | Scope, selection discretion, delivery, budget, external costs and separate agreement before work starts |
+| Innovation | Optional consideration/contact; separate commercial agreement; free creator premium while that app is offered | IP/licensing, compensation, product definition, premium scope/provisioning, availability, discontinuation and contract retention |
+| Optional-purpose data | Separate unchecked Heart/Innovation choices, versioned and withdrawable; encrypted questionnaire and notes | Legal bases, unsolicited sensitive-text removal, contact/withdrawal and contract/retention procedures |
+| Future campaigns | AAL2 admin can create closed drafts, review copy and export | Final metadata/countries/terms review; authorized static build/deployment and explicit opening; no automatic publication |
 | YouTube | No sponsor/endorsement; liability-release clause limited by law; Community Guidelines linked, violations disqualified | Review actual video description/promotion and final official rules; no metric manipulation or ad-unit contest |
 | Privacy | Data-minimizing fields, encryption, proposed 48h/90d periods | Controller/contact, legal bases, balancing test, processor agreements, regions, transfers, provider logs, deletion/backups, audit retention and rights workflow |
 | Operations | Not connected | Approved staging project, keys, mail domain already verified or separately approved, admin accounts/TOTP, IP trust test, RLS/advisors, daily cleanup and monitoring |
@@ -39,6 +43,7 @@ are rendered from `src/challenge/tekst.mjs`.
   support limiting collected data and keeping email marketing consent separate.
 
 Implementation references:
+[Datatilsynet purpose limitation](https://www.datatilsynet.no/rettigheter-og-plikter/personvernprinsippene/grunnleggende-personvernprinsipper/formalsbegrensning/),
 [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security),
 [Edge Auth](https://supabase.com/docs/guides/functions/auth),
 [Auth REST API](https://github.com/supabase/auth/blob/master/openapi.yaml),

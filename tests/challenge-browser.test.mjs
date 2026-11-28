@@ -9,6 +9,7 @@ import {resolve,extname,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {lagChallengeSider} from '../src/challenge/sider.mjs';
+import {draftCampaign} from '../backend/challenge/model.mjs';
 import {side,medSkraastrek} from '../src/layout.mjs';
 const playwrightModule=process.env.PLAYWRIGHT_MODULE;
 test('browser: mobile locales, closed preview, consent, synthetic entry and secure admin', {skip:!playwrightModule},async t=>{
@@ -46,7 +47,7 @@ test('browser: mobile locales, closed preview, consent, synthetic entry and secu
   const active={...config,launchApproved:true,allowedCountries:['NO'],rulesVersion:'test-rules',privacyVersion:'test-privacy',marketingVersion:'test-marketing',endpoint:'https://test.supabase.co/functions/v1/challenge',turnstileSiteKey:'test-key',authPublishableKey:'public-test-key'};
   const pages=lagChallengeSider(active,JSON.parse(readFileSync('config/priser.json','utf8')));
   const hash=createHash('sha256').update("document.documentElement.classList.remove('ingen-js')").digest('base64');
-  let failedStatus=false,open=true,holdList=false,releaseList,markListReached;const posted=[];
+  let failedStatus=false,open=true,holdList=false,releaseList,markListReached;const posted=[],drafts=new Map([[config.id,active]]),groups=[];
   await context.unroute('**/*');
   await context.route('**/*',async route=>{
    const req=route.request(),url=new URL(req.url());
@@ -57,8 +58,16 @@ test('browser: mobile locales, closed preview, consent, synthetic entry and secu
     if(url.pathname.endsWith('/verify')) return route.fulfill({json:{access_token:'aal2-test'}});
     if(url.pathname.endsWith('/logout')) return route.fulfill({json:{}});
     if(b.action==='status') return route.fulfill({status:failedStatus?503:200,json:failedStatus?{error:'unavailable'}:{count:7,target:500,open,closesAt:config.closesAt,serverTime:new Date().toISOString()}});
+    if(b.action==='campaigns') return route.fulfill({json:{campaigns:[...drafts.values()].map(c=>({id:c.id,name:c.name,opened:false}))}});
+    if(b.action==='campaign_config') return route.fulfill({json:{config:drafts.get(b.campaign)}});
+    if(b.action==='groups') return route.fulfill({json:{groups:b.campaign===config.id?groups:[]}});
+    if(b.action==='create_group') {const id='11111111-1111-1111-1111-111111111111';groups.push({id,label:b.label,members:1});return route.fulfill({json:{id}});}
+    if(b.action==='assess') return route.fulfill({json:{ok:true,revision:b.revision+1}});
+    if(b.action==='create_campaign') {const draft=draftCampaign(active,b.draft);drafts.set(draft.id,draft);return route.fulfill({json:{id:draft.id,opened:false}});}
+    if(b.action==='save_campaign_copy') {const draft=drafts.get(b.campaign);draft.copy=b.copy;draft.copyReviewed=true;return route.fulfill({json:{ok:true,revision:b.revision+1}});}
+    if(b.action==='list' && b.campaign!==config.id) return route.fulfill({json:{count:0,entries:[]}});
     if(b.action==='list') {if(holdList) await new Promise(r=>{releaseList=r;markListReached();});return route.fulfill({json:{count:1,entries:[{id:'00000000-0000-0000-0000-000000000001',country:'NO',locale:'en',status:'pending',verified_at:new Date().toISOString()}]}});}
-    if(b.action==='detail') return route.fulfill({json:{id:b.id,email:'synthetic@example.com',idea:'<img src=x onerror="window.__injected=true">'}});
+    if(b.action==='detail') return route.fulfill({json:{id:b.id,email:'synthetic@example.com',idea:'<img src=x onerror="window.__injected=true">',concepts:{heart:true,innovation:true}}});
     return route.fulfill({json:{ok:true}});
    }
    if(url.hostname==='challenges.cloudflare.com') return route.fulfill({contentType:'text/javascript',body:"window.turnstile={render:(el,o)=>{o.callback('synthetic-captcha');return 'test-widget';},reset:()=>{}};"});
@@ -72,7 +81,7 @@ test('browser: mobile locales, closed preview, consent, synthetic entry and secu
   await t.test('synthetic status, optional marketing, entry confirmation and consent-safe analytics',async()=>{
    await page.goto(base+'/en/app-challenge/');await page.waitForFunction(()=>document.querySelector('[data-count]').textContent==='7');
    await page.locator('[data-valg="nei"]').click();await page.locator('[data-start]').click();await page.locator('[data-entry]').waitFor({state:'visible'});
-   await page.locator('input[name=email]').fill('synthetic@example.com');await page.locator('textarea[name=idea]').fill('A synthetic idea used only in an isolated browser test.');await page.locator('select[name=country]').selectOption('NO');
+   await page.locator('input[name=email]').fill('synthetic@example.com');await page.locator('textarea[name=idea]').fill('A synthetic idea used only in an isolated browser test.');await page.locator('select[name=country]').selectOption('NO');for(const key of ['problem','audience','improvement','alternatives']) await page.locator(`textarea[name=${key}]`).fill('General information used only for this synthetic test.');await page.locator('select[name=frequency]').selectOption('weekly');
    for(const name of ['adult','onePerson','rulesAccepted']) await page.locator(`input[name=${name}]`).check();
    assert.equal(await page.locator('input[name=marketing]').isChecked(),false);await page.locator('button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('[data-message]').textContent.includes('confirmation link'));
    const submitted=posted.find(x=>x.body.action==='submit').body;assert.equal(submitted.marketing,false);assert.equal(submitted.turnstile,'synthetic-captcha');assert.equal(await page.locator('[data-count]').textContent(),'7');
@@ -99,8 +108,21 @@ test('browser: mobile locales, closed preview, consent, synthetic entry and secu
    holdList=true;const reached=new Promise(r=>{markListReached=r;});await page.locator('[data-admin-action=list]').click();await reached;
    await page.locator('[data-admin-action=logout]').click();releaseList();
    await page.waitForFunction(()=>document.querySelector('[data-admin-message]').textContent.includes('Økten er avsluttet'));
-   assert.equal(await page.locator('[data-detail]').textContent(),'');assert.equal(await page.locator('[data-admin-panel]').isHidden(),true);assert.equal(await page.locator('[data-entries] article').count(),0);
+   assert.equal(await page.locator('[data-detail]').textContent(),'');assert.equal(await page.locator('[data-admin-panel]').isHidden(),true);assert.equal(await page.locator('[data-entries] article').count(),0);holdList=false;
    assert.equal(await page.evaluate(()=>JSON.stringify(localStorage).includes('aal2-test')),false);
+  });
+  await t.test('admin groups ideas, records independent assessments and creates/reviews/exports a closed new campaign',async()=>{
+   await page.goto(base+'/app-challenge/admin/');await page.locator('[data-admin-login] input[name=email]').fill('admin@example.com');await page.locator('input[name=password]').fill('synthetic-password');await page.locator('[data-admin-login] button').click();await page.locator('[data-admin-mfa]').waitFor({state:'visible'});await page.locator('input[name=code]').fill('123456');await page.locator('[data-admin-mfa] button').click();await page.locator('[data-admin-panel]').waitFor({state:'visible'});
+   await page.locator('[data-entries] button').click();await page.waitForFunction(()=>document.querySelector('[data-assessment] input[name=id]').value!=='');
+   await page.locator('[data-create-group] input').fill('General community ideas');await page.locator('[data-create-group] button').click();await page.waitForFunction(()=>document.querySelector('[data-assessment] select[name=groupId]').options.length===2);
+   await page.locator('[data-assessment] select[name=humanBenefit]').selectOption('5');await page.locator('[data-assessment] select[name=commercialPotential]').selectOption('2');await page.locator('[data-assessment] select[name=feasibility]').selectOption('3');await page.locator('[data-assessment] select[name=heartStage]').selectOption('consider');await page.locator('[data-assessment] textarea[name=notes]').fill('General technical note without personal data');await page.locator('[data-assessment] button').click();await page.waitForFunction(()=>document.querySelector('[data-assessment] input[name=revision]').value==='1');
+   const assessment=posted.find(x=>x.body.action==='assess').body;assert.equal(assessment.humanBenefit,5);assert.equal(assessment.groupId,'11111111-1111-1111-1111-111111111111');assert.equal(assessment.decision,undefined);assert.equal(await page.locator('[data-admin-count]').textContent(),'1 godkjente bidrag');
+   const form=page.locator('[data-create-campaign]');await form.locator('[name=id]').fill('new-ui-round');await form.locator('[name=name]').fill('New UI round');await form.locator('[name=target]').fill('1000');await form.locator('[name=closesAt]').fill('2027-12-31T23:59:59+01:00');await form.locator('button').click();await page.waitForFunction(()=>document.querySelector('[data-campaign-select]').value==='new-ui-round' && document.querySelector('[data-admin-count]').textContent==='0 godkjente bidrag');
+   assert.equal(await page.locator('[data-detail]').textContent(),'');assert.equal(await page.locator('[data-assessment] input[name=id]').inputValue(),'');
+   await page.locator('summary').click();const copy=JSON.parse(await page.locator('[data-campaign-copy] textarea').inputValue());for(const l of ['nb','en','de']) {copy[l].title='New draft '+l;copy[l].cutoff='1000 participants or 2027-12-31T22:59:59Z; draft for review';}
+   await page.locator('[data-campaign-copy] textarea').fill(JSON.stringify(copy));await page.locator('[data-campaign-copy] input[name=reviewed]').check();await page.locator('[data-campaign-copy] button').click();await page.waitForFunction(()=>document.querySelector('[data-admin-message]').textContent==='Ferdig.');
+   const [download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-admin-action=campaign_config]').click()]);assert.equal(download.suggestedFilename(),'new-ui-round-campaign_config.json');const exported=JSON.parse(await readFile(await download.path(),'utf8'));assert.equal(exported.config.id,'new-ui-round');assert.equal(exported.config.target,1000);assert.equal(exported.config.launchApproved,false);assert.equal(exported.config.copyReviewed,true);
+   await page.locator('[data-admin-action=logout]').click();
   });
   assert.deepEqual(errors,[]);
  } finally {await context.close();await browser.close();await new Promise(r=>server.close(r));}

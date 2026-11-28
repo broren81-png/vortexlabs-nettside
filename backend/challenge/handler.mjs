@@ -1,7 +1,8 @@
 import {cipher,sha,hmac,identityEmail,normalizeEmail,randomHex} from './crypto.mjs';
+import {questionnaire,decodeIdea,draftCampaign,reviewedCopy} from './model.mjs';
 
-const PUBLIC = new Set(['status','submit','verify','withdraw','unsubscribe']);
-const ADMIN = new Set(['list','detail','moderate','prepare_draw','reveal_draw','draw_record','audit','purge','maintenance','retry_mail']);
+const PUBLIC = new Set(['status','submit','verify','withdraw','unsubscribe','withdraw_extras']);
+const ADMIN = new Set(['list','detail','moderate','prepare_draw','reveal_draw','draw_record','audit','purge','maintenance','retry_mail','assess','groups','create_group','campaigns','create_campaign','save_campaign_copy','campaign_config']);
 const MAIL = {
  nb: ['Bekreft din deltakelse','Bekreft e-postadressen din. Bidraget teller først etter godkjenning.','Bekreft e-post','Administrer deltakelsen og trekk tilbake markedsføringssamtykke'],
  en: ['Confirm your entry','Confirm your email. Your entry counts only after approval.','Confirm email','Manage your entry and withdraw marketing consent'],
@@ -13,7 +14,7 @@ export function createHandler(env, fetcher=fetch, options={}) {
  const base=env.SUPABASE_URL, service=env.SUPABASE_SERVICE_ROLE_KEY;
  const rpc=async (action,p)=> {
   const r=await fetcher(`${base}/rest/v1/rpc/vortex_challenge`,{method:'POST',headers:{apikey:service,Authorization:`Bearer ${service}`,'Content-Type':'application/json'},body:JSON.stringify({p_action:action,p}),signal:AbortSignal.timeout(10000)});
-  if(!r.ok) { const err=await r.json().catch(()=>({})); const code=String(err.message || 'unavailable'); throw new Error(/^(closed|captcha_replay|forbidden|invalid|not_ready|already_prepared|unresolved_entries|frozen|already_drawn|not_prepared|retention_not_due|closed_or_ineligible|frozen_contact_controller)$/.test(code)?code:'unavailable'); }
+  if(!r.ok) { const err=await r.json().catch(()=>({})); const code=String(err.message || 'unavailable'); throw new Error(/^(closed|captcha_replay|forbidden|invalid|not_ready|already_prepared|unresolved_entries|frozen|already_drawn|not_prepared|retention_not_due|closed_or_ineligible|frozen_contact_controller|conflict|consent_required|agreement_required|draft_only|already_exists)$/.test(code)?code:'unavailable'); }
   return r.json();
  };
  const admin=async req=> {
@@ -49,7 +50,7 @@ export function createHandler(env, fetcher=fetch, options={}) {
    // Stream bounded body; Content-Length is not trusted.
    let size=0; const chunks=[]; const reader=req.body?.getReader();
    if(!reader) throw new Error('invalid');
-   for (;;) { const {done,value}=await reader.read(); if(done) break; size+=value.length; if(size>16384) { await reader.cancel(); return reply({error:'too_large'},413); } chunks.push(value); }
+   for (;;) { const {done,value}=await reader.read(); if(done) break; size+=value.length; if(size>65536) { await reader.cancel(); return reply({error:'too_large'},413); } chunks.push(value); }
    const bytes=new Uint8Array(size); let offset=0; for(const c of chunks) { bytes.set(c,offset); offset+=c.length; }
    let body; try { body=JSON.parse(new TextDecoder().decode(bytes)); } catch { throw new Error('invalid'); }
    if(!body || typeof body!=='object' || Array.isArray(body)) throw new Error('invalid');
@@ -74,8 +75,11 @@ export function createHandler(env, fetcher=fetch, options={}) {
    const crypt=await cipher(env.CHALLENGE_ENCRYPTION_KEY);
    if(action==='submit') {
     if(!configState.open) throw new Error('closed');
-    const email=normalizeEmail(body.email), idea=String(body.idea || '').trim();
-    if(idea.length<20 || idea.length>4000 || !['nb','en','de'].includes(body.locale) || !config.allowedCountries.includes(body.country)
+    const email=normalizeEmail(body.email), answers=config.formVersion===2?questionnaire(body.answers):null, idea=answers?JSON.stringify({version:2,answers}):String(body.idea || '').trim();
+    const receivedConcepts=config.formVersion===2?body.concepts:{heart:false,innovation:false};
+    if(!receivedConcepts || typeof receivedConcepts.heart!=='boolean' || typeof receivedConcepts.innovation!=='boolean' || (config.formVersion===2 && body.conceptsVersion!==config.conceptsVersion)) throw new Error('invalid');
+    const concepts={heart:receivedConcepts.heart,innovation:receivedConcepts.innovation};
+    if((!answers && (idea.length<20 || idea.length>4000)) || !['nb','en','de'].includes(body.locale) || !config.allowedCountries.includes(body.country)
       || body.adult!==true || body.onePerson!==true || body.rulesAccepted!==true || typeof body.marketing!=='boolean'
       || body.rulesVersion!==config.rulesVersion || body.privacyVersion!==config.privacyVersion || body.marketingVersion!==config.marketingVersion
       || body.website || typeof body.turnstile!=='string' || body.turnstile.length>2048 || !body.turnstile) throw new Error('invalid');
@@ -89,7 +93,7 @@ export function createHandler(env, fetcher=fetch, options={}) {
        || !Number.isFinite(Date.parse(verified.challenge_ts)) || now()-Date.parse(verified.challenge_ts)>300000 || Date.parse(verified.challenge_ts)>now()+30000) throw new Error('captcha');
     const token=randomHex(), tokenHash=await sha(token);
     const encrypted={emailCipher:await crypt.seal(email,`${campaign}:email`),ideaCipher:await crypt.seal(idea,`${campaign}:idea`),tokenCipher:await crypt.seal(token,`${campaign}:token`)};
-    const result=await rpc('submit',{campaign,emailKey,...encrypted,country:body.country,locale:body.locale,adult:true,onePerson:true,marketing:body.marketing,rulesVersion:body.rulesVersion,privacyVersion:body.privacyVersion,marketingVersion:body.marketingVersion,tokenHash,turnstileHash:await sha(body.turnstile)});
+    const result=await rpc('submit',{campaign,emailKey,...encrypted,country:body.country,locale:body.locale,adult:true,onePerson:true,marketing:body.marketing,concepts,conceptsVersion:config.conceptsVersion || null,rulesVersion:body.rulesVersion,privacyVersion:body.privacyVersion,marketingVersion:body.marketingVersion,tokenHash,turnstileHash:await sha(body.turnstile)});
     if(result.created) {
      // The encrypted outbox survives provider failure; admin can retry. No data
      // from this request is logged, and duplicate responses are identical.
@@ -97,14 +101,23 @@ export function createHandler(env, fetcher=fetch, options={}) {
     }
     return reply({ok:true,message:'check_email'});
    }
-   if(['verify','withdraw','unsubscribe'].includes(action)) {
+   if(['verify','withdraw','unsubscribe','withdraw_extras'].includes(action)) {
     if(!/^[a-f0-9]{64}$/.test(body.token || '')) throw new Error('invalid');
     return reply(await rpc(action,{campaign,tokenHash:await sha(body.token)}));
    }
    const safe={campaign,...auth};
-   if(action==='detail' || action==='moderate') {
+   if(action==='detail' || action==='moderate' || action==='assess') {
     if(!/^[a-f0-9-]{36}$/.test(body.id || '')) throw new Error('invalid'); safe.id=body.id;
    }
+   if(action==='create_campaign') safe.config=draftCampaign(config,body.draft || {});
+   if(action==='save_campaign_copy') {if(!Number.isInteger(body.revision) || body.revision<0) throw new Error('invalid');safe.copy=reviewedCopy(body.copy);safe.revision=body.revision;}
+   if(action==='create_group') {if(typeof body.label!=='string' || body.label.trim().length<3 || body.label.length>80 || /[<>]/.test(body.label)) throw new Error('invalid');safe.label=body.label.trim();}
+   if(action==='assess') {
+    for(const key of ['humanBenefit','commercialPotential','feasibility']) if(body[key]!==null && (!Number.isInteger(body[key]) || body[key]<0 || body[key]>5)) throw new Error('invalid');
+    if(!Number.isInteger(body.revision) || body.revision<0 || !['none','consider','contacted','agreed'].includes(body.heartStage) || !['none','consider','contacted','agreed'].includes(body.innovationStage) || typeof body.notes!=='string' || body.notes.length>1000 || typeof body.agreementRef!=='string' || body.agreementRef.length>120 || typeof body.premiumPromise!=='boolean' || (body.groupId!==null && !/^[a-f0-9-]{36}$/.test(body.groupId || ''))) throw new Error('invalid');
+    Object.assign(safe,{revision:body.revision,humanBenefit:body.humanBenefit,commercialPotential:body.commercialPotential,feasibility:body.feasibility,groupId:body.groupId,heartStage:body.heartStage,innovationStage:body.innovationStage,agreementRef:body.agreementRef.trim(),premiumPromise:body.premiumPromise,notesCipher:body.notes?await crypt.seal(body.notes,`${campaign}:${body.id}:assessment`):''});
+   }
+   if(action==='list') {safe.groupId=body.groupId || null;if(safe.groupId && !/^[a-f0-9-]{36}$/.test(safe.groupId)) throw new Error('invalid');}
    if(action==='list') safe.offset=Number.isInteger(body.offset)?Math.max(0,Math.min(10000,body.offset)):0;
    if(action==='moderate') {
     if(!['approved','rejected'].includes(body.decision) || !config.categories.includes(body.category) || typeof body.reason!=='string' || body.reason.trim().length<5 || body.reason.length>300 || typeof body.eligibilityChecked!=='boolean') throw new Error('invalid');
@@ -118,12 +131,12 @@ export function createHandler(env, fetcher=fetch, options={}) {
    }
    const result=await rpc(action,safe);
    if(action==='detail') {
-    return reply({id:result.id,email:result.emailCipher?await crypt.open(result.emailCipher,`${campaign}:email`):'',idea:result.ideaCipher?await crypt.open(result.ideaCipher,`${campaign}:idea`):''});
+    return reply({id:result.id,email:result.emailCipher?await crypt.open(result.emailCipher,`${campaign}:email`):'',...decodeIdea(result.ideaCipher?await crypt.open(result.ideaCipher,`${campaign}:idea`):''),concepts:result.concepts,assessment:result.assessment?{...result.assessment,notes:result.assessment.notes_cipher?await crypt.open(result.assessment.notes_cipher,`${campaign}:${result.id}:assessment`):'',notes_cipher:undefined}:null});
    }
    return reply(result);
   } catch(err) {
    const code=String(err.message);
-   const known=['invalid','closed','captcha','captcha_replay','forbidden','not_ready','already_prepared','unresolved_entries','frozen','already_drawn','not_prepared','retention_not_due','closed_or_ineligible','frozen_contact_controller'];
+   const known=['invalid','closed','captcha','captcha_replay','forbidden','not_ready','already_prepared','unresolved_entries','frozen','already_drawn','not_prepared','retention_not_due','closed_or_ineligible','frozen_contact_controller','conflict','consent_required','agreement_required','draft_only','already_exists'];
    return reply({error:known.includes(code)?code:'unavailable'},code==='forbidden'?403:known.includes(code)?400:503);
   }
  };
