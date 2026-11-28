@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { RUTER } from '../src/i18n/ruter.mjs';
+import { RUTER, EGNE } from '../src/i18n/ruter.mjs';
 import en from '../src/i18n/en/tekst.mjs';
 import de from '../src/i18n/de/tekst.mjs';
 
@@ -29,7 +29,7 @@ test('hver rute har en bygd side, og hver oversatt side har en rute', () => {
     for (const s of SPRAK) assert.ok(existsSync(fil(r[s])), `${s}-side mangler: ${r[s]}`);
   }
   for (const s of SPRAK) {
-    const kjente = new Set(Object.values(RUTER).map((r) => r[s]));
+    const kjente = new Set([...Object.values(RUTER), ...Object.values(EGNE)].map((r) => r[s]).filter(Boolean));
     for (const p of sider(join('docs', s))) assert.ok(kjente.has(tilSti(p)), `side uten rute: ${tilSti(p)}`);
   }
 });
@@ -237,6 +237,18 @@ test('lange tyske ord i overskrifter får myk orddeling, uten å røre tagger', 
   assert.equal(orddelOverskrifter('<h2>Kurze Wörter</h2>'), '<h2>Kurze Wörter</h2>');
   assert.match(les('/de/leistungen/suchmaschinenoptimierung'), /<h1>Suchmaschinen&shy;optimierung/);
   assert.doesNotMatch(les('/'), /&shy;optimierung/);
+});
+
+test('tysk Impressum har pliktopplysningene og lenkes fra tysk bunntekst', () => {
+  const h = les('/de/impressum');
+  for (const x of ['Martinsen Drift og Utvikling', 'Glenn Raymond Martinsen', 'Bilittvegen 44', '2848 Skreia', 'Norwegen', '935 046 734', 'NO 935 046 734 MVA', 'mailto:', '§ 5 Digitale-Dienste-Gesetz', 'Einzelunternehmen']) assert.ok(h.includes(x), x);
+  assert.match(h, /<html lang="de"/);
+  assert.doesNotMatch(h, /<link rel="alternate" hreflang=/, 'ingen hreflang til sider som ikke finnes');
+  assert.match(h, /<a href="\/en\/" hreflang="en"/, 'språkvelgeren peker til engelsk forside');
+  assert.match(les('/de'), /<a href="\/de\/impressum\/">Impressum<\/a>/);
+  assert.doesNotMatch(les('/en'), /impressum/);
+  assert.doesNotMatch(les('/'), /impressum/);
+  assert.ok(readFileSync('docs/sitemap.xml', 'utf8').includes('https://vortexlabs.no/de/impressum/'));
 });
 
 test('kvalitetssjekken (sjekk.mjs) går uten feil', () => {

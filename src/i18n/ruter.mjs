@@ -57,7 +57,13 @@ export const RUTER = {
 };
 
 // Adresse for en side på et språk. Norsk: den norske adressen. Ellers undefined hvis siden ikke er oversatt.
-export const rute = (id, sprak) => (sprak === 'nb' ? id : RUTER[id]?.[sprak]);
+// Sider som bare finnes på ett språk og ikke har en norsk motpart (for eksempel det tyske Impressum).
+// Nøkkelen er en intern side-id. De får ingen hreflang, og språkvelgeren peker til forsiden på andre språk.
+export const EGNE = {
+  '/impressum': { de: '/de/impressum' },
+};
+
+export const rute = (id, sprak) => (sprak === 'nb' ? (EGNE[id] ? undefined : id) : RUTER[id]?.[sprak] ?? EGNE[id]?.[sprak]);
 // Lenke til en side på et språk, med skråstrek til slutt. Kaster feil hvis siden ikke finnes på språket,
 // slik at oversatte sider aldri lenker til en norsk side ved et uhell.
 export function lenke(id, sprak, tillegg = '') {

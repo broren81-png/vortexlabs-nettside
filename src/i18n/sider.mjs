@@ -9,6 +9,7 @@ import { kampanjeBanner, KAMPANJETEKST } from '../kampanje.mjs';
 import { nok, dato } from './sprak.mjs';
 import { lenke, rute } from './ruter.mjs';
 import { landingsside } from '../landing.mjs';
+import { impressum } from './de/impressum.mjs';
 
 export function lagOversatteSider(sprak, T, { priser, salg, nettsted, valuta }) {
   const L = (id, tillegg = '') => lenke(id, sprak, tillegg);
@@ -589,6 +590,19 @@ ${avsl()}`,
   <div class="samtykke-personvern krever-js"><p data-samtykke-status role="status" style="flex-basis:100%;margin:0"></p><button type="button" class="knapp omriss" data-samtykke="avsla">${s.avsla}</button><button type="button" class="knapp omriss" data-samtykke="godta">${s.godta}</button></div>
   <noscript><p>${s.noscript}</p></noscript>
   ${s.etter({ skjemaKlart })}
+</div></section>`,
+    });
+  }
+
+  /* ---------- Språkegne sider: Impressum (bare tysk) ---------- */
+  if (sprak === 'de') {
+    const s = impressum({ FIRMA, EPOST, kontakt: kontakt(), personvern: L('/personvern') });
+    legg('/impressum', {
+      tittel: s.tittel, beskrivelse: s.beskrivelse, brodsmuler: [[s.smule, L('/impressum')]],
+      innhold: `
+<section class="hero liten"><div class="ramme"><span class="merkelapp">${s.merkelapp}</span><h1>${s.h1}</h1><p class="ingress">${s.ingress}</p></div></section>
+<section><div class="ramme smal prosa">
+  ${s.innhold}
 </div></section>`,
     });
   }

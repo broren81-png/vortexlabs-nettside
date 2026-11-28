@@ -9,7 +9,7 @@ import { utvidelse } from './src/innhold/utvidelse.mjs';
 import { DOMENE, kanonisk, medSkraastrek } from './src/layout.mjs';
 import { kontrollerKampanje } from './src/kampanje.mjs';
 import { lagOversatteSider } from './src/i18n/sider.mjs';
-import { RUTER } from './src/i18n/ruter.mjs';
+import { RUTER, EGNE } from './src/i18n/ruter.mjs';
 import { SPRAK, SPRAKKODER, STANDARDSPRAK } from './src/i18n/sprak.mjs';
 import tekstEn from './src/i18n/en/tekst.mjs';
 import tekstDe from './src/i18n/de/tekst.mjs';
@@ -64,7 +64,8 @@ for (const [id, adresser] of Object.entries(RUTER)) {
     if (!oversatte.some((s) => s.sprak === sprak && s.id === id)) throw new Error(`Mangler ${sprak}-side for ${id}`);
   }
 }
-for (const s of oversatte) if (!RUTER[s.id] || RUTER[s.id][s.sprak] !== s.sti) throw new Error(`${s.sprak}-side ${s.sti} står ikke i ruter.mjs`);
+for (const s of oversatte) if ((RUTER[s.id] || EGNE[s.id])?.[s.sprak] !== s.sti) throw new Error(`${s.sprak}-side ${s.sti} står ikke i ruter.mjs`);
+for (const [id, adresser] of Object.entries(EGNE)) for (const [sprak, sti] of Object.entries(adresser)) if (!oversatte.some((s) => s.sprak === sprak && s.id === id && s.sti === sti)) throw new Error(`Mangler ${sprak}-side for ${id}`);
 for (const k of Object.keys(TEKSTER)) if (!SPRAK[k]) throw new Error('Ukjent språk ' + k);
 
 // Språkversjoner av samme side (hreflang) og hvilke sider som finnes på hvert språk (meny og bunntekst).

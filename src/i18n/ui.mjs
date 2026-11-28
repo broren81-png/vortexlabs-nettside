@@ -26,7 +26,7 @@ export const UI = {
     kolonner: [
       ['Leistungen', [['/tjenester', 'Alle Leistungen'], ['/nettsider', 'Webentwicklung'], ['/apputvikling', 'App-Entwicklung'], ['/bedriftssystemer', 'Unternehmenssoftware'], ['/vedlikehold', 'Wartung und Support'], ['/priser', 'Preise und Preisrechner']]],
       ['Apps kaufen', [['/kjop-app', 'Fertige Apps kaufen'], ['/prosjekter/northcast', 'Northcast'], ['/prosjekter/kalorivenn', 'KaloriVenn']]],
-      ['Unternehmen', [['/prosjekter', 'Unsere Projekte'], ['/bransjer', 'Branchen'], ['/artikler', 'Ratgeber'], ['/om-oss', 'Über uns'], ['/kontakt', 'Kontakt'], ['/personvern', 'Datenschutz']]],
+      ['Unternehmen', [['/prosjekter', 'Unsere Projekte'], ['/bransjer', 'Branchen'], ['/artikler', 'Ratgeber'], ['/om-oss', 'Über uns'], ['/kontakt', 'Kontakt'], ['/impressum', 'Impressum'], ['/personvern', 'Datenschutz']]],
     ],
     statistikkvalg: 'Cookie-Einstellungen', kontaktTittel: 'Kontakt', orgnr: 'Org.-Nr.',
     juridisk: (f) => `© 2026 ${f.merke} ist eine Marke von ${f.navn} (Einzelunternehmen), Org.-Nr. ${f.orgnr} MVA.`,
