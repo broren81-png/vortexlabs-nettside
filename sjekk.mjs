@@ -56,6 +56,56 @@ for (const k of kanoniske) { const sti = k.replace(DOMENE, ''); if (sti !== '/' 
 // Overskriftsstruktur: innholdssider skal ha minst én h2
 for (const f of html) { const s = readFileSync(f, 'utf8'); if (!/<h2[\s>]/.test(s) && !f.endsWith('404.html')) advarsler.push(`${f}: ingen h2`); }
 
+
+// ---------- Språkversjoner: lang, hreflang, interne lenker og blandet språk ----------
+const SPRAKPREFIKS = { en: '/en/', de: '/de/' };
+const sprakFor = (navn) => (navn.startsWith('/en/') ? 'en' : navn.startsWith('/de/') ? 'de' : 'nb');
+// Egennavn og juridiske navn som ikke skal oversettes (fjernes før kontroll av blandet språk).
+const EGENNAVN = /Martinsen Drift og Utvikling|Vortex Labs Norway|Bilittvegen 44, 2848 Skreia|Matvaretabellen|Sjåførsiden|Dagsbudsjett|KaloriVenn|HentBilen|hentbilen\.no\/bestill|Premium Familie|sjaforsiden\.no|Datatilsynet|Norsk|kalorivenn\.expo\.app\/[a-z]+\.html/g;
+// Typiske norske ord som ikke finnes i engelsk eller tysk tekst.
+const NORSKE_ORD = /\b(og|ikke|eller|også|hvordan|hva|tjenester|nettside|nettsider|bedriften|bedrifter|priser|tilbud|kontakt oss|eks\. mva|les mer|vi lager|fra-pris)\b/i;
+const sider = new Map();
+for (const f of html) {
+  const navn = '/' + relative(UT, f).replace(/\\/g, '/');
+  sider.set(navn.replace(/index\.html$/, ''), readFileSync(f, 'utf8'));
+}
+for (const [navn, s] of sider) {
+  if (navn === '/404.html') continue;
+  const sprak = sprakFor(navn);
+  const lang = (s.match(/<html lang="([^"]+)"/) || [])[1];
+  if (lang !== sprak) feil.push(`${navn}: lang="${lang}", ventet ${sprak}`);
+  // hreflang: gjensidige referanser og x-default til norsk
+  const alt = [...s.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]);
+  if (alt.length) {
+    const egen = DOMENE + navn;
+    if (!alt.some(([h, u]) => h === sprak && u === egen)) feil.push(`${navn}: hreflang mangler selvreferanse`);
+    const xd = alt.find(([h]) => h === 'x-default');
+    if (!xd || sprakFor(xd[1].replace(DOMENE, '')) !== 'nb') feil.push(`${navn}: x-default mangler eller peker ikke til norsk`);
+    for (const [h, u] of alt) {
+      if (h === 'x-default') continue;
+      const mal = sider.get(u.replace(DOMENE, ''));
+      if (!mal) { feil.push(`${navn}: hreflang ${h} peker til side som ikke finnes: ${u}`); continue; }
+      if (sprakFor(u.replace(DOMENE, '')) !== h) feil.push(`${navn}: hreflang ${h} peker til feil språk: ${u}`);
+      if (!mal.includes(`<link rel="alternate" hreflang="${sprak}" href="${egen}">`)) feil.push(`${navn}: ${u} lenker ikke tilbake med hreflang ${sprak}`);
+    }
+  }
+  if (sprak === 'nb') continue;
+  // Interne lenker på oversatte sider skal gå til samme språk (unntatt språkvelgeren og filer)
+  const utenVelger = s.replace(/<div class="sprakvelger[\s\S]*?<\/div>/g, '');
+  for (const m of utenVelger.matchAll(/href="(\/[^"]*)"/g)) {
+    const l = m[1];
+    if (/^\/(bilder|assets)\//.test(l) || l.startsWith(SPRAKPREFIKS[sprak]) || l === '/sitemap.xml') continue;
+    feil.push(`${navn}: lenke til annet språk ${l}`);
+  }
+  // Blandet språk: synlig tekst i main skal ikke inneholde norske ord
+  const main = (s.split('<main')[1] || '').split('</main>')[0]
+    .replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(EGENNAVN, ' ');
+  const treff = main.match(NORSKE_ORD);
+  if (treff) feil.push(`${navn}: mulig norsk tekst på ${sprak}-side: «${main.slice(Math.max(0, treff.index - 40), treff.index + 40).replace(/\s+/g, ' ').trim()}»`);
+}
+// Nettstedskartet skal ha språkalternativer for oversatte sider
+if (!/xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/.test(readFileSync(join(UT, 'sitemap.xml'), 'utf8'))) feil.push('sitemap: mangler xhtml-navnerom for språkalternativer');
+
 const sitemap = readFileSync(join(UT, 'sitemap.xml'), 'utf8');
 const iSitemap = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
 for (const u of iSitemap) if (!kanoniske.has(u)) feil.push(`sitemap: ${u} er ikke en kanonisk side`);

@@ -19,6 +19,9 @@ const GA = {
 
 export const kr = (n) => n.toLocaleString('nb-NO').replace(/\s/g, ' ') + ' kr';
 import { TJENESTER, BRANSJER } from './navn.mjs';
+import { SPRAK, SPRAKKODER, STANDARDSPRAK } from './i18n/sprak.mjs';
+import { UI } from './i18n/ui.mjs';
+import { lenke } from './i18n/ruter.mjs';
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const MENY = [
@@ -45,26 +48,49 @@ export const kanonisk = (sti) => DOMENE + (sti === '/' ? '/' : sti.replace(/\/?$
 // Legger skråstrek til slutt på interne sidelenker (ikke filer med punktum), så de ikke omdirigeres.
 export const medSkraastrek = (html) => html.replace(/href="\/([a-z0-9-]+(?:\/[a-z0-9-]+)*)(?=["?#])/g, 'href="/$1/');
 
-export function side({ sti, tittel, beskrivelse, innhold, jsonld = [], bilde = '/bilder/og.jpg', ekstraHode = '', noindex = false, brodsmuler = null, skjemaOpphav = "" }) {
+// alternativer: [{ sprak, sti }] for samme side på andre språk (fylles av build.mjs).
+// finnes(id, sprak): om en side finnes på språket (brukes av meny og bunntekst for oversatte språk).
+export function side({ sti, tittel, beskrivelse, innhold, jsonld = [], bilde = '/bilder/og.jpg', ekstraHode = '', noindex = false, brodsmuler = null, skjemaOpphav = "", sprak = 'nb', alternativer = [], finnes = () => false, id = sti }) {
   const url = kanonisk(sti);
+  const S = SPRAK[sprak];
+  const ui = UI[sprak];
+  const hjem = sprak === 'nb' ? '/' : lenke('/', sprak);
   const under = (h, x) => x === h || x.startsWith(h + '/');
   const aktiv = (href) => (under(href, sti) || (MENYGRUPPE[href] || []).some((g) => under(g, sti)) ? ' aria-current="page"' : '');
-  const smuler = brodsmuler ? [['Hjem', '/'], ...brodsmuler] : null;
+  const smuler = brodsmuler ? [[ui ? ui.hjem : 'Hjem', hjem], ...brodsmuler] : null;
   if (smuler) jsonld = [...jsonld, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: smuler.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: kanonisk(h) })) }];
-  const smuleHtml = smuler ? `<nav class="brodsmuler" aria-label="Brødsmuler"><div class="ramme"><ol>${smuler.map(([n, h], i) => i === smuler.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ol></div></nav>` : '';
+  const smuleHtml = smuler ? `<nav class="brodsmuler" aria-label="${ui ? ui.brodsmuler : 'Brødsmuler'}"><div class="ramme"><ol>${smuler.map(([n, h], i) => i === smuler.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ol></div></nav>` : '';
   const ld = [organisasjon(), ...jsonld].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
+  // hreflang: alle språkversjoner av siden, inkludert denne, og x-default til standardspråket (norsk).
+  const versjoner = alternativer.length ? [{ sprak, sti }, ...alternativer].sort((a, b) => SPRAKKODER.indexOf(a.sprak) - SPRAKKODER.indexOf(b.sprak)) : [];
+  const standard = versjoner.find((v) => v.sprak === STANDARDSPRAK);
+  const hreflang = versjoner.length ? '\n' + [...versjoner.map((v) => `<link rel="alternate" hreflang="${SPRAK[v.sprak].lang}" href="${kanonisk(v.sti)}">`), ...(standard ? [`<link rel="alternate" hreflang="x-default" href="${kanonisk(standard.sti)}">`] : [])].join('\n') : '';
+  const ogAlternativ = alternativer.map((v) => `\n<meta property="og:locale:alternate" content="${SPRAK[v.sprak].ogLocale}">`).join('');
+  // Språkvelger: samme side på et annet språk når den finnes, ellers språkets forside.
+  const velger = `<div class="sprakvelger" role="group" aria-label="${ui ? ui.sprakvelger : 'Språk'}">${SPRAKKODER.map((k) => {
+    const alt = noindex ? null : k === sprak ? { sti } : versjoner.find((v) => v.sprak === k);
+    const href = alt ? kanonisk(alt.sti).replace(DOMENE, '') : (k === 'nb' ? '/' : lenke('/', k));
+    return `<a href="${href}" hreflang="${SPRAK[k].lang}" lang="${SPRAK[k].lang}" data-sprak="${k}"${k === sprak ? ' aria-current="true"' : ''}><span aria-hidden="true">${SPRAK[k].kort}</span><span class="skjult-tittel">${SPRAK[k].navn}</span></a>`;
+  }).join('')}</div>`;
+  // Samme valg i mobilmenyen (vises bare på smale skjermer), med fulle språknavn.
+  const velgerMeny = `<li class="meny-sprak">${velger.replace(/<span aria-hidden="true">[A-Z]{2}<\/span><span class="skjult-tittel">([^<]+)<\/span>/g, '$1').replace('class="sprakvelger"', 'class="sprakvelger sprakvelger-meny"')}</li>`;
+  const menyHtml = ui
+    ? `${ui.menypunkter.filter(([i]) => finnes(i, sprak)).map(([i, t]) => { const h = lenke(i, sprak); return `<li><a href="${h}"${id === i ? ' aria-current="page"' : ''}>${t}</a></li>`; }).join('\n        ')}
+        <li class="cta"><a href="${lenke('/kontakt', sprak)}"${id === '/kontakt' ? ' aria-current="page"' : ''}>${ui.kontakt}</a></li>`
+    : `${MENY.map(([h, t]) => `<li><a href="${h}"${aktiv(h)}>${t}</a></li>`).join('\n        ')}
+        <li class="cta"><a href="/kontakt"${aktiv('/kontakt')}>Kontakt</a></li>`;
   return `<!doctype html>
-<html lang="nb" class="ingen-js">
+<html lang="${S.lang}" class="ingen-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(tittel)}</title>
 <meta name="description" content="${esc(beskrivelse)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}${noindex ? '' : hreflang}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: ${GA.bilde}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; ${skjemaOpphav ? "script-src 'self' 'sha256-JS_HASH' https://challenges.cloudflare.com " + GA.skript + "; connect-src 'self' " + esc(skjemaOpphav) + " " + GA.tilkobling + "; frame-src https://challenges.cloudflare.com; form-action 'none';" : "script-src 'self' 'sha256-JS_HASH' " + GA.skript + "; connect-src 'self' https://*.supabase.co " + GA.tilkobling + "; form-action 'self' mailto:;"} base-uri 'self'; object-src 'none'">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="nb_NO">
+<meta property="og:locale" content="${S.ogLocale}">${ogAlternativ}
 <meta property="og:site_name" content="Vortex Labs Norway">
 <meta property="og:title" content="${esc(tittel)}">
 <meta property="og:description" content="${esc(beskrivelse)}">
@@ -85,15 +111,16 @@ ${ekstraHode}
 ${ld}
 </head>
 <body>
-<a class="hopp" href="#innhold">Hopp til innhold</a>
+<a class="hopp" href="#innhold">${ui ? ui.hopp : 'Hopp til innhold'}</a>
 <header class="topp">
   <div class="ramme">
-    <a class="logo" href="/"><img src="/bilder/favicon.svg" alt="" width="30" height="30">Vortex Labs Norway</a>
-    <nav aria-label="Hovedmeny">
-      <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
+    <a class="logo" href="${hjem}"><img src="/bilder/favicon.svg" alt="" width="30" height="30">Vortex Labs Norway</a>
+    ${velger}
+    <nav aria-label="${ui ? ui.hovedmeny : 'Hovedmeny'}">
+      <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">${ui ? ui.meny : 'Meny'}</button>
       <ul class="meny" id="meny">
-        ${MENY.map(([h, t]) => `<li><a href="${h}"${aktiv(h)}>${t}</a></li>`).join('\n        ')}
-        <li class="cta"><a href="/kontakt"${aktiv('/kontakt')}>Kontakt</a></li>
+        ${menyHtml}
+        ${velgerMeny}
       </ul>
     </nav>
   </div>
@@ -101,7 +128,48 @@ ${ld}
 <main id="innhold">
 ${smuleHtml}${innhold}
 </main>
-<footer class="bunn">
+${ui ? bunnOversatt(sprak, ui, finnes, hjem) : BUNN_NB}
+<dialog class="lysboks" id="lysboks" aria-label="${ui ? ui.lysboks : 'Forstørret bilde'}"><button type="button" aria-label="${ui ? ui.lukk : 'Lukk'}">×</button></dialog>
+<script src="/assets/samtykke.js?v=VERSJON" defer></script>
+<script src="/assets/app.js?v=VERSJON" defer></script>
+</body>
+</html>
+`;
+}
+
+// Bunntekst for oversatte språk: bare lenker til sider som finnes på språket.
+function bunnOversatt(sprak, ui, finnes, hjem) {
+  const kolonner = ui.kolonner.map(([overskrift, lenker]) => [overskrift, lenker.filter(([i]) => finnes(i, sprak))]).filter(([, l]) => l.length);
+  return `<footer class="bunn">
+  <div class="ramme">
+    <div>
+      <a class="logo" href="${hjem}"><img src="/bilder/favicon.svg" alt="" width="30" height="30">Vortex Labs Norway</a>
+      <p>${ui.bunnIngress}</p>
+    </div>
+${kolonner.map(([overskrift, lenker], i) => `    <div>
+      <h2>${overskrift}</h2>
+      <ul>
+        ${lenker.map(([id, t]) => `<li><a href="${lenke(id, sprak)}">${t}</a></li>`).join('\n        ')}${i === kolonner.length - 1 ? `\n        <li class="krever-js"><button type="button" class="lenkeknapp" data-samtykke="endre">${ui.statistikkvalg}</button></li>` : ''}
+      </ul>
+    </div>`).join('\n')}
+    <div>
+      <h2>${ui.kontaktTittel}</h2>
+      <ul>
+        <li><a href="mailto:${EPOST}">${EPOST}</a></li>
+        <li>${FIRMA.adresse}, Norway</li>
+        <li>${ui.orgnr} ${FIRMA.orgnr} MVA</li>
+      </ul>
+    </div>
+    <div class="juridisk">
+      <span>${ui.juridisk(FIRMA)}</span>
+      <span>${ui.mvaMerknad}</span>
+    </div>
+  </div>
+</footer>`;
+}
+
+// Norsk bunntekst, uendret.
+const BUNN_NB = `<footer class="bunn">
   <div class="ramme">
     <div>
       <a class="logo" href="/"><img src="/bilder/favicon.svg" alt="" width="30" height="30">Vortex Labs Norway</a>
@@ -146,14 +214,7 @@ ${smuleHtml}${innhold}
       <span>Alle bedriftspriser er oppgitt eks. mva.</span>
     </div>
   </div>
-</footer>
-<dialog class="lysboks" id="lysboks" aria-label="Forstørret bilde"><button type="button" aria-label="Lukk">×</button></dialog>
-<script src="/assets/samtykke.js?v=VERSJON" defer></script>
-<script src="/assets/app.js?v=VERSJON" defer></script>
-</body>
-</html>
-`;
-}
+</footer>`;
 
 function organisasjon() {
   return {
@@ -174,14 +235,14 @@ function organisasjon() {
 }
 
 // Gjenbrukbare biter
-export const telefon = (src, alt, kl = '') =>
-  `<div class="telefon ${kl}"><button class="zoom" type="button" data-stort="${src}" aria-label="Forstørr: ${esc(alt)}"><img src="${src}" alt="${esc(alt)}" width="560" height="1218" loading="lazy"></button></div>`;
+export const telefon = (src, alt, kl = '', forstorr = 'Forstørr: ') =>
+  `<div class="telefon ${kl}"><button class="zoom" type="button" data-stort="${src}" aria-label="${forstorr}${esc(alt)}"><img src="${src}" alt="${esc(alt)}" width="560" height="1218" loading="lazy"></button></div>`;
 
-export const nettleser = (src, alt, adresse, b = 1200, h = 750) =>
-  `<div class="nettleser"><div class="linje" aria-hidden="true"><i></i><i></i><i></i><span>${esc(adresse)}</span></div><button class="zoom" type="button" data-stort="${src}" aria-label="Forstørr: ${esc(alt)}"><img src="${src}" alt="${esc(alt)}" width="${b}" height="${h}" loading="lazy"></button></div>`;
+export const nettleser = (src, alt, adresse, b = 1200, h = 750, forstorr = 'Forstørr: ') =>
+  `<div class="nettleser"><div class="linje" aria-hidden="true"><i></i><i></i><i></i><span>${esc(adresse)}</span></div><button class="zoom" type="button" data-stort="${src}" aria-label="${forstorr}${esc(alt)}"><img src="${src}" alt="${esc(alt)}" width="${b}" height="${h}" loading="lazy"></button></div>`;
 
-export const avslutt = (tittel = 'Har du en lignende idé? Vi kan utvikle den for deg.', knapp = 'Fortell oss om prosjektet ditt', tekst = 'Gratis og uforpliktende første samtale, og fastpris før vi starter.') =>
-  `<section class="tett"><div class="ramme"><div class="avslutt fram"><div><h2>${tittel}</h2><p>${tekst}</p></div><a class="knapp prim" href="/kontakt">${knapp}</a></div></div></section>`;
+export const avslutt = (tittel = 'Har du en lignende idé? Vi kan utvikle den for deg.', knapp = 'Fortell oss om prosjektet ditt', tekst = 'Gratis og uforpliktende første samtale, og fastpris før vi starter.', href = '/kontakt') =>
+  `<section class="tett"><div class="ramme"><div class="avslutt fram"><div><h2>${tittel}</h2><p>${tekst}</p></div><a class="knapp prim" href="${href}">${knapp}</a></div></div></section>`;
 
 export const hake = (punkter) => `<ul class="hake">${punkter.map((p) => `<li>${p}</li>`).join('')}</ul>`;
 

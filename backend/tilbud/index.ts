@@ -5,6 +5,7 @@ const NORTHCAST_TYPER = new Map([
   ['northcast-kjop', 'Kjøpsinteresse'],
   ['northcast-info', 'Mer informasjon'],
 ]);
+const SPRAK = new Set(['', 'nb', 'en', 'de']);
 const MODELLER = new Set(['', 'eierskap-selvstendig', 'eierskap-med-drift', 'partnerskap', 'lisens', 'annet', 'apen']);
 const EPOST = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const KILDE = /^\/(?:[a-z0-9-]+\/)*$/;
@@ -13,7 +14,7 @@ const MAKS_BYTES = 32_768;
 const VINDU = 10 * 60 * 1000;
 const FELTER = {
   navn: 100, bedrift: 150, epost: 200, telefon: 30, nettside: 300, tjeneste: 40, kjopsmodell: 40,
-  beskrivelse: 5000, funksjoner: 2000, budsjett: 40, leveringstid: 40, estimat: 400, kilde: 120,
+  beskrivelse: 5000, funksjoner: 2000, budsjett: 40, leveringstid: 40, estimat: 400, kilde: 120, land: 80, sprak: 5,
 } as const;
 
 async function lesJson(req: Request) {
@@ -118,6 +119,7 @@ export function lagHandler(env: (key: string) => string | undefined, send = fetc
     if (!MODELLER.has(felt.kjopsmodell)) feil.kjopsmodell = 'Ugyldig kjøpsmodell.';
     if (felt.beskrivelse.length < 10) feil.beskrivelse = 'Fortell oss litt om prosjektet.';
     if (felt.kilde && !KILDE.test(felt.kilde)) feil.kilde = 'Ugyldig kildeside.';
+    if (!SPRAK.has(felt.sprak)) feil.sprak = 'Ugyldig språk.';
     if (Object.keys(feil).length) return svar(422, { feil: Object.values(feil)[0], felt: feil });
 
     try {
@@ -143,7 +145,7 @@ export function lagHandler(env: (key: string) => string | undefined, send = fetc
         },
         body: JSON.stringify({
           from: fra, to: [til], reply_to: felt.epost,
-          subject: northcastType ? 'Northcast – ' + northcastType : 'Ny henvendelse fra vortexlabs.no',
+          subject: (felt.sprak && felt.sprak !== 'nb' ? '[' + felt.sprak.toUpperCase() + '] ' : '') + (northcastType ? 'Northcast – ' + northcastType : 'Ny henvendelse fra vortexlabs.no'),
           text: northcastType ? 'Produkt: Northcast\nHenvendelsestype: ' + northcastType + '\n\n' + innhold : innhold,
         }),
         signal: AbortSignal.timeout(8000),
