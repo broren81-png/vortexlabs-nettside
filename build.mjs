@@ -12,6 +12,7 @@ import { RUTER } from './src/i18n/ruter.mjs';
 import { SPRAK, SPRAKKODER, STANDARDSPRAK } from './src/i18n/sprak.mjs';
 import tekstEn from './src/i18n/en/tekst.mjs';
 import tekstDe from './src/i18n/de/tekst.mjs';
+import { lagChallengeSider } from './src/challenge/sider.mjs';
 
 const rot = dirname(fileURLToPath(import.meta.url));
 const ut = join(rot, 'docs');
@@ -65,6 +66,7 @@ for (const [id, adresser] of Object.entries(RUTER)) {
 }
 for (const s of oversatte) if (!RUTER[s.id] || RUTER[s.id][s.sprak] !== s.sti) throw new Error(`${s.sprak}-side ${s.sti} står ikke i ruter.mjs`);
 for (const k of Object.keys(TEKSTER)) if (!SPRAK[k]) throw new Error('Ukjent språk ' + k);
+sider.push(...lagChallengeSider(json('config/challenge.json'), priser));
 
 // Språkversjoner av samme side (hreflang) og hvilke sider som finnes på hvert språk (meny og bunntekst).
 const grupper = new Map();
@@ -85,6 +87,8 @@ if (dupl.length) throw new Error('Doble adresser: ' + dupl.join(', '));
 const urler = [];
 for (const s of sider) {
   let html = medSkraastrek(side(s)).replaceAll('VERSJON', versjon).replace('JS_HASH', jsHash);
+  // Sensitive challenge pages never load analytics, even with previous consent.
+  if (s.challengeSecure) html = html.replace(/<script src="\/assets\/samtykke\.js[^>]*><\/script>\n?/, '');
   const fil = s.fil ? join(ut, s.fil) : join(ut, s.sti === '/' ? 'index.html' : s.sti.slice(1) + '/index.html');
   mkdirSync(dirname(fil), { recursive: true });
   writeFileSync(fil, html);

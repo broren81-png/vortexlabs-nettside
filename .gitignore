@@ -1,1 +1,7 @@
 _raa/
+node_modules/
+.env
+.env.*
+!*.env.example
+test-results/
+playwright-report/

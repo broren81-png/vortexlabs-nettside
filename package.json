@@ -1,0 +1,16 @@
+{
+  "name": "vortexlabs-nettside",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node sjekk.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:db": "node tests/run-challenge.mjs db",
+    "test:browser": "node tests/run-challenge.mjs browser"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "pg": "8.16.3"
+  }
+}

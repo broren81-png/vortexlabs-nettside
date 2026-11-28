@@ -31,7 +31,7 @@ for (const f of html) {
   const kan = (s.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
   if (er404) { if (!/name="robots" content="noindex"/.test(s)) feil.push('404: mangler noindex'); }
   else if (kan !== forventet) feil.push(`${navn}: canonical ${kan} ≠ ${forventet}`);
-  else kanoniske.add(kan);
+  else if (!/name="robots" content="noindex/.test(s)) kanoniske.add(kan);
 
   const og = (s.match(/<meta property="og:image" content="https:\/\/vortexlabs\.no([^"]*)"/) || [])[1];
   if (!og || !finnes(og)) feil.push(`${navn}: og:image mangler eller finnes ikke (${og})`);
