@@ -1,0 +1,11 @@
+{
+  "_merknad": "Veiledende kurser: NOK per 1 enhet. Oppdateres med `node oppdater-valuta.mjs`. NOK er alltid den bindende prisen.",
+  "kilde": "Norges Bank",
+  "kildeUrl": "https://www.norges-bank.no/en/topics/Statistics/exchange_rates/",
+  "dato": "2026-11-27",
+  "kurser": {
+    "USD": 9.7518,
+    "GBP": 12.7958,
+    "EUR": 10.685
+  }
+}

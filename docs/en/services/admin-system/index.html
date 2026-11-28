@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="ingen-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin system for orders and jobs | Vortex Labs Norway</title>
+<meta name="description" content="An internal admin system for orders, jobs, customers and invoicing data, tailored to how you work. See the system we use for HentBilen.">
+<link rel="canonical" href="https://vortexlabs.no/en/services/admin-system/">
+<link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/administrasjonssystem/">
+<link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/admin-system/">
+<link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/verwaltungssystem/">
+<link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/administrasjonssystem/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-MQzulgfvrnqkGtO+rFXQXTkE943NmN0q+XCXJ+zF1B8=' https://www.googletagmanager.com; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:site_name" content="Vortex Labs Norway">
+<meta property="og:title" content="Admin system for orders and jobs | Vortex Labs Norway">
+<meta property="og:description" content="An internal admin system for orders, jobs, customers and invoicing data, tailored to how you work. See the system we use for HentBilen.">
+<meta property="og:url" content="https://vortexlabs.no/en/services/admin-system/">
+<meta property="og:image" content="https://vortexlabs.no/bilder/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Admin system for orders and jobs | Vortex Labs Norway">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1511">
+<link rel="icon" href="/bilder/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=8781c16107">
+<script>document.documentElement.classList.remove('ingen-js')</script>
+<script type="application/json" id="valutadata">{"_merknad":"Veiledende kurser: NOK per 1 enhet. Oppdateres med `node oppdater-valuta.mjs`. NOK er alltid den bindende prisen.","kilde":"Norges Bank","kildeUrl":"https://www.norges-bank.no/en/topics/Statistics/exchange_rates/","dato":"2026-11-27","kurser":{"USD":9.7518,"GBP":12.7958,"EUR":10.685}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://vortexlabs.no/#organisasjon","name":"Vortex Labs Norway","legalName":"Martinsen Drift og Utvikling","url":"https://vortexlabs.no/","email":"broren81@gmail.com","logo":"https://vortexlabs.no/bilder/favicon.svg","vatID":"NO935046734MVA","taxID":"935046734","address":{"@type":"PostalAddress","streetAddress":"Bilittvegen 44","postalCode":"2848","addressLocality":"Skreia","addressCountry":"NO"},"areaServed":{"@type":"Country","name":"Norge"},"knowsAbout":["Nettsider","Apputvikling","Webapplikasjoner","Bedriftssystemer"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Can the system export to our accounting software?","acceptedAnswer":{"@type":"Answer","text":"Invoicing data can be exported, for example as CSV. A direct connection to accounting software depends on the software and is clarified in the quote."}},{"@type":"Question","name":"Can staff use it on their phones?","acceptedAnswer":{"@type":"Answer","text":"Yes. For HentBilen, drivers have their own mobile screens showing only their jobs."}},{"@type":"Question","name":"Who owns the system?","acceptedAnswer":{"@type":"Answer","text":"Ownership and rights are agreed in writing in the quote before we start."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Custom admin and order management system","provider":{"@id":"https://vortexlabs.no/#organisasjon"},"areaServed":{"@type":"Country","name":"Worldwide"},"offers":{"@type":"Offer","priceCurrency":"NOK","price":19990,"description":"Starting price excl. VAT"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vortexlabs.no/en/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://vortexlabs.no/en/services/"},{"@type":"ListItem","position":3,"name":"Admin system","item":"https://vortexlabs.no/en/services/admin-system/"}]}</script>
+</head>
+<body>
+<a class="hopp" href="#innhold">Skip to content</a>
+<header class="topp">
+  <div class="ramme">
+    <a class="logo" href="/en/"><img src="/bilder/favicon.svg" alt="" width="30" height="30">Vortex Labs Norway</a>
+    <div class="sprakvelger" role="group" aria-label="Language"><a href="/tjenester/administrasjonssystem/" hreflang="nb" lang="nb" data-sprak="nb"><span aria-hidden="true">NO</span><span class="skjult-tittel">Norsk</span></a><a href="/en/services/admin-system/" hreflang="en" lang="en" data-sprak="en" aria-current="true"><span aria-hidden="true">EN</span><span class="skjult-tittel">English</span></a><a href="/de/leistungen/verwaltungssystem/" hreflang="de" lang="de" data-sprak="de"><span aria-hidden="true">DE</span><span class="skjult-tittel">Deutsch</span></a></div>
+    <nav aria-label="Main menu">
+      <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">Menu</button>
+      <ul class="meny" id="meny">
+        <li><a href="/en/website-development/">Websites</a></li>
+        <li><a href="/en/app-development/">App development</a></li>
+        <li><a href="/en/business-software/">Business software</a></li>
+        <li><a href="/en/pricing/">Pricing</a></li>
+        <li><a href="/en/apps-for-sale/">Apps for sale</a></li>
+        <li><a href="/en/projects/">Projects</a></li>
+        <li><a href="/en/about/">About</a></li>
+        <li class="cta"><a href="/en/contact/">Contact</a></li>
+        <li class="meny-sprak"><div class="sprakvelger sprakvelger-meny" role="group" aria-label="Language"><a href="/tjenester/administrasjonssystem/" hreflang="nb" lang="nb" data-sprak="nb">Norsk</a><a href="/en/services/admin-system/" hreflang="en" lang="en" data-sprak="en" aria-current="true">English</a><a href="/de/leistungen/verwaltungssystem/" hreflang="de" lang="de" data-sprak="de">Deutsch</a></div></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="innhold">
+<nav class="brodsmuler" aria-label="Breadcrumb"><div class="ramme"><ol><li><a href="/en/">Home</a></li><li><a href="/en/services/">Services</a></li><li aria-current="page">Admin system</li></ol></div></nav><section class="hero liten"><svg class="virvel" viewBox="0 0 900 900" aria-hidden="true" focusable="false">
+  <circle class="r1" cx="450" cy="450" r="420" stroke="#7BE0A8" stroke-opacity=".18" stroke-width="2" stroke-dasharray="900 1740"/>
+  <circle class="r2" cx="450" cy="450" r="330" stroke="#7BE0A8" stroke-opacity=".28" stroke-width="3" stroke-dasharray="620 1450"/>
+  <circle class="r3" cx="450" cy="450" r="240" stroke="#B9F2D2" stroke-opacity=".22" stroke-width="2" stroke-dasharray="400 1100"/>
+  <circle class="r4" cx="450" cy="450" r="150" stroke="#7BE0A8" stroke-opacity=".35" stroke-width="4" stroke-dasharray="240 700"/>
+</svg><div class="ramme"><span class="merkelapp">Admin system</span><h1>Admin system <em>for orders and jobs</em></h1><p class="ingress">When spreadsheets, email and sticky notes no longer cope, you can get a system that brings customers, requests, jobs and invoicing data together in one place, tailored to how your business works.</p>
+    <p class="prisetikett">Starting prices, excl. VAT</p><ul class="prisbrikker"><li>Web app from <strong><span data-nok="19990">NOK 19,990</span></strong></li></ul><p class="liten-tekst" style="margin-bottom:22px">A fixed price is agreed before we start.</p>
+    <div class="knapper"><a class="knapp prim" href="/en/contact/?tjeneste=bedriftssystem&amp;kilde=%2Fen%2Fservices%2Fadmin-system%2F">Tell us what you need</a><a class="knapp sek" href="/en/projects/hentbilen/">See the HentBilen system</a></div></div></section>
+<section class=""><div class="ramme"><div class="seksjonstopp fram"><span class="overtittel">Challenges</span><h2>When your operations outgrow the spreadsheet</h2></div><div class="rutenett r3"><div class="kort fram"><h3>Information in many places</h3><p>Customers in one spreadsheet, jobs in email and appointments on the phone.</p></div><div class="kort fram"><h3>Manual double entry</h3><p>The same information is typed in several times, and mistakes creep in.</p></div><div class="kort fram"><h3>Hard to invoice correctly</h3><p>Surcharges and changes get lost before the invoice is sent.</p></div></div></div></section>
+<section class="flate"><div class="ramme"><div class="rutenett r2"><div class="fram"><span class="overtittel">Why</span><h2>A system built for your workflow</h2><p class="lead" style="margin-bottom:14px">We map how a job moves from request to invoice in your business, and build a system that follows that flow.</p><p class="lead" style="margin-bottom:14px">The system can have separate roles for administration and staff, so everyone sees what they need. Important rules, such as a job not being able to skip steps, are enforced in the database.</p></div><div class="fram"><span class="overtittel">Features</span><h2>Possible features</h2><ul class="hake"><li>Customer register with search and follow-up</li><li>Inbox for requests from the website</li><li>Quotes and jobs with a status log</li><li>Assigning jobs to staff</li><li>Invoicing data with export</li><li>Overview and key figures</li></ul></div></div></div></section>
+<section class="flate"><div class="ramme"><div class="seksjonstopp fram"><span class="overtittel">Pricing</span><h2>What does an admin system cost?</h2><p class="lead">An admin system is a web app. We start by mapping your needs, and you get a fixed price before we begin. Larger systems are priced by agreement.</p></div><div class="rutenett r2"><div class="kort fram"><h3>Web app</h3><p class="fra" style="margin:6px 0 12px">from <span data-nok="19990">NOK 19,990</span> <small>excl. VAT</small></p><ul class="hake"><li>Browser-based application</li><li>Custom user interface</li><li>Works on mobile and desktop</li><li>Digitalisation of work tasks</li></ul></div></div>
+      <p class="forbehold">Common add-ons: user accounts and login from <span data-nok="7500">NOK 7,500</span>, admin panel from <span data-nok="12500">NOK 12,500</span>. All prices excl. VAT. Use the <a href="/en/pricing/#kalkulator">price calculator</a> for an indicative estimate, or request a concrete quote with a fixed price.</p></div></section>
+<section class="flate"><div class="ramme"><article class="fremhevet-prosjekt fram"><div class="fp-tekst"><span class="overtittel">From our own projects</span><h3><img src="/bilder/hentbilen.png" alt="" width="40" height="40">HentBilen</h3><p>HentBilen runs on a system we built ourselves: requests from the website, quotes, jobs with driver and vehicle, collection and delivery checks with photos and signature, and invoicing data with export.</p><div class="knapper"><a class="knapp mork" href="/en/projects/hentbilen/">See the HentBilen project</a></div></div><a class="fp-bilde" href="/en/projects/hentbilen/" tabindex="-1" aria-hidden="true"><img src="/bilder/hb-forside.webp" alt="" loading="lazy"></a></article></div></section>
+<section class=""><div class="ramme"><div class="seksjonstopp fram"><span class="overtittel">Questions and answers</span><h2>Frequently asked questions</h2></div><div class="faq smal"><details class="fram"><summary>Can the system export to our accounting software?</summary><p>Invoicing data can be exported, for example as CSV. A direct connection to accounting software depends on the software and is clarified in the quote.</p></details><details class="fram"><summary>Can staff use it on their phones?</summary><p>Yes. For HentBilen, drivers have their own mobile screens showing only their jobs.</p></details><details class="fram"><summary>Who owns the system?</summary><p>Ownership and rights are agreed in writing in the quote before we start.</p></details></div></div></section>
+<section class="tett"><div class="ramme"><div class="seksjonstopp fram"><span class="overtittel">Read more</span><h2>Related pages</h2></div><ul class="lenkeliste fram"><li><a href="/en/services/customer-portal/">Customer portals</a></li><li><a href="/en/business-software/">Business software</a></li></ul></div></section>
+<section class="tett"><div class="ramme"><div class="avslutt fram"><div><h2>Ready to get started?</h2><p>Free and without obligation. You get a fixed price before we start.</p></div><a class="knapp prim" href="/en/contact/?tjeneste=bedriftssystem&amp;kilde=%2Fen%2Fservices%2Fadmin-system%2F">Tell us what you need</a></div></div></section>
+</main>
+<footer class="bunn">
+  <div class="ramme">
+    <div>
+      <a class="logo" href="/en/"><img src="/bilder/favicon.svg" alt="" width="30" height="30">Vortex Labs Norway</a>
+      <p>Independent development studio in Norway. Websites, mobile apps and custom business software for clients in Norway and internationally.</p>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        <li><a href="/en/services/">All services</a></li>
+        <li><a href="/en/website-development/">Website development</a></li>
+        <li><a href="/en/app-development/">App development</a></li>
+        <li><a href="/en/business-software/">Business software</a></li>
+        <li><a href="/en/maintenance/">Maintenance and support</a></li>
+        <li><a href="/en/pricing/">Pricing and price calculator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Apps for sale</h2>
+      <ul>
+        <li><a href="/en/apps-for-sale/">Ready-made apps for sale</a></li>
+        <li><a href="/en/projects/northcast/">Northcast</a></li>
+        <li><a href="/en/projects/kalorivenn/">KaloriVenn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/en/projects/">Our projects</a></li>
+        <li><a href="/en/industries/">Industries</a></li>
+        <li><a href="/en/articles/">Articles</a></li>
+        <li><a href="/en/about/">About us</a></li>
+        <li><a href="/en/contact/">Contact</a></li>
+        <li><a href="/en/privacy/">Privacy</a></li>
+        <li class="krever-js"><button type="button" class="lenkeknapp" data-samtykke="endre">Cookie settings</button></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:broren81@gmail.com">broren81@gmail.com</a></li>
+        <li>Bilittvegen 44, 2848 Skreia, Norway</li>
+        <li>Org. no. 935 046 734 MVA</li>
+      </ul>
+    </div>
+    <div class="juridisk">
+      <span>© 2026 Vortex Labs Norway is a trade name of Martinsen Drift og Utvikling (sole proprietorship), org. no. 935 046 734 MVA.</span>
+      <span>All business prices exclude VAT.</span>
+    </div>
+  </div>
+</footer>
+<dialog class="lysboks" id="lysboks" aria-label="Enlarged image"><button type="button" aria-label="Close">×</button></dialog>
+<script src="/assets/samtykke.js?v=8781c16107" defer></script>
+<script src="/assets/app.js?v=8781c16107" defer></script>
+</body>
+</html>

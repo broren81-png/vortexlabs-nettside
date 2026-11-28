@@ -1,11 +1,22 @@
 // Tidsavgrensede kampanjepriser for apper til salgs (config/salg.json: produkt.kampanje).
 // Kampanjeprisen vises bare fra og med start til og med slutt. assets/app.js skjuler den
 // automatisk etter sluttdato, så siden faller tilbake til ordinær prisantydning uten nytt bygg.
+// Beløp og periode kommer alltid fra config/salg.json. Bare tekstene (KT) varierer med språket.
 import { esc, kr } from './layout.mjs';
+import { dato, nok } from './i18n/sprak.mjs';
 
-const MANEDER = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
-export const datoTekst = (iso) => { const [a, m, d] = iso.split('-').map(Number); return `${d}. ${MANEDER[m - 1]} ${a}`; };
+export const datoTekst = (iso) => dato(iso, 'nb');
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+// Kampanjetekster per språk. navn: null betyr navnet fra konfigurasjonen (norsk).
+export const KAMPANJETEKST = {
+  nb: { navn: null, frist: (slutt) => `Tidsbegrenset tilbud – gjelder til og med ${dato(slutt, 'nb', false)}`, utloper: 'Utløper om', knapp: 'Benytt åpningstilbudet', eksMva: 'eks. mva.', belop: kr, valuta: false },
+  en: { navn: 'Launch offer', frist: (slutt) => `Limited-time offer – valid until ${dato(slutt, 'en', false)} (Norwegian time)`, utloper: 'Ends in', knapp: 'Request this offer', eksMva: 'excl. VAT', belop: (n) => nok(n, 'en'), valuta: true },
+  de: { navn: 'Eröffnungsangebot', frist: (slutt) => `Zeitlich begrenztes Angebot – gültig bis einschließlich ${dato(slutt, 'de', false)} (norwegische Zeit)`, utloper: 'Endet in', knapp: 'Angebot anfragen', eksMva: 'zzgl. MwSt.', belop: (n) => nok(n, 'de'), valuta: true },
+};
+const kampanjenavn = (k, KT) => KT.navn || k.navn;
+// data-nok gir grunnlag for veiledende omregning i andre valutaer (bare på oversatte sider).
+const nokAttr = (KT, n) => (KT.valuta ? ` data-nok="${n}"` : '');
 
 // Dagens dato i Norge (byggetidspunkt).
 export const idagNorge = (naa = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Oslo' }).format(naa);
@@ -26,19 +37,20 @@ export const aktivKampanje = (produkt, idag = idagNorge()) => {
 
 // Prisrader i faktaboksen. Med aktiv kampanje: kampanjepris og periode, og ordinær prisantydning
 // skjult til kampanjen er over.
-export function prisRader(produkt, etikett = 'Prisantydning') {
-  const ordinaer = `${kr(produkt.pris.belop)} eks. mva.`;
+export function prisRader(produkt, etikett = 'Prisantydning', KT = KAMPANJETEKST.nb) {
+  const ordinaer = `<span${nokAttr(KT, produkt.pris.belop)}>${KT.belop(produkt.pris.belop)}</span> ${KT.eksMva}`;
+  const enkel = KT.valuta ? ordinaer : `${kr(produkt.pris.belop)} eks. mva.`;
   const k = aktivKampanje(produkt);
-  if (!k) return { html: `<div><dt>${etikett}</dt><dd class="northcast-pris">${ordinaer}</dd></div>`, gjeldende: ordinaer };
+  if (!k) return { html: `<div><dt>${etikett}</dt><dd class="northcast-pris">${enkel}</dd></div>`, gjeldende: enkel };
+  const kamp = KT.valuta ? `<span${nokAttr(KT, k.belop)}>${KT.belop(k.belop)}</span> ${KT.eksMva}` : `${kr(k.belop)} eks. mva.`;
   return {
-    html: `<div class="kampanje-fakta" data-kampanje-slutt="${k.slutt}"><dt><span class="kampanje-merke">${esc(k.navn)}</span></dt><dd class="northcast-pris">${kr(k.belop)} eks. mva.</dd><dd class="kampanje-periode">${fristTekst(k)}</dd></div>
-      <div data-kampanje-etter="${k.slutt}" hidden><dt>${etikett}</dt><dd class="northcast-pris">${ordinaer}</dd></div>`,
-    gjeldende: `${kr(k.belop)} eks. mva.`,
+    html: `<div class="kampanje-fakta" data-kampanje-slutt="${k.slutt}"><dt><span class="kampanje-merke">${esc(kampanjenavn(k, KT))}</span></dt><dd class="northcast-pris">${kamp}</dd><dd class="kampanje-periode">${KT.frist(k.slutt)}</dd></div>
+      <div data-kampanje-etter="${k.slutt}" hidden><dt>${etikett}</dt><dd class="northcast-pris">${enkel}</dd></div>`,
+    gjeldende: kamp,
   };
 }
 
-const kortDato = (iso) => datoTekst(iso).replace(/ \d{4}$/, '');
-export const fristTekst = (k) => `Tidsbegrenset tilbud – gjelder til og med ${kortDato(k.slutt)}`;
+export const fristTekst = (k, KT = KAMPANJETEKST.nb) => KT.frist(k.slutt);
 
 // Tidspunktet kampanjen utløper: midnatt norsk tid etter sluttdatoen, med riktig tidssoneforskyvning.
 export function utlopTidspunkt(slutt) {
@@ -51,23 +63,23 @@ export function utlopTidspunkt(slutt) {
 }
 
 // Kampanjestripe øverst på siden. tilbud: [{ produkt, sti, kontakt }]. Tom streng uten aktiv kampanje.
-export function kampanjeBanner(tilbud) {
+export function kampanjeBanner(tilbud, KT = KAMPANJETEKST.nb) {
   const aktive = tilbud.filter((t) => t.produkt && aktivKampanje(t.produkt));
   if (!aktive.length) return '';
   const k = aktivKampanje(aktive[0].produkt);
   const slutt = aktive.map((t) => t.produkt.kampanje.slutt).sort().at(-1);
-  return `<section class="kampanjebanner" data-kampanje-slutt="${slutt}" aria-label="${esc(k.navn)}">
+  return `<section class="kampanjebanner" data-kampanje-slutt="${slutt}" aria-label="${esc(kampanjenavn(k, KT))}">
   <div class="ramme">
     <div class="kampanje-info">
-      <span class="kampanje-merke">${esc(k.navn)}</span>
-      <p class="kampanje-frist">${fristTekst(k)}</p>
-      <p class="kampanje-nedtelling" data-nedtelling="${utlopTidspunkt(slutt)}" hidden>Utløper om <span></span></p>
+      <span class="kampanje-merke">${esc(kampanjenavn(k, KT))}</span>
+      <p class="kampanje-frist">${KT.frist(k.slutt)}</p>
+      <p class="kampanje-nedtelling" data-nedtelling="${utlopTidspunkt(slutt)}" hidden>${KT.utloper} <span></span></p>
     </div>
     <ul class="kampanje-tilbud">
       ${aktive.map((t) => `<li data-kampanje-slutt="${t.produkt.kampanje.slutt}">
         <span class="kampanje-produkt">${t.sti ? `<a href="${t.sti}">${esc(t.produkt.navn)}</a>` : esc(t.produkt.navn)}</span>
-        <span class="kampanje-pris">${kr(t.produkt.kampanje.belop)} <small>eks. mva.</small></span>
-        <a class="knapp prim" href="${t.kontakt}">Benytt åpningstilbudet</a>
+        <span class="kampanje-pris">${KT.valuta ? `<span${nokAttr(KT, t.produkt.kampanje.belop)}>${KT.belop(t.produkt.kampanje.belop)}</span>` : kr(t.produkt.kampanje.belop)} <small>${KT.eksMva}</small></span>
+        <a class="knapp prim" href="${t.kontakt}" data-maal="kampanje" data-produkt="${t.produkt.id}">${KT.knapp}</a>
       </li>`).join('\n      ')}
     </ul>
   </div>

@@ -1,8 +1,9 @@
 import { esc, hake } from './layout.mjs';
-import { prisRader, kampanjeBanner } from './kampanje.mjs';
+import { prisRader, kampanjeBanner, KAMPANJETEKST } from './kampanje.mjs';
 
 // Norsk produkttekst. Ruter, henvendelsestyper og beløp beholdes ved oversettelse.
-const tekst = {
+// Oversettelser har samme form og ligger i src/i18n/<språk>/. Beløp og status kommer fra config/salg.json.
+export const tekst = {
   tittel: 'Northcast – fiskeapp og campingapp til salgs',
   beskrivelse: 'Northcast er en premium friluftsapp for fiske, camping og bobil i Europa. iOS og Android under utvikling. Se salgsvilkår og be om privat demonstrasjon.',
   ingress: 'Finn fiskeplasser, sjekk hvor du kan parkere, og se hvor gangadkomsten starter. Northcast samler kart, lokal informasjon og treff for fiskere, campere og bobilreisende.',
@@ -62,6 +63,21 @@ const tekst = {
     sporsmal: 'Ønsker du å diskutere mulighetene?',
     kontakt: 'Kontakt oss for en uforpliktende samtale og privat demonstrasjon.',
   },
+  etiketter: { pris: 'Prisantydning:', plattform: 'Plattform', utvikling: 'Utviklingsstatus', salg: 'Salgsstatus', marked: 'Marked', salgsmodell: 'Salgsmodell' },
+  prismerknad: 'Selgers ønskede pris. Ingen uavhengig verdivurdering.',
+  merLenke: 'Se funksjoner, overtakelse og mulige utvidelser →',
+  bildeAlt: 'Northcast-profilbilde med fjell, fiske og bobil',
+  tilbake: '← Apper til salgs',
+  implementert: 'Implementert i utviklingsversjonen',
+  implementertMerknad: 'Funksjonene finnes i utviklingskoden. Lansering og full verifisering på telefon gjenstår.',
+  planlagtTittel: 'Planlagte funksjoner og utvidelser',
+  demoTittel: 'Privat demonstrasjon',
+  demoTekst: 'Vi viser utviklingsversjonen og går gjennom funksjoner, teknisk oppsett og hva som gjenstår før lansering.',
+  overtakelseTittel: 'Dette kan inngå i en full overtakelse',
+  driftTittel: 'Drift og teknisk overlevering',
+  driftAvsnitt: ['Kjøper kan eie og drive produktet selv. Videreutvikling tilbys som en valgfri tjeneste.', 'Før en avtale går vi gjennom rettigheter, tredjepartslisenser og tekniske avhengigheter, blant annet kart- og datakilder, skytjenester og utviklerkontoer. Oppgjør og overdragelse skjer etter skriftlig avtale.'],
+  interessert: 'Interessert i Northcast?',
+  produkt: null, // oversatte produktfelt (kategorinavn, plattform, ...). null = config/salg.json
   handlinger: [
     ['northcast-demo', 'Be om privat demonstrasjon'],
     ['northcast-kjop', 'Meld kjøpsinteresse'],
@@ -70,56 +86,61 @@ const tekst = {
 };
 
 export const northcastHenvendelser = tekst.handlinger.map(([id, navn]) => [id, 'Northcast – ' + navn]);
-const northcastKontakt = (id, kilde) => `/kontakt/?tjeneste=${id}&amp;produkt=northcast&amp;kilde=${encodeURIComponent(kilde)}`;
-const kontakthandlinger = (kilde) => `<div class="knapper northcast-handlinger">${tekst.handlinger.map(([id, navn], i) =>
-  `<a class="knapp ${i === 0 ? 'prim' : 'sek'}" href="${northcastKontakt(id, kilde)}">${esc(navn)}</a>`).join('')}</div>`;
 
-export function northcastPresentasjon(produkt, detalj = false) {
-  const kilde = detalj ? '/prosjekter/northcast/' : '/kjop-app/';
+// Språkkontekst: tekster og adresser. Norsk er standard. Oversatte sider sender inn sin egen.
+export const NB = { T: tekst, KT: KAMPANJETEKST.nb, kontakt: '/kontakt/', kjopApp: '/kjop-app/', prosjekt: '/prosjekter/northcast/' };
+const northcastKontakt = (id, kilde, L = NB) => `${L.kontakt}?tjeneste=${id}&amp;produkt=northcast&amp;kilde=${encodeURIComponent(kilde)}`;
+const kontakthandlinger = (kilde, L = NB) => `<div class="knapper northcast-handlinger">${L.T.handlinger.map(([id, navn], i) =>
+  `<a class="knapp ${i === 0 ? 'prim' : 'sek'}" href="${northcastKontakt(id, kilde, L)}">${esc(navn)}</a>`).join('')}</div>`;
+
+export function northcastPresentasjon(produkt, detalj = false, L = NB) {
+  const T = L.T, e = T.etiketter, pf = { ...produkt, ...(T.produkt || {}) };
+  const kilde = detalj ? L.prosjekt : L.kjopApp;
   const overskrift = detalj ? 'h1' : 'h3';
   return `<article class="northcast-premium">
   <div class="northcast-kopi">
-    <p class="northcast-kategori">${esc(produkt.kategorinavn)}</p>
+    <p class="northcast-kategori">${esc(pf.kategorinavn)}</p>
     <${overskrift}>Northcast</${overskrift}>
-    <p class="northcast-lead">${esc(tekst.ingress)}</p>
+    <p class="northcast-lead">${esc(T.ingress)}</p>
     <dl class="northcast-fakta">
-      ${prisRader(produkt, 'Prisantydning:').html}
-      <div><dt>Plattform</dt><dd>${esc(produkt.plattform)}</dd></div>
-      <div><dt>Utviklingsstatus</dt><dd>${esc(produkt.utviklingsstatus)}</dd></div>
-      <div><dt>Salgsstatus</dt><dd>${esc(produkt.salgsstatusTekst)}</dd></div>
-      <div><dt>Marked</dt><dd>${esc(produkt.marked)}</dd></div>
-      <div><dt>Salgsmodell</dt><dd>${esc(produkt.salgsmodell)}</dd></div>
+      ${prisRader(produkt, e.pris, L.KT).html}
+      <div><dt>${e.plattform}</dt><dd>${esc(pf.plattform)}</dd></div>
+      <div><dt>${e.utvikling}</dt><dd>${esc(pf.utviklingsstatus)}</dd></div>
+      <div><dt>${e.salg}</dt><dd>${esc(pf.salgsstatusTekst)}</dd></div>
+      <div><dt>${e.marked}</dt><dd>${esc(pf.marked)}</dd></div>
+      <div><dt>${e.salgsmodell}</dt><dd>${esc(pf.salgsmodell)}</dd></div>
     </dl>
-    <p><strong>${esc(tekst.support.tittel)}</strong></p>
-    <p class="northcast-prismerknad">Selgers ønskede pris. Ingen uavhengig verdivurdering.</p>
-    ${kontakthandlinger(kilde)}${detalj ? '' : '<p class="northcast-detalj"><a href="/prosjekter/northcast/">Se funksjoner, overtakelse og mulige utvidelser →</a></p>'}
+    <p><strong>${esc(T.support.tittel)}</strong></p>
+    <p class="northcast-prismerknad">${T.prismerknad}</p>
+    ${kontakthandlinger(kilde, L)}${detalj ? '' : `<p class="northcast-detalj"><a href="${L.prosjekt}">${T.merLenke}</a></p>`}
   </div>
-  <figure class="northcast-profil"><img src="${esc(produkt.ikon)}" width="480" height="480" alt="Northcast-profilbilde med fjell, fiske og bobil" ${detalj ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>
+  <figure class="northcast-profil"><img src="${esc(produkt.ikon)}" width="480" height="480" alt="${T.bildeAlt}" ${detalj ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>
 </article>`;
 }
 
-export function northcastProsjektside(produkt) {
+export function northcastProsjektside(produkt, L = NB, sti = produkt.prosjektsti) {
+  const T = L.T, tekst = T;
   return {
-    sti: produkt.prosjektsti,
-    tittel: tekst.tittel + ' | Vortex Labs Norway',
-    beskrivelse: tekst.beskrivelse,
+    sti,
+    tittel: T.tittel + ' | Vortex Labs Norway',
+    beskrivelse: T.beskrivelse,
     bilde: produkt.ikon,
-    innhold: `${kampanjeBanner([{ produkt, sti: '', kontakt: northcastKontakt('northcast-kjop', '/prosjekter/northcast/') }])}
+    innhold: `${kampanjeBanner([{ produkt, sti: '', kontakt: northcastKontakt('northcast-kjop', L.prosjekt, L) }], L.KT)}
 <section class="tett"><div class="ramme">
-  <p><a href="/kjop-app/">← Apper til salgs</a></p>
-  ${northcastPresentasjon(produkt, true)}
+  <p><a href="${L.kjopApp}">${T.tilbake}</a></p>
+  ${northcastPresentasjon(produkt, true, L)}
 </div></section>
 <section class="flate"><div class="ramme">
-  <div class="seksjonstopp"><h2>Implementert i utviklingsversjonen</h2><p class="lead">${esc(tekst.intro)} Funksjonene finnes i utviklingskoden. Lansering og full verifisering på telefon gjenstår.</p></div>
+  <div class="seksjonstopp"><h2>${T.implementert}</h2><p class="lead">${esc(tekst.intro)} ${T.implementertMerknad}</p></div>
   <div class="rutenett r3">${tekst.funksjoner.map(([navn, detalj]) => `<article class="kort"><h3>${esc(navn)}</h3><p>${esc(detalj)}</p></article>`).join('')}</div>
 </div></section>
 <section class="tett"><div class="ramme rutenett r2">
-  <div><h2>Planlagte funksjoner og utvidelser</h2>${hake(tekst.planlagt.map(esc))}</div>
-  <div><h2>Privat demonstrasjon</h2><p>Vi viser utviklingsversjonen og går gjennom funksjoner, teknisk oppsett og hva som gjenstår før lansering.</p></div>
+  <div><h2>${T.planlagtTittel}</h2>${hake(tekst.planlagt.map(esc))}</div>
+  <div><h2>${T.demoTittel}</h2><p>${T.demoTekst}</p></div>
 </div></section>
 <section class="flate"><div class="ramme rutenett r2">
-  <div><h2>Dette kan inngå i en full overtakelse</h2>${hake(tekst.overtakelse.map(esc))}</div>
-  <div><h2>Drift og teknisk overlevering</h2><p>Kjøper kan eie og drive produktet selv. Videreutvikling tilbys som en valgfri tjeneste.</p><p>Før en avtale går vi gjennom rettigheter, tredjepartslisenser og tekniske avhengigheter, blant annet kart- og datakilder, skytjenester og utviklerkontoer. Oppgjør og overdragelse skjer etter skriftlig avtale.</p></div>
+  <div><h2>${T.overtakelseTittel}</h2>${hake(tekst.overtakelse.map(esc))}</div>
+  <div><h2>${T.driftTittel}</h2>${T.driftAvsnitt.map((a) => `<p>${a}</p>`).join('')}</div>
 </div></section>
 <section class="tett" aria-labelledby="northcast-support"><div class="ramme">
   <article class="kort">
@@ -136,12 +157,12 @@ export function northcastProsjektside(produkt) {
     <p>${esc(tekst.digitalPlattform.tilbud)}</p>
     <p><strong>${esc(tekst.digitalPlattform.eierskap)}</strong></p>
     <p>${esc(tekst.digitalPlattform.avgrensning)}</p>
-    <p><strong>${esc(tekst.digitalPlattform.sporsmal)} <a href="${northcastKontakt('northcast-demo', '/prosjekter/northcast/')}">${esc(tekst.digitalPlattform.kontakt)}</a></strong></p>
+    <p><strong>${esc(tekst.digitalPlattform.sporsmal)} <a href="${northcastKontakt('northcast-demo', L.prosjekt, L)}">${esc(tekst.digitalPlattform.kontakt)}</a></strong></p>
   </article>
 </div></section>
 <section class="tett"><div class="ramme">
-  <h2>Interessert i Northcast?</h2>
-  ${kontakthandlinger('/prosjekter/northcast/')}
+  <h2>${T.interessert}</h2>
+  ${kontakthandlinger(L.prosjekt, L)}
 </div></section>`,
   };
 }

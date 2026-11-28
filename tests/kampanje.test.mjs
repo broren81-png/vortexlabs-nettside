@@ -63,7 +63,7 @@ test('kampanjestripen: merking, priser, frist, nedtelling og knapp', () => {
   assert.match(html, /<span class="kampanje-merke">Åpningstilbud<\/span>/);
   assert.match(html, /Tidsbegrenset tilbud – gjelder til og med 11\. desember/);
   assert.match(html, /data-nedtelling="2999-12-12T00:00:00\+01:00"/);
-  assert.match(html, /KaloriVenn<\/a><\/span>\s*<span class="kampanje-pris">100 000 kr <small>eks\. mva\.<\/small><\/span>\s*<a class="knapp prim" href="\/kontakt\/\?tjeneste=kjop-app&amp;produkt=kalorivenn">Benytt åpningstilbudet<\/a>/);
+  assert.match(html, /KaloriVenn<\/a><\/span>\s*<span class="kampanje-pris">100 000 kr <small>eks\. mva\.<\/small><\/span>\s*<a class="knapp prim" href="\/kontakt\/\?tjeneste=kjop-app&amp;produkt=kalorivenn" data-maal="kampanje" data-produkt="kalorivenn">Benytt åpningstilbudet<\/a>/);
   assert.match(html, /Northcast<\/a><\/span>\s*<span class="kampanje-pris">150 000 kr/);
   assert.doesNotMatch(html, /249 000|499 000|%|før|spar/i, 'ingen førpriser eller rabattprosenter');
   assert.equal(ut('2000-01-01', '2000-01-14'), '', 'ingen stripe etter utløp');
