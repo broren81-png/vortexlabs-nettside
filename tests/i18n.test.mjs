@@ -241,7 +241,7 @@ test('lange tyske ord i overskrifter får myk orddeling, uten å røre tagger', 
 
 test('tysk Impressum har pliktopplysningene og lenkes fra tysk bunntekst', () => {
   const h = les('/de/impressum');
-  for (const x of ['Martinsen Drift og Utvikling', 'Glenn Raymond Martinsen', 'Bilittvegen 44', '2848 Skreia', 'Norwegen', '935 046 734', 'NO 935 046 734 MVA', 'mailto:', '§ 5 Digitale-Dienste-Gesetz', 'Einzelunternehmen']) assert.ok(h.includes(x), x);
+  for (const x of ['Martinsen Drift og Utvikling', 'Glenn Raymond Martinsen', 'Bilittvegen 44', '2848 Skreia', 'Norwegen', '935 046 734', 'NO 935 046 734 MVA', 'mailto:', '§ 5 Digitale-Dienste-Gesetz', 'Einzelunternehmen', 'nicht bereit und nicht verpflichtet']) assert.ok(h.includes(x), x);
   assert.match(h, /<html lang="de"/);
   assert.doesNotMatch(h, /<link rel="alternate" hreflang=/, 'ingen hreflang til sider som ikke finnes');
   assert.match(h, /<a href="\/en\/" hreflang="en"/, 'språkvelgeren peker til engelsk forside');

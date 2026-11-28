@@ -1,5 +1,5 @@
 // Impressum for de tyske sidene (§ 5 Digitale-Dienste-Gesetz). Bare opplysninger som allerede står på nettsiden.
-// Ingen påstander om tvisteløsning eller tilsyn: det må avklares før det eventuelt legges til.
+// Tvisteløsning: eieren har bestemt at foretaket ikke deltar i forbrukertvisteløsning (§ 36 VSBG).
 export const impressum = ({ FIRMA, EPOST, kontakt, personvern }) => ({
   tittel: 'Impressum | Vortex Labs Norway',
   beskrivelse: `Impressum von Vortex Labs Norway: Anbieterkennzeichnung nach § 5 DDG für ${FIRMA.navn}, Einzelunternehmen in Skreia, Norwegen.`,
@@ -17,6 +17,8 @@ export const impressum = ({ FIRMA, EPOST, kontakt, personvern }) => ({
 <p>Norwegische Mehrwertsteuernummer: ${FIRMA.mva}<br>Norwegen ist nicht Mitglied der EU. Eine Umsatzsteuer-Identifikationsnummer eines EU-Mitgliedstaats besteht daher nicht.</p>
 <h2>Verantwortlich für den Inhalt</h2>
 <p>Verantwortlich nach § 18 Abs. 2 Medienstaatsvertrag (MStV): Glenn Raymond Martinsen, Anschrift wie oben.</p>
+<h2>Verbraucherstreitbeilegung</h2>
+<p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 <h2>Datenschutz</h2>
 <p>Wie wir mit personenbezogenen Daten umgehen, lesen Sie in der <a href="${personvern}">Datenschutzerklärung</a>.</p>`,
 });
