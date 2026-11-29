@@ -105,7 +105,7 @@ test('first admin sign-in enrolls a TOTP factor, shows its QR code and only gran
   return json({});
  });
  const enrollment=await auth.signIn('admin@example.com','password');
- assert.deepEqual(enrollment,{qr:'data:image/svg+xml;charset=utf-8,%3Csvg%2F%3E',secret:'SECRET'});assert.equal(calls[1].body.factor_type,'totp');
+ assert.deepEqual(enrollment,{qr:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg"/>'),secret:'SECRET'});assert.equal(calls[1].body.factor_type,'totp');
  assert.equal(await auth.verify('123456'),'aal2');
  const enrolledAlready=createAdminAuth('https://test.supabase.co/functions/v1/challenge','p',async url=>url.includes('/token?')?json({access_token:'a',user:{factors:[{id:'f',factor_type:'totp',status:'verified'}]}}):json({id:'c'}));
  assert.equal(await enrolledAlready.signIn('a@example.com','pw'),null);

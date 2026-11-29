@@ -1,3 +1,13 @@
+// Supabase returns the TOTP QR code as an SVG data URI (raw, percent-encoded or base64),
+// sometimes without an SVG namespace, which <img> refuses to render. Normalize it.
+export function qrImage(value) {
+ const raw=String(value || ''),m=raw.match(/^data:image\/svg\+xml([^,]*),(.*)$/s);
+ if(!m) return raw;
+ let svg=m[1].includes(';base64')?atob(m[2]):m[2];
+ if(!svg.includes('<')) { try { svg=decodeURIComponent(svg); } catch { return raw; } }
+ if(!/<svg[^>]*\sxmlns=/.test(svg)) svg=svg.replace(/<svg\b/,'<svg xmlns="http://www.w3.org/2000/svg"');
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
 // Public Auth REST API; no signup, no token storage, no automatic refresh.
 export function createAdminAuth(endpoint,publishableKey,fetcher=fetch) {
  const base=endpoint?new URL(endpoint).origin+'/auth/v1':'';
@@ -21,9 +31,7 @@ export function createAdminAuth(endpoint,publishableKey,fetcher=fetch) {
     const enrolled=await call('/factors',{factor_type:'totp',friendly_name:`Vortex Challenge ${Date.now()}`});
     if(!enrolled.id || !enrolled.totp?.qr_code) {await this.signOut();throw new Error('Kunne ikke starte oppsett av tofaktor.');}
     factor=enrolled.id;
-    // Supabase returns a raw SVG after "data:image/svg+xml;utf-8,"; encode it so <img> can render it.
-    const raw=String(enrolled.totp.qr_code),m=raw.match(/^data:image\/svg\+xml;[^,]*,(.*)$/s);
-    enrollment={qr:m?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(m[1].startsWith('%3C')?decodeURIComponent(m[1]):m[1]):raw,secret:enrolled.totp.secret};
+    enrollment={qr:qrImage(enrolled.totp.qr_code),secret:enrolled.totp.secret};
    }
    challenge=(await call(`/factors/${factor}/challenge`,{})).id;
    return enrollment;
