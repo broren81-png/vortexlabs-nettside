@@ -107,7 +107,7 @@ test('optional concept choices are explicit, versioned, independent from marketi
  const p=f.calls.find(x=>x.body.p_action==='submit').body.p;
  assert.deepEqual(p.concepts,{heart:true,innovation:true});assert.equal(p.conceptsVersion,config.conceptsVersion);assert.equal(p.marketing,false);assert.equal(JSON.stringify(p).includes('discard-me'),false);
  for(const patch of [{concepts:undefined},{concepts:{heart:'yes',innovation:false}},{conceptsVersion:'old'},{answers:{...answers,problem:''}},{answers:{...answers,frequency:'minute'}}]) {
-  const bad=fixture();assert.equal((await bad.request({...input,...patch})).status,400);assert.equal(bad.calls.some(x=>x.body.p_action==='submit'),false);
+  const bad=fixture({config:{licenseMode:'required'}});assert.equal((await bad.request({...input,...patch})).status,400);assert.equal(bad.calls.some(x=>x.body.p_action==='submit'),false);
  }
 });
 test('legacy campaigns still read/write their original idea format without retroactive optional consent',async()=>{
@@ -127,13 +127,13 @@ test('idea licence is a separate, versioned and required answer; it is passed to
  const f=fixture();assert.equal((await f.request()).status,200);
  const p=f.calls.find(x=>x.body.p_action==='submit').body.p;assert.equal(p.licenseAccepted,true);assert.equal(p.licenseVersion,config.licenseVersion);
  for(const patch of [{licenseAccepted:false},{licenseAccepted:undefined},{licenseAccepted:'yes'},{licenseVersion:'old'},{licenseVersion:undefined}]) {
-  const bad=fixture();assert.equal((await bad.request({...input,...patch})).status,400);assert.equal(bad.calls.some(x=>x.body.p_action==='submit'),false);
+  const bad=fixture({config:{licenseMode:'required'}});assert.equal((await bad.request({...input,...patch})).status,400);assert.equal(bad.calls.some(x=>x.body.p_action==='submit'),false);
  }
  const optional=fixture({config:{licenseMode:'optional'}});assert.equal((await optional.request({...input,licenseAccepted:false})).status,200);
  assert.equal(optional.calls.find(x=>x.body.p_action==='submit').body.p.licenseAccepted,false);
  for(const [l,path] of Object.entries(config.paths)) {
   const html=readFileSync('docs'+path+'/index.html','utf8');
-  assert.ok(html.includes('name="licenseAccepted" required'),l);assert.ok(!html.includes('name="licenseAccepted" checked'),l);
+  assert.ok(html.includes(config.licenseMode==='required'?'name="licenseAccepted" required':'name="licenseAccepted">'),l);assert.ok(!html.includes('name="licenseAccepted" checked'),l);
   assert.ok(html.includes('name="adult" required'),l);assert.ok(html.includes('id="faq"'),l);
  }
 });

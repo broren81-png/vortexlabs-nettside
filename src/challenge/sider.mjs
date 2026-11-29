@@ -30,7 +30,8 @@ export function lagChallengeSider(config,priser,includeAdmin=true) {
   const cfg=esc(JSON.stringify({...c,locale:l,text:Object.fromEntries(['unavailable','closed','ok','checkEmail','invalid','error','captcha','expired','rate','noToken','copied'].map(k=>[k,T[k]]))}));
   const extra=`<link rel="stylesheet" href="/assets/challenge.css"><script src="/assets/challenge.js" defer></script>${c.launchApproved?'':'<meta name="robots" content="noindex, nofollow">'}`;
   const make=(suffix,title,desc,content,secure=false)=>({id:c.id+suffix,sti:path+suffix,sprak:l,tittel:`${title} | Vortex Labs`,beskrivelse:desc,
-   innhold:content,ekstraHode:extra,challengeSecure:secure,ikkeISitemap:!c.launchApproved || secure,
+   // Personal confirmation pages stay out of search results even after launch.
+   innhold:content,ekstraHode:secure && c.launchApproved?extra+'<meta name="robots" content="noindex, nofollow">':extra,challengeSecure:secure,ikkeISitemap:!c.launchApproved || secure,
    skjemaOpphav:c.endpoint ? new URL(c.endpoint).origin : '',jsonld:[]});
   const banner=c.launchApproved?'':`<p class="challenge-draft" role="status">${T.draft}</p>`;
   const form=`<section class="seksjon" id="entry"><div class="ramme smal"><h2>${T.form}</h2><p>${T.private}</p>${links(c,l,T)}

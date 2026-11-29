@@ -920,4 +920,58 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/personvern/"/>
   </url>
   <url><loc>https://vortexlabs.no/de/impressum/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://vortexlabs.no/app-challenge/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/app-challenge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-challenge/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-challenge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/app-challenge/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/app-challenge/rules/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/app-challenge/rules/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-challenge/rules/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-challenge/rules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/app-challenge/rules/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/app-challenge/privacy/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/app-challenge/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-challenge/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-challenge/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/app-challenge/privacy/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/app-challenge/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/app-challenge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-challenge/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-challenge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/app-challenge/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/app-challenge/rules/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/app-challenge/rules/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-challenge/rules/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-challenge/rules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/app-challenge/rules/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/app-challenge/privacy/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/app-challenge/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-challenge/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-challenge/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/app-challenge/privacy/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/app-challenge/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/app-challenge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-challenge/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-challenge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/app-challenge/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/app-challenge/rules/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/app-challenge/rules/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-challenge/rules/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-challenge/rules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/app-challenge/rules/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/app-challenge/privacy/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/app-challenge/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-challenge/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-challenge/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/app-challenge/privacy/"/>
+  </url>
 </urlset>

@@ -1,7 +1,7 @@
 import {VILKAR} from './vilkar.mjs';
 export const TEXT = {
  nb: {
-  title:'Vinn utviklingen av appideen din', desc:'The Vortex App Challenge: Gratis deltakelse, privat appidé og én tilfeldig vinner av App Start-pakken. Les utkastet til vilkår.',
+  title:'Vinn utviklingen av appideen din', desc:'The Vortex App Challenge: Gratis deltakelse, privat appidé og én tilfeldig vinner av App Start-pakken. Les vilkårene.',
   intro:'Din idé. Vår kode. Din app.', lead:'Én tilfeldig vinner får App Start-pakken – omtrent USD 3 000 i utvikling. Premien er utviklingsarbeid, ikke kontanter.',
   draft:'Forhåndsvisning · Konkurransen er ikke åpnet', counter:'Godkjente, e-postbekreftede bidrag', unavailable:'Telleren er ikke tilgjengelig. Ingen deltakertall er anslått.',
   cutoff:'Innsending stenger ved 500 godkjente unike deltakere eller 28. februar 2027 kl. 23:59:59 Europe/Oslo, det som kommer først.',
@@ -14,7 +14,7 @@ export const TEXT = {
   ok:'Forespørselen er behandlet.', checkEmail:'Hvis deltakelsen kan registreres, får du en bekreftelseslenke på e-post. Sjekk også søppelpost. Telleren øker først etter godkjenning.', invalid:'Kontroller feltene og prøv igjen.', error:'Tjenesten kunne ikke behandle forespørselen. Prøv igjen senere.', closed:'Innsendingen er stengt.', captcha:'Sikkerhetskontrollen må gjøres på nytt.', expired:'Lenken er ugyldig, utløpt eller konkurransen er stengt.', rate:'For mange forsøk. Vent litt og prøv igjen.', noToken:'Bruk den personlige lenken i e-posten din.', rulesHeading:'Utkast – må godkjennes før åpning',
  },
  en: {
-  title:'Win development of your app idea', desc:'The Vortex App Challenge: Free entry, a private app idea and one random winner of the App Start package. Read the draft rules.',
+  title:'Win development of your app idea', desc:'The Vortex App Challenge: Free entry, a private app idea and one random winner of the App Start package. Read the rules.',
   intro:'Your idea. Our code. Your app.', lead:'One randomly selected winner receives the App Start package – approximately USD 3,000 in development. The prize is development work, not cash.',
   draft:'Preview · The competition is not open', counter:'Approved, email-confirmed entries', unavailable:'The counter is unavailable. No participant count has been estimated.',
   cutoff:'Entries close at 500 approved unique participants or 28 February 2027 at 23:59:59 Europe/Oslo, whichever comes first.',
@@ -27,7 +27,7 @@ export const TEXT = {
   ok:'Your request has been processed.', checkEmail:'If your entry can be registered, you will receive an email confirmation link. Check your spam folder too. The counter increases only after approval.', invalid:'Check the fields and try again.', error:'The service could not process the request. Please try again later.', closed:'Entries are closed.', captcha:'Please complete the security check again.', expired:'The link is invalid, expired or the competition has closed.', rate:'Too many attempts. Please wait and try again.', noToken:'Use the personal link in your email.', rulesHeading:'Draft – approval required before opening',
  },
  de: {
-  title:'Gewinne die Entwicklung deiner App-Idee', desc:'The Vortex App Challenge: kostenlose Teilnahme, private App-Idee und eine zufällig ausgeloste App Start-Paket-Gewinnerperson. Teilnahmebedingungen als Entwurf.',
+  title:'Gewinne die Entwicklung deiner App-Idee', desc:'The Vortex App Challenge: kostenlose Teilnahme, private App-Idee und eine zufällig ausgeloste App Start-Paket-Gewinnerperson. Jetzt Teilnahmebedingungen lesen.',
   intro:'Deine Idee. Unser Code. Deine App.', lead:'Eine zufällig ausgeloste Person erhält das App Start-Paket – Entwicklungsarbeit im Wert von etwa 3.000 USD. Der Preis ist eine Entwicklungsleistung, kein Bargeld.',
   draft:'Vorschau · Die Teilnahme ist noch nicht geöffnet', counter:'Freigegebene Beiträge mit bestätigter E-Mail', unavailable:'Der Zähler ist nicht verfügbar. Es werden keine Teilnahmezahlen geschätzt.',
   cutoff:'Teilnahmeschluss bei 500 freigegebenen, eindeutig zugeordneten Teilnehmenden oder am 28. Februar 2027 um 23:59:59 Europe/Oslo – je nachdem, was zuerst eintritt.',
