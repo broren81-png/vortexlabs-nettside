@@ -20,7 +20,10 @@ export function createAdminAuth(endpoint,publishableKey,fetcher=fetch) {
     // First sign-in: enroll a TOTP factor. It only becomes usable after a correct code (AAL2).
     const enrolled=await call('/factors',{factor_type:'totp',friendly_name:`Vortex Challenge ${Date.now()}`});
     if(!enrolled.id || !enrolled.totp?.qr_code) {await this.signOut();throw new Error('Kunne ikke starte oppsett av tofaktor.');}
-    factor=enrolled.id;enrollment={qr:enrolled.totp.qr_code,secret:enrolled.totp.secret};
+    factor=enrolled.id;
+    // Supabase returns a raw SVG after "data:image/svg+xml;utf-8,"; encode it so <img> can render it.
+    const raw=String(enrolled.totp.qr_code),m=raw.match(/^data:image\/svg\+xml;[^,]*,(.*)$/s);
+    enrollment={qr:m?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(m[1].startsWith('%3C')?decodeURIComponent(m[1]):m[1]):raw,secret:enrolled.totp.secret};
    }
    challenge=(await call(`/factors/${factor}/challenge`,{})).id;
    return enrollment;

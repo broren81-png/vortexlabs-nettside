@@ -1,4 +1,4 @@
-import {createAdminAuth} from './challenge-auth.mjs?v=2026112902';
+import {createAdminAuth} from './challenge-auth.mjs?v=2026112903';
 (() => {
  'use strict';
  const root=document.querySelector('[data-admin]');if(!root) return;
