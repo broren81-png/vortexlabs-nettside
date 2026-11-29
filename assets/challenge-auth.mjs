@@ -12,9 +12,18 @@ export function createAdminAuth(endpoint,publishableKey,fetcher=fetch) {
   async signIn(email,password) {
    generation++;
    const result=await call('/token?grant_type=password',{email,password});token=result.access_token;
+   if(!token) {await this.signOut();throw new Error('Innlogging mislyktes.');}
    const factors=(result.user?.factors || []).filter(f=>f.factor_type==='totp' && f.status==='verified');
-   if(!token || !factors.length) {await this.signOut();throw new Error('En godkjent TOTP-faktor må være satt opp på forhånd.');}
-   factor=factors[0].id;challenge=(await call(`/factors/${factor}/challenge`,{})).id;
+   let enrollment=null;
+   if(factors.length) factor=factors[0].id;
+   else {
+    // First sign-in: enroll a TOTP factor. It only becomes usable after a correct code (AAL2).
+    const enrolled=await call('/factors',{factor_type:'totp',friendly_name:`Vortex Challenge ${Date.now()}`});
+    if(!enrolled.id || !enrolled.totp?.qr_code) {await this.signOut();throw new Error('Kunne ikke starte oppsett av tofaktor.');}
+    factor=enrolled.id;enrollment={qr:enrolled.totp.qr_code,secret:enrolled.totp.secret};
+   }
+   challenge=(await call(`/factors/${factor}/challenge`,{})).id;
+   return enrollment;
   },
   async verify(code) {
    if(!/^\d{6}$/.test(code) || !factor || !challenge) throw new Error('Oppgi en gyldig tofaktorkode.');

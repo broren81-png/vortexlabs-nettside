@@ -95,6 +95,21 @@ test('admin sign-in uses password then enrolled TOTP, keeps no refresh token and
  await auth.signIn('admin@example.com','password');assert.equal(await auth.verify('123456'),'aal2');await auth.signOut();
  assert.deepEqual(calls[2].body,{challenge_id:'challenge-id',code:'123456'});assert.ok(calls.at(-1).url.endsWith('/logout?scope=local'));assert.equal(calls.at(-1).headers.Authorization,'Bearer aal2');
 });
+test('first admin sign-in enrolls a TOTP factor, shows its QR code and only grants AAL2 after a correct code',async()=>{
+ const calls=[],auth=createAdminAuth('https://test.supabase.co/functions/v1/challenge','publishable',async(url,init)=>{
+  calls.push({url,body:JSON.parse(init.body)});
+  if(url.includes('/token?')) return json({access_token:'aal1',user:{factors:[{id:'old',factor_type:'totp',status:'unverified'}]}});
+  if(url.endsWith('/factors')) return json({id:'new-factor',totp:{qr_code:'data:image/svg+xml;utf-8,<svg/>',secret:'SECRET'}});
+  if(url.endsWith('/new-factor/challenge')) return json({id:'challenge-id'});
+  if(url.endsWith('/new-factor/verify')) return json({access_token:'aal2'});
+  return json({});
+ });
+ const enrollment=await auth.signIn('admin@example.com','password');
+ assert.deepEqual(enrollment,{qr:'data:image/svg+xml;utf-8,<svg/>',secret:'SECRET'});assert.equal(calls[1].body.factor_type,'totp');
+ assert.equal(await auth.verify('123456'),'aal2');
+ const enrolledAlready=createAdminAuth('https://test.supabase.co/functions/v1/challenge','p',async url=>url.includes('/token?')?json({access_token:'a',user:{factors:[{id:'f',factor_type:'totp',status:'verified'}]}}):json({id:'c'}));
+ assert.equal(await enrolledAlready.signIn('a@example.com','pw'),null);
+});
 test('a late login response cannot restore credentials after logout',async()=>{
  let release;
  const auth=createAdminAuth('https://test.supabase.co/functions/v1/challenge','public',async()=>{
