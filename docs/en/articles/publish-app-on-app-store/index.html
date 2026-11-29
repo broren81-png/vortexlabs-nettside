@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="ingen-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to publish an app on the App Store – step by step | Vortex Labs</title>
+<meta name="description" content="How to publish an app on the App Store: developer account, App Store Connect, TestFlight, privacy details and Apple’s review. Based on our own experience.">
+<link rel="canonical" href="https://vortexlabs.no/en/articles/publish-app-on-app-store/">
+<link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/publisere-app-i-app-store/">
+<link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/publish-app-on-app-store/">
+<link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-im-app-store-veroeffentlichen/">
+<link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/publisere-app-i-app-store/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-MQzulgfvrnqkGtO+rFXQXTkE943NmN0q+XCXJ+zF1B8=' https://www.googletagmanager.com; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:site_name" content="Vortex Labs Norway">
+<meta property="og:title" content="How to publish an app on the App Store – step by step | Vortex Labs">
+<meta property="og:description" content="How to publish an app on the App Store: developer account, App Store Connect, TestFlight, privacy details and Apple’s review. Based on our own experience.">
+<meta property="og:url" content="https://vortexlabs.no/en/articles/publish-app-on-app-store/">
+<meta property="og:image" content="https://vortexlabs.no/bilder/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to publish an app on the App Store – step by step | Vortex Labs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1511">
+<link rel="icon" href="/bilder/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=6c6546007d">
+<script>document.documentElement.classList.remove('ingen-js')</script>
+<script type="application/json" id="valutadata">{"_merknad":"Veiledende kurser: NOK per 1 enhet. Oppdateres med `node oppdater-valuta.mjs`. NOK er alltid den bindende prisen.","kilde":"Norges Bank","kildeUrl":"https://www.norges-bank.no/en/topics/Statistics/exchange_rates/","dato":"2026-11-27","kurser":{"USD":9.7518,"GBP":12.7958,"EUR":10.685}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://vortexlabs.no/#organisasjon","name":"Vortex Labs Norway","legalName":"Martinsen Drift og Utvikling","url":"https://vortexlabs.no/","email":"broren81@gmail.com","logo":"https://vortexlabs.no/bilder/favicon.svg","vatID":"NO935046734MVA","taxID":"935046734","address":{"@type":"PostalAddress","streetAddress":"Bilittvegen 44","postalCode":"2848","addressLocality":"Skreia","addressCountry":"NO"},"areaServed":{"@type":"Country","name":"Norge"},"knowsAbout":["Nettsider","Apputvikling","Webapplikasjoner","Bedriftssystemer"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How do you publish an app on the App Store?","description":"How to publish an app on the App Store: developer account, App Store Connect, TestFlight, privacy details and Apple’s review. Based on our own experience.","datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"en","author":{"@id":"https://vortexlabs.no/#organisasjon"},"publisher":{"@id":"https://vortexlabs.no/#organisasjon"},"mainEntityOfPage":"https://vortexlabs.no/en/articles/publish-app-on-app-store/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vortexlabs.no/en/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://vortexlabs.no/en/articles/"},{"@type":"ListItem","position":3,"name":"How do you publish an app on the App Store?","item":"https://vortexlabs.no/en/articles/publish-app-on-app-store/"}]}</script>
+</head>
+<body>
+<a class="hopp" href="#innhold">Skip to content</a>
+<header class="topp">
+  <div class="ramme">
+    <a class="logo" href="/en/"><img src="/bilder/favicon.svg" alt="" width="30" height="30">Vortex Labs Norway</a>
+    <div class="sprakvelger" role="group" aria-label="Language"><a href="/artikler/publisere-app-i-app-store/" hreflang="nb" lang="nb" data-sprak="nb"><span aria-hidden="true">NO</span><span class="skjult-tittel">Norsk</span></a><a href="/en/articles/publish-app-on-app-store/" hreflang="en" lang="en" data-sprak="en" aria-current="true"><span aria-hidden="true">EN</span><span class="skjult-tittel">English</span></a><a href="/de/ratgeber/app-im-app-store-veroeffentlichen/" hreflang="de" lang="de" data-sprak="de"><span aria-hidden="true">DE</span><span class="skjult-tittel">Deutsch</span></a></div>
+    <nav aria-label="Main menu">
+      <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">Menu</button>
+      <ul class="meny" id="meny">
+        <li><a href="/en/website-development/">Websites</a></li>
+        <li><a href="/en/app-development/">App development</a></li>
+        <li><a href="/en/business-software/">Business software</a></li>
+        <li><a href="/en/pricing/">Pricing</a></li>
+        <li><a href="/en/apps-for-sale/">Apps for sale</a></li>
+        <li><a href="/en/projects/">Projects</a></li>
+        <li><a href="/en/about/">About</a></li>
+        <li class="cta"><a href="/en/contact/">Contact</a></li>
+        <li class="meny-sprak"><div class="sprakvelger sprakvelger-meny" role="group" aria-label="Language"><a href="/artikler/publisere-app-i-app-store/" hreflang="nb" lang="nb" data-sprak="nb">Norsk</a><a href="/en/articles/publish-app-on-app-store/" hreflang="en" lang="en" data-sprak="en" aria-current="true">English</a><a href="/de/ratgeber/app-im-app-store-veroeffentlichen/" hreflang="de" lang="de" data-sprak="de">Deutsch</a></div></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="innhold">
+<nav class="brodsmuler" aria-label="Breadcrumb"><div class="ramme"><ol><li><a href="/en/">Home</a></li><li><a href="/en/articles/">Articles</a></li><li aria-current="page">How do you publish an app on the App Store?</li></ol></div></nav>
+<section class="hero liten"><svg class="virvel" viewBox="0 0 900 900" aria-hidden="true" focusable="false">
+  <circle class="r1" cx="450" cy="450" r="420" stroke="#7BE0A8" stroke-opacity=".18" stroke-width="2" stroke-dasharray="900 1740"/>
+  <circle class="r2" cx="450" cy="450" r="330" stroke="#7BE0A8" stroke-opacity=".28" stroke-width="3" stroke-dasharray="620 1450"/>
+  <circle class="r3" cx="450" cy="450" r="240" stroke="#B9F2D2" stroke-opacity=".22" stroke-width="2" stroke-dasharray="400 1100"/>
+  <circle class="r4" cx="450" cy="450" r="150" stroke="#7BE0A8" stroke-opacity=".35" stroke-width="4" stroke-dasharray="240 700"/>
+</svg><div class="ramme"><span class="merkelapp">Apps</span><h1>How do you publish an app on the App Store?</h1><p class="ingress">We have published KaloriVenn on the App Store ourselves. Here are the steps, and what we learned along the way.</p><p class="meta">Published 28 November 2026 · Vortex Labs Norway</p></div></section>
+<section><div class="ramme artikkel">
+  <div class="oppsummert"><strong>Summary</strong><ul class="hake"><li>You need a membership in the Apple Developer Program.</li><li>The app is set up in App Store Connect, tested with TestFlight and submitted for review.</li><li>Apple reviews all apps and updates and may ask for changes.</li></ul></div>
+  <h2>Step by step</h2><ol><li><strong>Join the Apple Developer Program.</strong> As an individual or an organisation. An organisation needs a D-U-N-S number.</li><li><strong>Create the app in App Store Connect.</strong> Name, bundle ID, language and category.</li><li><strong>Upload a build.</strong> The app is built and uploaded to Apple.</li><li><strong>Test with TestFlight.</strong> Invite testers and try the app on real phones.</li><li><strong>Fill in the store information.</strong> Description, screenshots, age rating and privacy policy.</li><li><strong>Complete App Privacy.</strong> Which data the app collects, and why.</li><li><strong>Submit for review.</strong> Apple reviews the app. If it is approved, you can publish.</li></ol>
+  <h2>What we learned</h2><ul><li>Read Apple’s guidelines before you start. It saves rejections.</li><li>If the app has a login, Apple needs a test account.</li><li>The privacy details must match what the app actually does.</li><li>In-app purchases must go through Apple’s system, and the app must be able to restore purchases.</li></ul>
+  <h2>What does it cost?</h2><p>Apple charges an annual membership fee and a commission on in-app sales. See the current prices in the sources below.</p>
+  <h2>How long does it take?</h2><p>Apple states that most apps are reviewed within a short time, but the first submission often takes longer because everything has to be set up: developer account, agreements, tax information, screenshots and privacy. Allow plenty of time before a planned launch, and expect that Apple may ask for changes.</p>
+  <h2>Sources</h2><ul class="kilder"><li><a href="https://developer.apple.com/programs/" rel="noopener">Apple: Apple Developer Program</a></li><li><a href="https://developer.apple.com/app-store/review/guidelines/" rel="noopener">Apple: App Review Guidelines</a></li><li><a href="https://developer.apple.com/app-store/small-business-program/" rel="noopener">Apple: App Store Small Business Program</a></li></ul>
+  <h2>Read more</h2><ul class="lenkeliste"><li><a href="/en/app-development/iphone/">iPhone app</a></li><li><a href="/en/app-development/android/">Android app</a></li><li><a href="/en/projects/kalorivenn/">KaloriVenn</a></li></ul>
+</div></section>
+<section class="tett"><div class="ramme"><div class="avslutt fram"><div><h2>We help you from development to an approved app.</h2><p>Free and without obligation.</p></div><a class="knapp prim" href="/en/contact/?tjeneste=tilbud-app&amp;kilde=%2Fen%2Farticles%2Fpublish-app-on-app-store%2F">Get help with your app</a></div></div></section>
+</main>
+<footer class="bunn">
+  <div class="ramme">
+    <div>
+      <a class="logo" href="/en/"><img src="/bilder/favicon.svg" alt="" width="30" height="30">Vortex Labs Norway</a>
+      <p>Independent development studio in Norway. Websites, mobile apps and custom business software for clients in Norway and internationally.</p>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        <li><a href="/en/services/">All services</a></li>
+        <li><a href="/en/website-development/">Website development</a></li>
+        <li><a href="/en/app-development/">App development</a></li>
+        <li><a href="/en/business-software/">Business software</a></li>
+        <li><a href="/en/maintenance/">Maintenance and support</a></li>
+        <li><a href="/en/pricing/">Pricing and price calculator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Apps for sale</h2>
+      <ul>
+        <li><a href="/en/apps-for-sale/">Ready-made apps for sale</a></li>
+        <li><a href="/en/projects/northcast/">Northcast</a></li>
+        <li><a href="/en/projects/kalorivenn/">KaloriVenn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/en/projects/">Our projects</a></li>
+        <li><a href="/en/industries/">Industries</a></li>
+        <li><a href="/en/articles/">Articles</a></li>
+        <li><a href="/en/about/">About us</a></li>
+        <li><a href="/en/contact/">Contact</a></li>
+        <li><a href="/en/privacy/">Privacy</a></li>
+        <li class="krever-js"><button type="button" class="lenkeknapp" data-samtykke="endre">Cookie settings</button></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:broren81@gmail.com">broren81@gmail.com</a></li>
+        <li>Bilittvegen 44, 2848 Skreia, Norway</li>
+        <li>Org. no. 935 046 734 MVA</li>
+      </ul>
+    </div>
+    <div class="juridisk">
+      <span>© 2026 Vortex Labs Norway is a trade name of Martinsen Drift og Utvikling (sole proprietorship), org. no. 935 046 734 MVA.</span>
+      <span>All business prices exclude VAT.</span>
+    </div>
+  </div>
+</footer>
+<dialog class="lysboks" id="lysboks" aria-label="Enlarged image"><button type="button" aria-label="Close">×</button></dialog>
+<script src="/assets/samtykke.js?v=6c6546007d" defer></script>
+<script src="/assets/app.js?v=6c6546007d" defer></script>
+</body>
+</html>

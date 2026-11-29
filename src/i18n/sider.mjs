@@ -8,6 +8,8 @@ import { kalorivennPresentasjon, kalorivennVilkar } from '../kalorivenn-salg.mjs
 import { kampanjeBanner, KAMPANJETEKST } from '../kampanje.mjs';
 import { nok, dato } from './sprak.mjs';
 import { lenke, rute } from './ruter.mjs';
+import { landingsside } from '../landing.mjs';
+import { impressum } from './de/impressum.mjs';
 
 export function lagOversatteSider(sprak, T, { priser, salg, nettsted, valuta }) {
   const L = (id, tillegg = '') => lenke(id, sprak, tillegg);
@@ -419,6 +421,99 @@ ${avsl(s.avslutt, kontakt('tjeneste=kjop-app'))}`,
     });
   }
 
+  /* ---------- Tjenester (landingssider) og oversikt ---------- */
+  {
+    const tp = (id) => priser.tillegg.find((x) => x.id === id).pris;
+    const ctx = { g, pk, v, n: (b, ren) => (ren ? nok(b, sprak) : n(b)), t: (id) => nok(tp(id), sprak), tp, priser };
+    const LL = {
+      ui: T.landing, belop: n, sprak,
+      kontakt: (tj, sti) => kontakt(`tjeneste=${tj}&amp;kilde=${encodeURIComponent(sti.replace(/\/?$/, '/'))}`),
+      href: (id) => { try { return lenke(id, sprak); } catch { return null; } },
+      tillegg: (x) => T.tillegg[x.id],
+      prosjekt: (id) => P(id),
+    };
+    const tjenester = T.tjenester(ctx);
+    const smuleTj = [T.tjenesteOversikt.smule, L('/tjenester')];
+    for (const d of tjenester) {
+      const sti = rute(d.id, sprak);
+      const brodsmuler = d.foreldre ? [smuleTj, [d.foreldre[1], L(d.foreldre[0])], [d.navn, L(d.id)]] : [smuleTj, [d.navn, L(d.id)]];
+      const side = landingsside({ ...d, sti, brodsmuler }, { pk, priser }, LL);
+      legg(d.id, { ...side, ekstraHode: valutaHode });
+    }
+    // Bransjesider og oversikt
+    const bransjer = T.bransjer(ctx);
+    const smuleBr = [T.bransjeOversikt.smule, L('/bransjer')];
+    for (const d of bransjer) {
+      const side = landingsside({ ...d, sti: rute(d.id, sprak), brodsmuler: [smuleBr, [d.navn, L(d.id)]] }, { pk, priser }, LL);
+      legg(d.id, { ...side, ekstraHode: valutaHode });
+    }
+    {
+      const b = T.bransjeOversikt;
+      legg('/bransjer', {
+        tittel: b.tittel, beskrivelse: b.beskrivelse, brodsmuler: [smuleBr],
+        innhold: `
+<section class="hero liten">${virvel}<div class="ramme"><span class="merkelapp">${b.merkelapp}</span><h1>${b.h1}</h1><p class="ingress">${b.ingress}</p></div></section>
+<section><div class="ramme"><h2 class="skjult-tittel">${b.skjult}</h2><div class="rutenett r3">
+  ${bransjer.map((d) => `<a class="kort lenke fram" href="${L(d.id)}"><h3>${d.navn}</h3><p>${esc(d.beskrivelse)}</p><span class="mer">${b.merLes}</span></a>`).join('')}
+  <a class="kort lenke fram" href="${L('/')}"><h3>${b.smaabedrifter[0]}</h3><p>${b.smaabedrifter[1]}</p><span class="mer">${b.smaabedrifter[2]}</span></a>
+</div></div></section>
+${avsl(b.avslutt)}`,
+      });
+    }
+    // Artikler og oversikt
+    {
+      const AU = T.artikkelUi;
+      const PUBLISERT = '2026-11-28';
+      const lenkeMedAnker = (h) => L(h.split('#')[0], h.includes('#') ? '#' + h.split('#')[1] : '');
+      const a = (h, tekst) => `<a href="${lenkeMedAnker(h)}">${tekst}</a>`;
+      const art = T.artikler({ ...ctx, a });
+      const smuleArt = [T.artikkelOversikt.smule, L('/artikler')];
+      for (const x of art) {
+        const id = '/artikler/' + x.id;
+        const sti = rute(id, sprak);
+        legg(id, {
+          tittel: x.tittel + ' | Vortex Labs', beskrivelse: x.beskrivelse, ekstraHode: valutaHode,
+          brodsmuler: [smuleArt, [x.h1.replace(/&shy;/g, ''), L(id)]],
+          jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: x.h1.replace(/&shy;/g, ''), description: x.beskrivelse, datePublished: PUBLISERT, dateModified: PUBLISERT, inLanguage: sprak, author: { '@id': 'https://vortexlabs.no/#organisasjon' }, publisher: { '@id': 'https://vortexlabs.no/#organisasjon' }, mainEntityOfPage: 'https://vortexlabs.no' + sti + '/' }],
+          innhold: `
+<section class="hero liten">${virvel}<div class="ramme"><span class="merkelapp">${x.kategori}</span><h1>${x.h1}</h1><p class="ingress">${x.ingress}</p><p class="meta">${AU.publisert(dato(PUBLISERT, sprak))}</p></div></section>
+<section><div class="ramme artikkel">
+  <div class="oppsummert"><strong>${AU.oppsummert}</strong>${hake(x.oppsummert)}</div>
+  ${x.seksjoner.map(([h, html]) => `<h2>${h}</h2>${html}`).join('\n  ')}
+  ${x.kilder ? `<h2>${AU.kilder}</h2><ul class="kilder">${x.kilder.map(([u, nv]) => `<li><a href="${u}" rel="noopener">${nv}</a></li>`).join('')}</ul>` : ''}
+  <h2>${AU.lesOgsa}</h2><ul class="lenkeliste">${x.relatert.filter(([h]) => rute(h.split('#')[0], sprak)).map(([h, nv]) => `<li><a href="${lenkeMedAnker(h)}">${nv}</a></li>`).join('')}</ul>
+</div></section>
+${avslutt(x.cta.tekst, x.cta.knapp, AU.gratis, kontakt(`tjeneste=${x.cta.tjeneste}&amp;kilde=${encodeURIComponent(sti + '/')}`))}`,
+        });
+      }
+      const o = T.artikkelOversikt;
+      const kategorier = [...new Set(art.map((x) => x.kategori))];
+      legg('/artikler', {
+        tittel: o.tittel, beskrivelse: o.beskrivelse, brodsmuler: [smuleArt],
+        innhold: `
+<section class="hero liten">${virvel}<div class="ramme"><span class="merkelapp">${o.merkelapp}</span><h1>${o.h1}</h1><p class="ingress">${o.ingress}</p></div></section>
+${kategorier.map((k) => `<section class="tett"><div class="ramme"><h2>${k}</h2><div class="rutenett r3">${art.filter((x) => x.kategori === k).map((x) => `<a class="kort lenke fram" href="${L('/artikler/' + x.id)}"><h3>${x.h1}</h3><p>${esc(x.beskrivelse)}</p><span class="mer">${AU.lesArtikkel}</span></a>`).join('')}</div></div></section>`).join('')}
+${avsl()}`,
+      });
+    }
+    const o = T.tjenesteOversikt;
+    const tj = (id) => tjenester.find((d) => d.id === id);
+    const kortTj = (id) => [L(id), tj(id).navn, tj(id).beskrivelse];
+    const grupper = [
+      [o.grupper.nettsider, ikon.nett, [[L('/nettsider'), o.hoved.nettsider[0], o.hoved.nettsider[1](nok(g.nettside, sprak))], ...['/tjenester/modernisering-av-nettside', '/tjenester/nettside-med-booking', '/tjenester/nettside-med-priskalkulator', '/tjenester/sokemotoroptimalisering'].map(kortTj)]],
+      [o.grupper.apper, ikon.app, [[L('/apputvikling'), o.hoved.apputvikling[0], o.hoved.apputvikling[1](nok(g.mobilapp, sprak))], ...['/apputvikling/iphone', '/apputvikling/android'].map(kortTj), [L('/kjop-app'), o.hoved.kjopApp[0], o.hoved.kjopApp[1]]]],
+      [o.grupper.system, ikon.system, [[L('/bedriftssystemer'), o.hoved.bedriftssystemer[0], o.hoved.bedriftssystemer[1](nok(g.webapp, sprak))], ...['/tjenester/kundeportal', '/tjenester/administrasjonssystem', '/tjenester/ai-losninger'].map(kortTj)]],
+      [o.grupper.drift, ikon.verktoy, [[L('/vedlikehold'), o.hoved.vedlikehold[0], o.hoved.vedlikehold[1](nok(v.nettside.pris, sprak))]]],
+    ];
+    legg('/tjenester', {
+      tittel: o.tittel, beskrivelse: o.beskrivelse, brodsmuler: [smuleTj],
+      innhold: `
+<section class="hero liten">${virvel}<div class="ramme"><span class="merkelapp">${o.merkelapp}</span><h1>${o.h1}</h1><p class="ingress">${o.ingress}</p><div class="knapper"><a class="knapp prim" href="${kontakt('tjeneste=designforslag')}">${F.designforslag}</a><a class="knapp sek" href="${L('/priser')}">${o.seePriser}</a></div></div></section>
+${grupper.map(([navn, ik, liste]) => `<section class="tett"><div class="ramme"><h2 style="display:flex;align-items:center;gap:12px"><span class="ikon" style="margin:0">${ik}</span>${navn}</h2><div class="rutenett r3">${liste.map(([h, tit, b]) => `<a class="kort lenke fram" href="${h}"><h3>${tit}</h3><p>${esc(b)}</p><span class="mer">${o.merLes}</span></a>`).join('')}</div></div></section>`).join('')}
+${avsl()}`,
+    });
+  }
+
   /* ---------- Om oss ---------- */
   {
     const s = S.omOss;
@@ -495,6 +590,19 @@ ${avsl()}`,
   <div class="samtykke-personvern krever-js"><p data-samtykke-status role="status" style="flex-basis:100%;margin:0"></p><button type="button" class="knapp omriss" data-samtykke="avsla">${s.avsla}</button><button type="button" class="knapp omriss" data-samtykke="godta">${s.godta}</button></div>
   <noscript><p>${s.noscript}</p></noscript>
   ${s.etter({ skjemaKlart })}
+</div></section>`,
+    });
+  }
+
+  /* ---------- Språkegne sider: Impressum (bare tysk) ---------- */
+  if (sprak === 'de') {
+    const s = impressum({ FIRMA, EPOST, kontakt: kontakt(), personvern: L('/personvern') });
+    legg('/impressum', {
+      tittel: s.tittel, beskrivelse: s.beskrivelse, brodsmuler: [[s.smule, L('/impressum')]],
+      innhold: `
+<section class="hero liten"><div class="ramme"><span class="merkelapp">${s.merkelapp}</span><h1>${s.h1}</h1><p class="ingress">${s.ingress}</p></div></section>
+<section><div class="ramme smal prosa">
+  ${s.innhold}
 </div></section>`,
     });
   }

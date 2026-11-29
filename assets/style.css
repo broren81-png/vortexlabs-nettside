@@ -456,4 +456,6 @@ section.kampanjebanner { padding: 0; background: linear-gradient(90deg, #17452F,
   .sprakvelger-meny { display: flex; gap: 6px; border: 0; padding: 0; margin: 0; }
   .sprakvelger-meny a { flex: 1; text-align: center; font-size: .95rem; letter-spacing: 0; padding: 10px; border: 1px solid rgba(255,255,255,.14); }
 }
-:lang(de) h1, :lang(de) h2 { overflow-wrap: anywhere; }
+:lang(de) h1, :lang(de) h2, :lang(de) h3 { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+/* Priser som omregnes (data-nok) inne i hakelister: hold teksten samlet i ett avsnitt */
+.hake li > span[data-nok] { display: contents; }

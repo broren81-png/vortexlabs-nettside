@@ -1,6 +1,55 @@
 // English texts. Same structure as src/i18n/de/tekst.mjs. Facts, prices and terms must match the
 // Norwegian pages: no new claims, client references, revenue estimates or features.
+import { tjenesteSider } from './tjenester.mjs';
+import { bransjeSider } from './bransjer.mjs';
+import { artikler } from './artikler.mjs';
+
 export default {
+  tjenester: tjenesteSider,
+  bransjer: bransjeSider,
+  artikler,
+  artikkelUi: { publisert: (d) => `Published ${d} · Vortex Labs Norway`, oppsummert: 'Summary', kilder: 'Sources', lesOgsa: 'Read more', gratis: 'Free and without obligation.', lesArtikkel: 'Read the article →' },
+  artikkelOversikt: {
+    tittel: 'Articles on websites, apps and digitalisation | Vortex Labs',
+    beskrivelse: 'Practical articles on what websites and apps cost, how to buy and own an app, and how small businesses can digitalise.',
+    smule: 'Articles', merkelapp: 'Knowledge centre', h1: 'Articles on websites, <em>apps and digitalisation</em>',
+    ingress: 'Concrete answers to questions we are often asked, with our own prices and experience.',
+  },
+  bransjeOversikt: {
+    tittel: 'Websites and apps for different industries | Vortex Labs Norway',
+    beskrivelse: 'Websites, apps and systems tailored to your industry: transport, trades, car workshops, construction, cleaning, hairdressers, restaurants, gyms, clubs and campsites.',
+    smule: 'Industries', merkelapp: 'Industries', h1: 'Solutions <em>tailored to your industry</em>',
+    ingress: 'Every industry has its own needs. Here you can see what we can build for yours. We only refer to projects we have actually done, and say honestly when we have not delivered to an industry before.',
+    skjult: 'Industries we build solutions for', merLes: 'Read more →',
+    smaabedrifter: ['Small businesses', 'Websites, apps and business software for small businesses, whatever the industry.', 'To the home page →'],
+    avslutt: { tittel: 'Can’t find your industry?', knapp: 'Tell us about your business', tekst: 'We build solutions for most industries. Tell us what you need.' },
+  },
+  landing: {
+    fraPriserEtikett: 'Starting prices, excl. VAT', fra: 'from', fastpris: 'A fixed price is agreed before we start.', nettsidevurdering: 'Free website review',
+    utfordringer: 'Challenges', hvorfor: 'Why', funksjoner: 'Features', eksempler: 'Examples', priser: 'Pricing', eksMva: 'excl. VAT',
+    vanligeTillegg: (liste, kalk) => `Common add-ons: ${liste}. All prices excl. VAT. Use the <a href="${kalk}">price calculator</a> for an indicative estimate, or request a concrete quote with a fixed price.`,
+    tilleggFra: (navn, pris) => `${navn.toLowerCase()} from ${pris}`,
+    allePriser: (priser, kalk) => `All prices excl. VAT. See <a href="${priser}">all prices</a> or use the <a href="${kalk}">price calculator</a>.`,
+    nesteSteg: 'Next step', egneProsjekter: 'From our own projects', seProsjekt: (navn) => `See the ${navn} project`,
+    sporsmal: 'Questions and answers', faqTittel: 'Frequently asked questions', lesOgsa: 'Read more', relaterte: 'Related pages',
+    avsluttTittel: 'Ready to get started?', avsluttTekst: 'Free and without obligation. You get a fixed price before we start.',
+    omrade: 'Worldwide', fraPrisLd: 'Starting price excl. VAT',
+  },
+  tjenesteOversikt: {
+    tittel: 'Services – websites, apps and business software | Vortex Labs Norway',
+    beskrivelse: 'Everything we build: business websites, booking and price calculators, apps for iPhone and Android, customer portals, admin systems, AI and maintenance.',
+    smule: 'Services', merkelapp: 'Services', h1: 'Everything we build, <em>in one place</em>',
+    ingress: 'From a simple business website to apps and systems for your entire operation. All prices are starting prices excl. VAT, with a fixed price before we start.',
+    seePriser: 'See pricing', merLes: 'Read more →',
+    grupper: { nettsider: 'Websites', apper: 'Apps', system: 'Business software', drift: 'Operation' },
+    hoved: {
+      nettsider: ['Website development', (p) => `Professional business websites from ${p}.`],
+      apputvikling: ['App development', (p) => `Apps for iPhone and Android from ${p}.`],
+      kjopApp: ['Buy a ready-made app', 'Ready-made apps and digital products for sale.'],
+      bedriftssystemer: ['Web apps and business software', (p) => `Custom systems from ${p}.`],
+      vedlikehold: ['Maintenance and support', (p) => `Maintenance from ${p} per month.`],
+    },
+  },
   ui: { forstorr: 'Enlarge: ' },
   felles: {
     fra: 'from', eksMva: 'excl. VAT', mestValgt: 'Most popular', beOmTilbudPa: (navn) => `Request a quote for ${navn}`,
@@ -43,7 +92,7 @@ export default {
     hentbilen: {
       type: 'Our own business', status: 'In operation',
       kort: 'Business website with a price calculator, and an internal system for jobs, drivers and invoicing data.',
-      tittel: 'HentBilen: website and driver portal for a transport company',
+      tittel: 'HentBilen: website and driver portal for transport',
       beskrivelse: 'Example of a transport company website: HentBilen receives transport requests with price estimates, and jobs are managed in a system with a driver portal.',
       ingress: 'HentBilen is a car transport service we run ourselves in Norway. We built both the public website where customers request transport and the internal system with job management and a driver portal that the service runs on.',
       h1: 'HentBilen – website and driver portal for the transport industry',
@@ -153,7 +202,7 @@ export default {
       type: 'Technical development project', status: 'Closed pilot',
       kort: 'Web application that connects businesses with qualified professional drivers, with roles, matching and administration.',
       tittel: 'Sjåførsiden – business portal for professional drivers',
-      beskrivelse: 'Sjåførsiden is a web application that connects businesses with qualified professional drivers. A technical development project with user roles, matching and administration.',
+      beskrivelse: 'Sjåførsiden is a web application that connects businesses with qualified professional drivers. A development project with user roles, matching and admin.',
       ingress: 'A web application that connects businesses with qualified professional drivers. It is in a closed pilot, and profiles, jobs and contact details are only shown after login.',
       bilder: [
         { src: '/bilder/sj-forside.webp', alt: 'Sjåførsiden: public home page for the closed pilot', tekst: 'Public home page', bred: true, adresse: 'sjaforsiden.no' },
@@ -305,7 +354,7 @@ export default {
   sider: {
     forside: {
       tittel: 'App development, websites and business software | Vortex Labs Norway',
-      beskrivelse: (w, a, m) => `Custom app development, websites and business software from Norway. Websites from ${w}, web apps from ${a} and mobile apps from ${m} excl. VAT, with a fixed price.`,
+      beskrivelse: (w, a, m) => `Apps, websites and business software from Norway at a fixed price: websites from ${w}, web apps from ${a}, mobile apps from ${m} excl. VAT.`,
       merkelapp: 'Independent development studio in Norway',
       h1: 'Apps, websites and <em>business software</em> built to order',
       ingress: 'From first idea to finished solution, with a fixed price and direct contact with the developer. We are based in Norway and work with clients remotely.',
@@ -344,7 +393,7 @@ export default {
       pakker: { over: 'Packages', h2: 'What does a website cost?', lead: 'Two fixed starting points. If you need something else, we will price it to fit.' },
       fordeler: { over: 'What you get', h2: 'A website that works for you', punkter: (m) => ['A design that fits your business, not an off-the-shelf template', 'Fast and mobile-friendly, with good readability', 'Basic search engine optimisation: titles, descriptions, structure and sitemap', 'A contact form that sends enquiries to you', 'Help with domain and publishing', `Optional maintenance agreement from ${m} per month`] },
       eksempel: { over: 'Example', h2: 'Website for a transport company', lead: 'For HentBilen we built a business website with landing pages for different types of transport, and a price calculator that gives customers an estimate straight away.', knapp: 'See the HentBilen project' },
-      relatert: [['/priser#kalkulator', 'Price calculator'], ['/bedriftssystemer', 'Web apps and business software'], ['/vedlikehold', 'Maintenance and support']],
+      relatert: [['/tjenester/modernisering-av-nettside', 'Website redesign and mobile optimisation'], ['/tjenester/nettside-med-booking', 'Website with booking'], ['/tjenester/nettside-med-priskalkulator', 'Website with a price calculator'], ['/tjenester/sokemotoroptimalisering', 'Search engine optimisation'], ['/priser#kalkulator', 'Price calculator'], ['/vedlikehold', 'Maintenance and support']],
       avslutt: { tittel: 'Want to see what your website could look like?', knapp: 'Get a free design proposal', tekst: 'Free and without obligation. You get a visual sketch before you decide.' },
     },
     apputvikling: {
@@ -357,7 +406,7 @@ export default {
       pakker: { over: 'Packages', h2: 'What does it cost to build an app?', lead: (href) => `The price depends on what the app needs to do. Here are three starting points, and in the <a href="${href}">price calculator</a> you can put together your own.` },
       erfaring: { over: 'Experience', h2: 'We have our own apps on the App Store', lead: 'KaloriVenn is our own app, published on the App Store with subscriptions, in-app purchases and several languages. We know the process from development to approval.', knapp: 'See KaloriVenn' },
       publisering: { over: 'Publishing', h2: 'What you need to publish', punkter: ['A developer account with Apple (annual fee) and Google (one-off fee) in your company’s name', 'A privacy policy and store texts, which we help you with', 'Screenshots and an icon, which we create', 'Apple and Google carry out their own review. We cannot guarantee approval, but we help you all the way'] },
-      relatert: [['/kjop-app', 'Buy a ready-made app'], ['/priser#kalkulator', 'Price calculator'], ['/prosjekter/kalorivenn', 'KaloriVenn']],
+      relatert: [['/apputvikling/iphone', 'iPhone app and the App Store'], ['/apputvikling/android', 'Android app and Google Play'], ['/kjop-app', 'Buy a ready-made app'], ['/priser#kalkulator', 'Price calculator'], ['/prosjekter/kalorivenn', 'KaloriVenn']],
     },
     bedriftssystemer: {
       tittel: 'Business software development: web apps and portals | Vortex Labs Norway',
@@ -372,11 +421,11 @@ export default {
       },
       webapp: { over: 'Web app', h2: (p) => `Web app from ${p}`, knapp: 'Request a web app quote' },
       egne: { over: 'Used by ourselves', h2: 'Systems we run ourselves', lead: 'HentBilen runs on a system we built ourselves, with jobs, a driver portal and invoicing data. Sjåførsiden is a portal with multiple user roles and matching.' },
-      relatert: [['/apputvikling', 'App development'], ['/priser#kalkulator', 'Price calculator'], ['/prosjekter/hentbilen', 'HentBilen']],
+      relatert: [['/tjenester/kundeportal', 'Customer portals'], ['/tjenester/administrasjonssystem', 'Admin systems'], ['/tjenester/ai-losninger', 'AI solutions'], ['/apputvikling', 'App development'], ['/prosjekter/hentbilen', 'HentBilen']],
     },
     priser: {
-      tittel: 'Prices for websites, web apps and apps – price calculator | Vortex Labs Norway',
-      beskrivelse: 'See starting prices for websites, web apps and mobile apps, and use the price calculator for an indicative estimate. All prices excl. VAT, with a fixed price before we start.',
+      tittel: 'Prices for websites and apps – price calculator | Vortex Labs',
+      beskrivelse: 'Starting prices for websites, web apps and mobile apps, plus a price calculator for an indicative estimate. Prices excl. VAT, fixed price before we start.',
       smule: 'Pricing', merkelapp: 'Pricing', h1: 'Clear prices, <em>fixed price before we start</em>',
       ingress: 'All prices are starting prices in Norwegian kroner (NOK), excluding VAT. You receive a concrete quote with a fixed price before we start.',
       beregn: 'Calculate a price', tilbud: 'Request a quote',

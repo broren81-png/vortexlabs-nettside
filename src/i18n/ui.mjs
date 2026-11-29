@@ -9,9 +9,9 @@ export const UI = {
     kontakt: 'Contact',
     bunnIngress: 'Independent development studio in Norway. Websites, mobile apps and custom business software for clients in Norway and internationally.',
     kolonner: [
-      ['Services', [['/nettsider', 'Website development'], ['/apputvikling', 'App development'], ['/bedriftssystemer', 'Business software'], ['/vedlikehold', 'Maintenance and support'], ['/priser', 'Pricing and price calculator']]],
+      ['Services', [['/tjenester', 'All services'], ['/nettsider', 'Website development'], ['/apputvikling', 'App development'], ['/bedriftssystemer', 'Business software'], ['/vedlikehold', 'Maintenance and support'], ['/priser', 'Pricing and price calculator']]],
       ['Apps for sale', [['/kjop-app', 'Ready-made apps for sale'], ['/prosjekter/northcast', 'Northcast'], ['/prosjekter/kalorivenn', 'KaloriVenn']]],
-      ['Company', [['/prosjekter', 'Our projects'], ['/om-oss', 'About us'], ['/kontakt', 'Contact'], ['/personvern', 'Privacy']]],
+      ['Company', [['/prosjekter', 'Our projects'], ['/bransjer', 'Industries'], ['/artikler', 'Articles'], ['/om-oss', 'About us'], ['/kontakt', 'Contact'], ['/personvern', 'Privacy']]],
     ],
     statistikkvalg: 'Cookie settings', kontaktTittel: 'Contact', orgnr: 'Org. no.',
     juridisk: (f) => `© 2026 ${f.merke} is a trade name of ${f.navn} (sole proprietorship), org. no. ${f.orgnr} MVA.`,
@@ -24,9 +24,9 @@ export const UI = {
     kontakt: 'Kontakt',
     bunnIngress: 'Unabhängiges Entwicklungsstudio in Norwegen. Webseiten, mobile Apps und individuelle Unternehmenssoftware für Kunden in Norwegen und international.',
     kolonner: [
-      ['Leistungen', [['/nettsider', 'Webentwicklung'], ['/apputvikling', 'App-Entwicklung'], ['/bedriftssystemer', 'Unternehmenssoftware'], ['/vedlikehold', 'Wartung und Support'], ['/priser', 'Preise und Preisrechner']]],
+      ['Leistungen', [['/tjenester', 'Alle Leistungen'], ['/nettsider', 'Webentwicklung'], ['/apputvikling', 'App-Entwicklung'], ['/bedriftssystemer', 'Unternehmenssoftware'], ['/vedlikehold', 'Wartung und Support'], ['/priser', 'Preise und Preisrechner']]],
       ['Apps kaufen', [['/kjop-app', 'Fertige Apps kaufen'], ['/prosjekter/northcast', 'Northcast'], ['/prosjekter/kalorivenn', 'KaloriVenn']]],
-      ['Unternehmen', [['/prosjekter', 'Unsere Projekte'], ['/om-oss', 'Über uns'], ['/kontakt', 'Kontakt'], ['/personvern', 'Datenschutz']]],
+      ['Unternehmen', [['/prosjekter', 'Unsere Projekte'], ['/bransjer', 'Branchen'], ['/artikler', 'Ratgeber'], ['/om-oss', 'Über uns'], ['/kontakt', 'Kontakt'], ['/impressum', 'Impressum'], ['/personvern', 'Datenschutz']]],
     ],
     statistikkvalg: 'Cookie-Einstellungen', kontaktTittel: 'Kontakt', orgnr: 'Org.-Nr.',
     juridisk: (f) => `© 2026 ${f.merke} ist eine Marke von ${f.navn} (Einzelunternehmen), Org.-Nr. ${f.orgnr} MVA.`,

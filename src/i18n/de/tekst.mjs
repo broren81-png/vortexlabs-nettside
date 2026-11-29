@@ -1,6 +1,55 @@
 // Deutsche Texte. Gleiche Struktur wie src/i18n/en/tekst.mjs. Fakten, Preise und Bedingungen müssen den
 // norwegischen Seiten entsprechen: keine neuen Behauptungen, Kundenreferenzen, Umsatzschätzungen oder Funktionen.
+import { tjenesteSider } from './tjenester.mjs';
+import { bransjeSider } from './bransjer.mjs';
+import { artikler } from './artikler.mjs';
+
 export default {
+  tjenester: tjenesteSider,
+  bransjer: bransjeSider,
+  artikler,
+  artikkelUi: { publisert: (d) => `Veröffentlicht am ${d} · Vortex Labs Norway`, oppsummert: 'Kurz zusammengefasst', kilder: 'Quellen', lesOgsa: 'Weiterlesen', gratis: 'Kostenlos und unverbindlich.', lesArtikkel: 'Artikel lesen →' },
+  artikkelOversikt: {
+    tittel: 'Ratgeber zu Webseiten, Apps und Digitalisierung | Vortex Labs',
+    beskrivelse: 'Praktische Ratgeber: was Webseiten und Apps kosten, wie man eine App kauft und besitzt und wie kleine Unternehmen digitalisieren.',
+    smule: 'Ratgeber', merkelapp: 'Wissen', h1: 'Ratgeber zu Webseiten, <em>Apps und Digitalisierung</em>',
+    ingress: 'Konkrete Antworten auf Fragen, die wir oft hören, mit unseren eigenen Preisen und Erfahrungen.',
+  },
+  bransjeOversikt: {
+    tittel: 'Webseiten und Apps für verschiedene Branchen | Vortex Labs Norway',
+    beskrivelse: 'Webseiten, Apps und Systeme für Ihre Branche: Transport, Handwerk, Autowerkstätten, Bau, Reinigung, Friseure, Restaurants, Fitness, Vereine und Camping.',
+    smule: 'Branchen', merkelapp: 'Branchen', h1: 'Lösungen <em>für Ihre Branche</em>',
+    ingress: 'Jede Branche hat eigene Anforderungen. Hier sehen Sie, was wir für Ihre entwickeln können. Wir verweisen nur auf Projekte, die wir tatsächlich umgesetzt haben, und sagen offen, wenn wir für eine Branche noch nichts geliefert haben.',
+    skjult: 'Branchen, für die wir Lösungen entwickeln', merLes: 'Mehr erfahren →',
+    smaabedrifter: ['Kleine Unternehmen', 'Webseiten, Apps und Unternehmenssoftware für kleine Unternehmen, unabhängig von der Branche.', 'Zur Startseite →'],
+    avslutt: { tittel: 'Ihre Branche ist nicht dabei?', knapp: 'Unternehmen vorstellen', tekst: 'Wir entwickeln Lösungen für die meisten Branchen. Erzählen Sie uns, was Sie brauchen.' },
+  },
+  landing: {
+    fraPriserEtikett: 'Einstiegspreise, zzgl. MwSt.', fra: 'ab', fastpris: 'Der Festpreis wird vor Projektbeginn vereinbart.', nettsidevurdering: 'Kostenlose Webseiten-Bewertung',
+    utfordringer: 'Herausforderungen', hvorfor: 'Warum', funksjoner: 'Funktionen', eksempler: 'Beispiele', priser: 'Preise', eksMva: 'zzgl. MwSt.',
+    vanligeTillegg: (liste, kalk) => `Übliche Zusatzleistungen: ${liste}. Alle Preise zzgl. MwSt. Nutzen Sie den <a href="${kalk}">Preisrechner</a> für eine unverbindliche Schätzung oder fragen Sie ein konkretes Angebot mit Festpreis an.`,
+    tilleggFra: (navn, pris) => `${navn} ab ${pris}`,
+    allePriser: (priser, kalk) => `Alle Preise zzgl. MwSt. Sehen Sie <a href="${priser}">alle Preise</a> oder nutzen Sie den <a href="${kalk}">Preisrechner</a>.`,
+    nesteSteg: 'Nächster Schritt', egneProsjekter: 'Aus unseren eigenen Projekten', seProsjekt: (navn) => `Zum ${navn}-Projekt`,
+    sporsmal: 'Fragen und Antworten', faqTittel: 'Häufig gestellte Fragen', lesOgsa: 'Weiterlesen', relaterte: 'Verwandte Seiten',
+    avsluttTittel: 'Bereit für den Start?', avsluttTekst: 'Kostenlos und unverbindlich. Sie erhalten vor Projektbeginn einen Festpreis.',
+    omrade: 'Weltweit', fraPrisLd: 'Einstiegspreis zzgl. MwSt.',
+  },
+  tjenesteOversikt: {
+    tittel: 'Leistungen – Webseiten, Apps und Unternehmenssoftware | Vortex Labs',
+    beskrivelse: 'Alles, was wir entwickeln: Unternehmenswebseiten, Buchung und Preisrechner, Apps für iPhone und Android, Kundenportale, Verwaltungssysteme, KI und Wartung.',
+    smule: 'Leistungen', merkelapp: 'Leistungen', h1: 'Alle Leistungen <em>auf einen Blick</em>',
+    ingress: 'Von der einfachen Unternehmenswebseite bis zu Apps und Systemen für Ihren gesamten Betrieb. Alle Preise sind Einstiegspreise zzgl. MwSt., mit Festpreis vor Projektbeginn.',
+    seePriser: 'Preise ansehen', merLes: 'Mehr erfahren →',
+    grupper: { nettsider: 'Webseiten', apper: 'Apps', system: 'Unternehmenssoftware', drift: 'Betrieb' },
+    hoved: {
+      nettsider: ['Webentwicklung', (p) => `Professionelle Unternehmenswebseiten ab ${p}.`],
+      apputvikling: ['App-Entwicklung', (p) => `Apps für iPhone und Android ab ${p}.`],
+      kjopApp: ['Fertige App kaufen', 'Fertig entwickelte Apps und digitale Produkte zu verkaufen.'],
+      bedriftssystemer: ['Web-Apps und Unternehmens&shy;software', (p) => `Individuelle Systeme ab ${p}.`],
+      vedlikehold: ['Wartung und Support', (p) => `Wartung ab ${p} pro Monat.`],
+    },
+  },
   ui: { forstorr: 'Vergrößern: ' },
   felles: {
     fra: 'ab', eksMva: 'zzgl. MwSt.', mestValgt: 'Am beliebtesten', beOmTilbudPa: (navn) => `Angebot für ${navn} anfragen`,
@@ -43,8 +92,8 @@ export default {
     hentbilen: {
       type: 'Eigenes Unternehmen', status: 'In Betrieb',
       kort: 'Unternehmenswebseite mit Preisrechner und ein internes System für Aufträge, Fahrer und Abrechnungsdaten.',
-      tittel: 'HentBilen: Webseite und Fahrerportal für ein Transportunternehmen',
-      beskrivelse: 'Beispiel einer Webseite für ein Transportunternehmen: HentBilen nimmt Transportanfragen mit Preisberechnung entgegen, Aufträge werden in einem System mit Fahrerportal abgewickelt.',
+      tittel: 'HentBilen: Webseite und Fahrerportal für Transport',
+      beskrivelse: 'Webseite für ein Transportunternehmen: HentBilen nimmt Anfragen mit Preisberechnung entgegen, Aufträge laufen über ein System mit Fahrerportal.',
       ingress: 'HentBilen ist ein Fahrzeugtransportdienst, den wir in Norwegen selbst betreiben. Wir haben sowohl die öffentliche Webseite entwickelt, über die Kunden Transporte anfragen, als auch das interne System mit Auftragsverwaltung und Fahrerportal, mit dem der Dienst betrieben wird.',
       h1: 'HentBilen – Webseite und Fahrerportal für die Transportbranche',
       flyt: {
@@ -153,7 +202,7 @@ export default {
       type: 'Technisches Entwicklungsprojekt', status: 'Geschlossener Pilot',
       kort: 'Webanwendung, die Unternehmen mit qualifizierten Berufskraftfahrern zusammenbringt, mit Rollen, Matching und Verwaltung.',
       tittel: 'Sjåførsiden – Unternehmensportal für Berufskraftfahrer',
-      beskrivelse: 'Sjåførsiden ist eine Webanwendung, die Unternehmen mit qualifizierten Berufskraftfahrern zusammenbringt. Ein technisches Entwicklungsprojekt mit Benutzerrollen, Matching und Verwaltung.',
+      beskrivelse: 'Sjåførsiden ist eine Webanwendung, die Unternehmen mit qualifizierten Berufskraftfahrern zusammenbringt. Entwicklungsprojekt mit Rollen, Matching und Verwaltung.',
       ingress: 'Eine Webanwendung, die Unternehmen mit qualifizierten Berufskraftfahrern zusammenbringt. Sie befindet sich in einem geschlossenen Pilotbetrieb; Profile, Aufträge und Kontaktdaten werden nur nach dem Login angezeigt.',
       bilder: [
         { src: '/bilder/sj-forside.webp', alt: 'Sjåførsiden: öffentliche Startseite des geschlossenen Piloten', tekst: 'Öffentliche Startseite', bred: true, adresse: 'sjaforsiden.no' },
@@ -278,7 +327,7 @@ export default {
   kalorivenn: {
     appStore: 'https://apps.apple.com/app/id6830372881',
     sideTittel: 'KaloriVenn – Ernährungs-App zu verkaufen',
-    sideBeskrivelse: 'Kaufen Sie KaloriVenn, eine veröffentlichte Ernährungs-App mit Lebensmittelerfassung, Kassenbon-Erkennung und Essensplanung. Screenshots, Preis und Verkaufsbedingungen ansehen.',
+    sideBeskrivelse: 'KaloriVenn kaufen: veröffentlichte Ernährungs-App mit Lebensmittelerfassung, Kassenbon-Erkennung und Essensplanung. Screenshots, Preis und Bedingungen.',
     tilbake: '← Apps kaufen',
     tittelDetalj: 'KaloriVenn – Ihr Einstieg in den Besitz eines digitalen Produkts',
     kategori: 'Veröffentlichte Ernährungs-App zu verkaufen',
@@ -305,7 +354,7 @@ export default {
   sider: {
     forside: {
       tittel: 'App-Entwicklung, Webentwicklung und Unternehmenssoftware | Vortex Labs',
-      beskrivelse: (w, a, m) => `App entwickeln lassen, Webentwicklung und Softwareentwicklung für Unternehmen aus Norwegen. Webseiten ab ${w}, Web-Apps ab ${a}, mobile Apps ab ${m} zzgl. MwSt., zum Festpreis.`,
+      beskrivelse: (w, a, m) => `Apps, Webseiten und Unternehmenssoftware aus Norwegen zum Festpreis: Webseiten ab ${w}, Web-Apps ab ${a}, mobile Apps ab ${m} zzgl. MwSt.`,
       merkelapp: 'Unabhängiges Entwicklungsstudio in Norwegen',
       h1: 'Apps, Webseiten und <em>Unternehmens&shy;software</em> nach Maß',
       ingress: 'Von der ersten Idee bis zur fertigen Lösung, mit Festpreis und direktem Kontakt zum Entwickler. Wir sitzen in Norwegen und arbeiten mit unseren Kunden remote zusammen.',
@@ -344,12 +393,12 @@ export default {
       pakker: { over: 'Pakete', h2: 'Was kostet eine Webseite?', lead: 'Zwei feste Ausgangspunkte. Wenn Sie etwas anderes brauchen, erstellen wir einen passenden Preis.' },
       fordeler: { over: 'Was Sie bekommen', h2: 'Eine Webseite, die für Sie arbeitet', punkter: (m) => ['Ein Design, das zu Ihrem Unternehmen passt, keine fertige Vorlage', 'Schnell und mobilfreundlich, mit guter Lesbarkeit', 'Grundlegende Suchmaschinenoptimierung: Titel, Beschreibungen, Struktur und Sitemap', 'Ein Kontaktformular, das Anfragen an Sie sendet', 'Hilfe bei Domain und Veröffentlichung', `Optionale Wartungsvereinbarung ab ${m} pro Monat`] },
       eksempel: { over: 'Beispiel', h2: 'Webseite für ein Transportunternehmen', lead: 'Für HentBilen haben wir eine Unternehmenswebseite mit eigenen Landingpages für verschiedene Transportarten entwickelt, dazu einen Preisrechner, der Kunden sofort eine Schätzung gibt.', knapp: 'Zum HentBilen-Projekt' },
-      relatert: [['/priser#kalkulator', 'Preisrechner'], ['/bedriftssystemer', 'Web-Apps und Unternehmenssoftware'], ['/vedlikehold', 'Wartung und Support']],
+      relatert: [['/tjenester/modernisering-av-nettside', 'Webseite modernisieren'], ['/tjenester/nettside-med-booking', 'Webseite mit Buchungssystem'], ['/tjenester/nettside-med-priskalkulator', 'Webseite mit Preisrechner'], ['/tjenester/sokemotoroptimalisering', 'Suchmaschinenoptimierung'], ['/priser#kalkulator', 'Preisrechner'], ['/vedlikehold', 'Wartung und Support']],
       avslutt: { tittel: 'Möchten Sie sehen, wie Ihre Webseite aussehen könnte?', knapp: 'Kostenlosen Designvorschlag erhalten', tekst: 'Kostenlos und unverbindlich. Sie erhalten einen visuellen Entwurf, bevor Sie sich entscheiden.' },
     },
     apputvikling: {
-      tittel: 'App-Entwicklung für iPhone und Android – App entwickeln lassen | Vortex Labs',
-      beskrivelse: (p) => `Individuelle App-Entwicklung für iPhone und Android ab ${p} zzgl. MwSt. App entwickeln lassen zum Festpreis, mit eigenen Apps im App Store und Hilfe bei der Veröffentlichung.`,
+      tittel: 'App-Entwicklung für iPhone und Android | Vortex Labs',
+      beskrivelse: (p) => `App entwickeln lassen für iPhone und Android ab ${p} zzgl. MwSt., zum Festpreis und mit Hilfe bei der Veröffentlichung im App Store.`,
       smule: 'App-Entwicklung', merkelapp: 'App-Entwicklung', tjenesteType: 'Individuelle App-Entwicklung für iOS und Android', omrade: 'Weltweit',
       h1: 'App entwickeln lassen für <em>iPhone und Android</em>',
       ingress: (p) => `Wir entwickeln Apps für iOS und Android mit einer gemeinsamen Codebasis und helfen Ihnen bei der Veröffentlichung im App Store und bei Google Play. Ab ${p} zzgl. MwSt.`,
@@ -357,11 +406,11 @@ export default {
       pakker: { over: 'Pakete', h2: 'Was kostet die Entwicklung einer App?', lead: (href) => `Der Preis hängt davon ab, was die App können soll. Hier sind drei Ausgangspunkte, und im <a href="${href}">Preisrechner</a> stellen Sie Ihr eigenes Paket zusammen.` },
       erfaring: { over: 'Erfahrung', h2: 'Wir haben eigene Apps im App Store', lead: 'KaloriVenn ist unsere eigene App, im App Store veröffentlicht, mit Abonnement, In-App-Käufen und mehreren Sprachen. Wir kennen den Prozess von der Entwicklung bis zur Zulassung.', knapp: 'KaloriVenn ansehen' },
       publisering: { over: 'Veröffentlichung', h2: 'Was Sie für die Veröffentlichung brauchen', punkter: ['Ein Entwicklerkonto bei Apple (jährliche Gebühr) und Google (einmalige Gebühr) im Namen Ihres Unternehmens', 'Eine Datenschutzerklärung und Store-Texte, bei denen wir Ihnen helfen', 'Screenshots und ein App-Icon, die wir erstellen', 'Apple und Google prüfen selbst. Wir können keine Zulassung garantieren, begleiten Sie aber auf dem ganzen Weg'] },
-      relatert: [['/kjop-app', 'Fertige App kaufen'], ['/priser#kalkulator', 'Preisrechner'], ['/prosjekter/kalorivenn', 'KaloriVenn']],
+      relatert: [['/apputvikling/iphone', 'iPhone-App und App Store'], ['/apputvikling/android', 'Android-App und Google Play'], ['/kjop-app', 'Fertige App kaufen'], ['/priser#kalkulator', 'Preisrechner'], ['/prosjekter/kalorivenn', 'KaloriVenn']],
     },
     bedriftssystemer: {
       tittel: 'Softwareentwicklung für Unternehmen: Web-Apps und Portale | Vortex Labs',
-      beskrivelse: (p) => `Softwareentwicklung für Unternehmen: individuelle Web-Apps ab ${p} zzgl. MwSt., Kundenportale, Buchung, Auftragsverwaltung und Fahrerportale. HentBilen als Beispiel ansehen.`,
+      beskrivelse: (p) => `Individuelle Web-Apps für Unternehmen ab ${p} zzgl. MwSt.: Kundenportale, Buchung, Auftragsverwaltung und Fahrerportale. Mit HentBilen als Beispiel.`,
       smule: 'Unternehmenssoftware', merkelapp: 'Web-Apps und Unternehmenssoftware', tjenesteType: 'Individuelle Softwareentwicklung für Unternehmen', omrade: 'Weltweit',
       h1: 'Web-Apps, Kundenportale, Buchung und <em>Auftragsverwaltung</em>',
       ingress: (p) => `Wenn Standardsoftware nicht passt, entwickeln wir ein System, das passt. Web-Apps ab ${p} zzgl. MwSt. Größere Systeme werden nach Vereinbarung bepreist.`,
@@ -372,11 +421,11 @@ export default {
       },
       webapp: { over: 'Web-App', h2: (p) => `Web-App ab ${p}`, knapp: 'Web-App-Angebot anfragen' },
       egne: { over: 'Bei uns selbst im Einsatz', h2: 'Systeme, die wir selbst betreiben', lead: 'HentBilen läuft mit einem selbst entwickelten System mit Aufträgen, Fahrerportal und Abrechnungsdaten. Sjåførsiden ist ein Portal mit mehreren Benutzerrollen und Matching.' },
-      relatert: [['/apputvikling', 'App-Entwicklung'], ['/priser#kalkulator', 'Preisrechner'], ['/prosjekter/hentbilen', 'HentBilen']],
+      relatert: [['/tjenester/kundeportal', 'Kundenportale'], ['/tjenester/administrasjonssystem', 'Verwaltungssysteme'], ['/tjenester/ai-losninger', 'KI-Lösungen'], ['/apputvikling', 'App-Entwicklung'], ['/prosjekter/hentbilen', 'HentBilen']],
     },
     priser: {
       tittel: 'Preise für Webseiten, Web-Apps und Apps – Preisrechner | Vortex Labs Norway',
-      beskrivelse: 'Einstiegspreise für Webseiten, Web-Apps und mobile Apps ansehen und mit dem Preisrechner eine unverbindliche Schätzung erhalten. Alle Preise zzgl. MwSt., Festpreis vor Projektbeginn.',
+      beskrivelse: 'Einstiegspreise für Webseiten, Web-Apps und Apps, mit Preisrechner für eine unverbindliche Schätzung. Alle Preise zzgl. MwSt., Festpreis vor Start.',
       smule: 'Preise', merkelapp: 'Preise', h1: 'Klare Preise, <em>Festpreis vor Projektbeginn</em>',
       ingress: 'Alle Preise sind Einstiegspreise in norwegischen Kronen (NOK) zzgl. MwSt. Sie erhalten vor Projektbeginn ein konkretes Angebot mit Festpreis.',
       beregn: 'Preis berechnen', tilbud: 'Angebot anfragen',
@@ -449,7 +498,7 @@ export default {
     },
     omOss: {
       tittel: 'Über Vortex Labs Norway – unabhängiges Entwicklungsstudio',
-      beskrivelse: 'Vortex Labs Norway ist ein unabhängiges Entwicklungsstudio in Skreia, Norwegen, das Webseiten, Apps und Unternehmenssoftware für Kunden in Norwegen und international entwickelt.',
+      beskrivelse: 'Unabhängiges Entwicklungsstudio in Skreia, Norwegen: Webseiten, Apps und Unternehmenssoftware für Kunden in Norwegen und international.',
       smule: 'Über uns', merkelapp: 'Über uns', h1: 'Ein kleines Studio <em>mit großen Ideen</em>',
       ingress: 'Vortex Labs Norway ist ein unabhängiges Entwicklungsstudio in Skreia in der norwegischen Region Toten. Wir entwickeln eigene Apps und digitale Produkte sowie Lösungen für Unternehmen.',
       hvem: { over: 'Wer wir sind', h2: 'Der Entwickler, mit dem Sie sprechen', avsnitt: ['Hinter Vortex Labs steht Glenn Raymond Martinsen, der auch Geschäftsführer ist. Wenn Sie Kontakt aufnehmen, sprechen Sie mit der Person, die Ihre Lösung tatsächlich entwickelt.', 'Wir betreiben auch eigene Dienste und Produkte, etwa den Fahrzeugtransportdienst HentBilen und die Apps KaloriVenn und Dagsbudsjett. Wir kennen den Alltag eines kleinen Unternehmens und wissen, was wirklich nützlich ist.'] },

@@ -96,42 +96,217 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/personvern/"/>
   </url>
-  <url><loc>https://vortexlabs.no/tjenester/modernisering-av-nettside/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/tjenester/nettside-med-booking/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/tjenester/nettside-med-priskalkulator/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/tjenester/sokemotoroptimalisering/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/tjenester/kundeportal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/tjenester/administrasjonssystem/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/apputvikling/iphone/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/apputvikling/android/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/tjenester/ai-losninger/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/transport/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/handverkere/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/bilverksted/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/bygg-og-anlegg/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/renhold/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/enkeltpersonforetak/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/frisor/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/restaurant/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/treningssenter/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/lag-og-foreninger/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/camping/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://vortexlabs.no/tjenester/modernisering-av-nettside/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/modernisering-av-nettside/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/website-redesign/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/webseiten-modernisierung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/modernisering-av-nettside/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/tjenester/nettside-med-booking/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/nettside-med-booking/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/website-with-booking/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/webseite-mit-buchungssystem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/nettside-med-booking/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/tjenester/nettside-med-priskalkulator/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/nettside-med-priskalkulator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/website-with-price-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/webseite-mit-preisrechner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/nettside-med-priskalkulator/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/tjenester/sokemotoroptimalisering/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/sokemotoroptimalisering/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/seo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/suchmaschinenoptimierung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/sokemotoroptimalisering/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/tjenester/kundeportal/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/kundeportal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/customer-portal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/kundenportal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/kundeportal/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/tjenester/administrasjonssystem/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/administrasjonssystem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/admin-system/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/verwaltungssystem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/administrasjonssystem/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/apputvikling/iphone/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/apputvikling/iphone/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-development/iphone/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-entwicklung/iphone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/apputvikling/iphone/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/apputvikling/android/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/apputvikling/android/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-development/android/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-entwicklung/android/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/apputvikling/android/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/tjenester/ai-losninger/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/ai-losninger/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/ai-solutions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/ki-loesungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/ai-losninger/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/transport/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/transport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/transport/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/transport/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/transport/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/handverkere/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/handverkere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/tradespeople/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/handwerker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/handverkere/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/bilverksted/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/bilverksted/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/car-workshops/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/autowerkstatt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/bilverksted/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/bygg-og-anlegg/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/bygg-og-anlegg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/construction/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/bau/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/bygg-og-anlegg/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/renhold/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/renhold/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/cleaning/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/reinigung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/renhold/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/enkeltpersonforetak/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/enkeltpersonforetak/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/sole-traders/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/einzelunternehmen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/enkeltpersonforetak/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/frisor/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/frisor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/hairdressers/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/friseur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/frisor/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/restaurant/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/restaurant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/restaurants/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/restaurant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/restaurant/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/treningssenter/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/treningssenter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/gyms/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/fitnessstudio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/treningssenter/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/lag-og-foreninger/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/lag-og-foreninger/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/clubs-and-associations/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/vereine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/lag-og-foreninger/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/camping/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/camping/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/campsites/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/camping/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/camping/"/>
+  </url>
   <url><loc>https://vortexlabs.no/nettside-toten-gjovik/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/hva-koster-en-nettside/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/hva-koster-det-a-lage-en-app/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/tjene-penger-pa-egen-app/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/kjope-ferdigutviklet-app/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/eie-app-uten-a-programmere/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/wordpress-wix-eller-skreddersydd/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/nar-bor-bedriften-fornye-nettsiden/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/drift-og-vedlikehold-av-app/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/webapp-eller-mobilapp/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/publisere-app-i-app-store/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/digitalisere-liten-bedrift/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/hva-bor-en-bedriftsnettside-inneholde/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/artikler/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/tjenester/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vortexlabs.no/bransjer/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://vortexlabs.no/artikler/hva-koster-en-nettside/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/hva-koster-en-nettside/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/how-much-does-a-website-cost/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/was-kostet-eine-webseite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/hva-koster-en-nettside/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/hva-koster-det-a-lage-en-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/hva-koster-det-a-lage-en-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/how-much-does-it-cost-to-build-an-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/was-kostet-eine-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/hva-koster-det-a-lage-en-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/tjene-penger-pa-egen-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/tjene-penger-pa-egen-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/how-to-make-money-from-an-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/geld-verdienen-mit-einer-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/tjene-penger-pa-egen-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/kjope-ferdigutviklet-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/kjope-ferdigutviklet-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/buying-a-ready-made-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/fertige-app-kaufen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/kjope-ferdigutviklet-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/eie-app-uten-a-programmere/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/eie-app-uten-a-programmere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/owning-an-app-without-coding/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-besitzen-ohne-programmieren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/eie-app-uten-a-programmere/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/wordpress-wix-eller-skreddersydd/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/wordpress-wix-eller-skreddersydd/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/wordpress-wix-or-custom/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/wordpress-wix-oder-individuell/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/wordpress-wix-eller-skreddersydd/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/nar-bor-bedriften-fornye-nettsiden/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/nar-bor-bedriften-fornye-nettsiden/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/when-to-redesign-your-website/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/wann-webseite-erneuern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/nar-bor-bedriften-fornye-nettsiden/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/drift-og-vedlikehold-av-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/drift-og-vedlikehold-av-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/app-maintenance-costs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-wartung-kosten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/drift-og-vedlikehold-av-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/webapp-eller-mobilapp/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/webapp-eller-mobilapp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/web-app-or-mobile-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/web-app-oder-mobile-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/webapp-eller-mobilapp/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/publisere-app-i-app-store/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/publisere-app-i-app-store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/publish-app-on-app-store/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-im-app-store-veroeffentlichen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/publisere-app-i-app-store/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/digitalisere-liten-bedrift/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/digitalisere-liten-bedrift/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/digitalising-a-small-business/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/kleines-unternehmen-digitalisieren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/digitalisere-liten-bedrift/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/hva-bor-en-bedriftsnettside-inneholde/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/hva-bor-en-bedriftsnettside-inneholde/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/what-a-business-website-should-include/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/was-gehoert-auf-eine-unternehmenswebseite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/hva-bor-en-bedriftsnettside-inneholde/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/artikler/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/tjenester/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/bransjer/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/"/>
+  </url>
   <url><loc>https://vortexlabs.no/en/</loc><lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/"/>
@@ -209,6 +384,216 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/apps-for-sale/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/apps-kaufen/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/kjop-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/services/website-redesign/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/modernisering-av-nettside/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/website-redesign/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/webseiten-modernisierung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/modernisering-av-nettside/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/services/website-with-booking/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/nettside-med-booking/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/website-with-booking/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/webseite-mit-buchungssystem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/nettside-med-booking/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/services/website-with-price-calculator/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/nettside-med-priskalkulator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/website-with-price-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/webseite-mit-preisrechner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/nettside-med-priskalkulator/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/services/seo/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/sokemotoroptimalisering/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/seo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/suchmaschinenoptimierung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/sokemotoroptimalisering/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/services/customer-portal/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/kundeportal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/customer-portal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/kundenportal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/kundeportal/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/services/admin-system/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/administrasjonssystem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/admin-system/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/verwaltungssystem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/administrasjonssystem/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/app-development/iphone/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/apputvikling/iphone/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-development/iphone/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-entwicklung/iphone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/apputvikling/iphone/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/app-development/android/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/apputvikling/android/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-development/android/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-entwicklung/android/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/apputvikling/android/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/services/ai-solutions/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/ai-losninger/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/ai-solutions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/ki-loesungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/ai-losninger/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/transport/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/transport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/transport/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/transport/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/transport/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/tradespeople/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/handverkere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/tradespeople/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/handwerker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/handverkere/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/car-workshops/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/bilverksted/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/car-workshops/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/autowerkstatt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/bilverksted/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/construction/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/bygg-og-anlegg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/construction/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/bau/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/bygg-og-anlegg/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/cleaning/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/renhold/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/cleaning/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/reinigung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/renhold/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/sole-traders/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/enkeltpersonforetak/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/sole-traders/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/einzelunternehmen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/enkeltpersonforetak/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/hairdressers/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/frisor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/hairdressers/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/friseur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/frisor/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/restaurants/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/restaurant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/restaurants/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/restaurant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/restaurant/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/gyms/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/treningssenter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/gyms/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/fitnessstudio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/treningssenter/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/clubs-and-associations/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/lag-og-foreninger/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/clubs-and-associations/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/vereine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/lag-og-foreninger/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/campsites/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/camping/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/campsites/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/camping/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/camping/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/industries/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/how-much-does-a-website-cost/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/hva-koster-en-nettside/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/how-much-does-a-website-cost/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/was-kostet-eine-webseite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/hva-koster-en-nettside/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/how-much-does-it-cost-to-build-an-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/hva-koster-det-a-lage-en-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/how-much-does-it-cost-to-build-an-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/was-kostet-eine-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/hva-koster-det-a-lage-en-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/how-to-make-money-from-an-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/tjene-penger-pa-egen-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/how-to-make-money-from-an-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/geld-verdienen-mit-einer-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/tjene-penger-pa-egen-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/buying-a-ready-made-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/kjope-ferdigutviklet-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/buying-a-ready-made-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/fertige-app-kaufen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/kjope-ferdigutviklet-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/owning-an-app-without-coding/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/eie-app-uten-a-programmere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/owning-an-app-without-coding/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-besitzen-ohne-programmieren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/eie-app-uten-a-programmere/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/wordpress-wix-or-custom/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/wordpress-wix-eller-skreddersydd/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/wordpress-wix-or-custom/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/wordpress-wix-oder-individuell/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/wordpress-wix-eller-skreddersydd/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/when-to-redesign-your-website/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/nar-bor-bedriften-fornye-nettsiden/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/when-to-redesign-your-website/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/wann-webseite-erneuern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/nar-bor-bedriften-fornye-nettsiden/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/app-maintenance-costs/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/drift-og-vedlikehold-av-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/app-maintenance-costs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-wartung-kosten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/drift-og-vedlikehold-av-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/web-app-or-mobile-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/webapp-eller-mobilapp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/web-app-or-mobile-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/web-app-oder-mobile-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/webapp-eller-mobilapp/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/publish-app-on-app-store/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/publisere-app-i-app-store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/publish-app-on-app-store/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-im-app-store-veroeffentlichen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/publisere-app-i-app-store/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/digitalising-a-small-business/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/digitalisere-liten-bedrift/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/digitalising-a-small-business/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/kleines-unternehmen-digitalisieren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/digitalisere-liten-bedrift/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/what-a-business-website-should-include/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/hva-bor-en-bedriftsnettside-inneholde/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/what-a-business-website-should-include/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/was-gehoert-auf-eine-unternehmenswebseite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/hva-bor-en-bedriftsnettside-inneholde/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/articles/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/en/services/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/"/>
   </url>
   <url><loc>https://vortexlabs.no/en/about/</loc><lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/om-oss/"/>
@@ -306,6 +691,216 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/apps-kaufen/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/kjop-app/"/>
   </url>
+  <url><loc>https://vortexlabs.no/de/leistungen/webseiten-modernisierung/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/modernisering-av-nettside/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/website-redesign/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/webseiten-modernisierung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/modernisering-av-nettside/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/leistungen/webseite-mit-buchungssystem/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/nettside-med-booking/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/website-with-booking/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/webseite-mit-buchungssystem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/nettside-med-booking/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/leistungen/webseite-mit-preisrechner/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/nettside-med-priskalkulator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/website-with-price-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/webseite-mit-preisrechner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/nettside-med-priskalkulator/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/leistungen/suchmaschinenoptimierung/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/sokemotoroptimalisering/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/seo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/suchmaschinenoptimierung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/sokemotoroptimalisering/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/leistungen/kundenportal/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/kundeportal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/customer-portal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/kundenportal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/kundeportal/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/leistungen/verwaltungssystem/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/administrasjonssystem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/admin-system/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/verwaltungssystem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/administrasjonssystem/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/app-entwicklung/iphone/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/apputvikling/iphone/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-development/iphone/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-entwicklung/iphone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/apputvikling/iphone/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/app-entwicklung/android/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/apputvikling/android/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/app-development/android/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/app-entwicklung/android/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/apputvikling/android/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/leistungen/ki-loesungen/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/ai-losninger/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/ai-solutions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/ki-loesungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/ai-losninger/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/transport/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/transport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/transport/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/transport/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/transport/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/handwerker/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/handverkere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/tradespeople/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/handwerker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/handverkere/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/autowerkstatt/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/bilverksted/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/car-workshops/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/autowerkstatt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/bilverksted/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/bau/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/bygg-og-anlegg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/construction/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/bau/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/bygg-og-anlegg/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/reinigung/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/renhold/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/cleaning/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/reinigung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/renhold/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/einzelunternehmen/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/enkeltpersonforetak/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/sole-traders/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/einzelunternehmen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/enkeltpersonforetak/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/friseur/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/frisor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/hairdressers/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/friseur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/frisor/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/restaurant/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/restaurant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/restaurants/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/restaurant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/restaurant/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/fitnessstudio/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/treningssenter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/gyms/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/fitnessstudio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/treningssenter/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/vereine/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/lag-og-foreninger/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/clubs-and-associations/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/vereine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/lag-og-foreninger/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/camping/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/camping/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/campsites/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/camping/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/camping/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/branchen/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/bransjer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/industries/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/branchen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/bransjer/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/was-kostet-eine-webseite/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/hva-koster-en-nettside/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/how-much-does-a-website-cost/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/was-kostet-eine-webseite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/hva-koster-en-nettside/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/was-kostet-eine-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/hva-koster-det-a-lage-en-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/how-much-does-it-cost-to-build-an-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/was-kostet-eine-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/hva-koster-det-a-lage-en-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/geld-verdienen-mit-einer-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/tjene-penger-pa-egen-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/how-to-make-money-from-an-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/geld-verdienen-mit-einer-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/tjene-penger-pa-egen-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/fertige-app-kaufen/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/kjope-ferdigutviklet-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/buying-a-ready-made-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/fertige-app-kaufen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/kjope-ferdigutviklet-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/app-besitzen-ohne-programmieren/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/eie-app-uten-a-programmere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/owning-an-app-without-coding/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-besitzen-ohne-programmieren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/eie-app-uten-a-programmere/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/wordpress-wix-oder-individuell/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/wordpress-wix-eller-skreddersydd/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/wordpress-wix-or-custom/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/wordpress-wix-oder-individuell/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/wordpress-wix-eller-skreddersydd/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/wann-webseite-erneuern/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/nar-bor-bedriften-fornye-nettsiden/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/when-to-redesign-your-website/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/wann-webseite-erneuern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/nar-bor-bedriften-fornye-nettsiden/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/app-wartung-kosten/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/drift-og-vedlikehold-av-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/app-maintenance-costs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-wartung-kosten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/drift-og-vedlikehold-av-app/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/web-app-oder-mobile-app/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/webapp-eller-mobilapp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/web-app-or-mobile-app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/web-app-oder-mobile-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/webapp-eller-mobilapp/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/app-im-app-store-veroeffentlichen/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/publisere-app-i-app-store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/publish-app-on-app-store/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/app-im-app-store-veroeffentlichen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/publisere-app-i-app-store/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/kleines-unternehmen-digitalisieren/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/digitalisere-liten-bedrift/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/digitalising-a-small-business/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/kleines-unternehmen-digitalisieren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/digitalisere-liten-bedrift/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/was-gehoert-auf-eine-unternehmenswebseite/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/hva-bor-en-bedriftsnettside-inneholde/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/what-a-business-website-should-include/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/was-gehoert-auf-eine-unternehmenswebseite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/hva-bor-en-bedriftsnettside-inneholde/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/ratgeber/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/artikler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/articles/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/ratgeber/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/artikler/"/>
+  </url>
+  <url><loc>https://vortexlabs.no/de/leistungen/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/tjenester/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/leistungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/tjenester/"/>
+  </url>
   <url><loc>https://vortexlabs.no/de/ueber-uns/</loc><lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="nb" href="https://vortexlabs.no/om-oss/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vortexlabs.no/en/about/"/>
@@ -324,4 +919,5 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://vortexlabs.no/de/datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vortexlabs.no/personvern/"/>
   </url>
+  <url><loc>https://vortexlabs.no/de/impressum/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>

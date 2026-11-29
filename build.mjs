@@ -1,5 +1,6 @@
 // Bygger nettsiden til docs/ (som GitHub Pages publiserer). Ingen avhengigheter: `node build.mjs`.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
+import { orddelOverskrifter } from './src/i18n/orddeling.mjs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +9,7 @@ import { utvidelse } from './src/innhold/utvidelse.mjs';
 import { DOMENE, kanonisk, medSkraastrek } from './src/layout.mjs';
 import { kontrollerKampanje } from './src/kampanje.mjs';
 import { lagOversatteSider } from './src/i18n/sider.mjs';
-import { RUTER } from './src/i18n/ruter.mjs';
+import { RUTER, EGNE } from './src/i18n/ruter.mjs';
 import { SPRAK, SPRAKKODER, STANDARDSPRAK } from './src/i18n/sprak.mjs';
 import tekstEn from './src/i18n/en/tekst.mjs';
 import tekstDe from './src/i18n/de/tekst.mjs';
@@ -64,7 +65,8 @@ for (const [id, adresser] of Object.entries(RUTER)) {
     if (!oversatte.some((s) => s.sprak === sprak && s.id === id)) throw new Error(`Mangler ${sprak}-side for ${id}`);
   }
 }
-for (const s of oversatte) if (!RUTER[s.id] || RUTER[s.id][s.sprak] !== s.sti) throw new Error(`${s.sprak}-side ${s.sti} står ikke i ruter.mjs`);
+for (const s of oversatte) if ((RUTER[s.id] || EGNE[s.id])?.[s.sprak] !== s.sti) throw new Error(`${s.sprak}-side ${s.sti} står ikke i ruter.mjs`);
+for (const [id, adresser] of Object.entries(EGNE)) for (const [sprak, sti] of Object.entries(adresser)) if (!oversatte.some((s) => s.sprak === sprak && s.id === id && s.sti === sti)) throw new Error(`Mangler ${sprak}-side for ${id}`);
 for (const k of Object.keys(TEKSTER)) if (!SPRAK[k]) throw new Error('Ukjent språk ' + k);
 sider.push(...lagChallengeSider(json('config/challenge.json'), priser));
 // Reviewed admin exports become static pages on the next approved build/deploy.
@@ -95,6 +97,7 @@ for (const s of sider) {
   let html = medSkraastrek(side(s)).replaceAll('VERSJON', versjon).replace('JS_HASH', jsHash);
   // Sensitive challenge pages never load analytics, even with previous consent.
   if (s.challengeSecure) html = html.replace(/<script src="\/assets\/samtykke\.js[^>]*><\/script>\n?/, '');
+  if (s.sprak === 'de') html = orddelOverskrifter(html);
   const fil = s.fil ? join(ut, s.fil) : join(ut, s.sti === '/' ? 'index.html' : s.sti.slice(1) + '/index.html');
   mkdirSync(dirname(fil), { recursive: true });
   writeFileSync(fil, html);
