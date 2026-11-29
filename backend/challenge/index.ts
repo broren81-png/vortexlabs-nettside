@@ -8,4 +8,5 @@ env.CHALLENGE_RESEND_KEY ??= env.VORTEX_RESEND_API_KEY;
 env.CHALLENGE_FROM ??= env.VORTEX_FRA_EPOST;
 env.CHALLENGE_TURNSTILE_SECRET ??= env.VORTEX_TURNSTILE_PRODUCTION_SECRET_KEY;
 env.CHALLENGE_CONTROLLER_EMAIL ??= 'broren81@gmail.com';
-Deno.serve(createHandler(env));
+// Call fetch through a wrapper so the runtime never sees a detached `this`.
+Deno.serve(createHandler(env, (url, init) => fetch(url, init)));

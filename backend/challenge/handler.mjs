@@ -60,10 +60,11 @@ export function createHandler(env, fetcher=fetch, options={}) {
    if(!PUBLIC.has(action) && !ADMIN.has(action)) throw new Error('invalid');
    const campaign=String(body.campaign || ''); if(!/^[a-z0-9-]{1,80}$/.test(campaign)) throw new Error('invalid');
    let auth={}; if(ADMIN.has(action)) auth=await admin(req);
-   // Only this platform-provided header may identify a client. Never trust a
-   // user-supplied X-Forwarded-For value. Deploy only behind the documented
-   // Supabase edge gateway and verify header behavior in staging.
-   const ip=req.headers.get('x-real-ip');
+   // Only platform-provided headers may identify a client. Never trust a
+   // user-supplied X-Forwarded-For value. Verified 29.11.2026 on Supabase:
+   // x-real-ip is no longer forwarded to functions, and Cloudflare rejects a
+   // client-supplied CF-Connecting-IP (error 1000), so that header is trusted.
+   const ip=req.headers.get('cf-connecting-ip') || req.headers.get('x-real-ip');
    if(!ip && !options.test) throw new Error('unavailable');
    const window=Math.floor(now()/3600000), rateWindow=Math.floor(now()/(action==='status'?60000:3600000)), ipKey=await hmac(env.CHALLENGE_HMAC_KEY,`ip:${ip || 'test'}:${rateWindow}`);
    const limit=action==='status'?100:ADMIN.has(action)?100:action==='submit'?8:30;
@@ -157,6 +158,8 @@ export function createHandler(env, fetcher=fetch, options={}) {
   } catch(err) {
    const code=String(err.message);
    const known=['invalid','closed','captcha','captcha_replay','forbidden','not_ready','already_prepared','unresolved_entries','frozen','already_drawn','not_prepared','retention_not_due','closed_or_ineligible','frozen_contact_controller','conflict','consent_required','agreement_required','draft_only','already_exists'];
+   // Operational errors only (no request data): needed to diagnose provider failures.
+   if(!known.includes(code) && !options.test) console.error('vortex-challenge', String(err.name), code.slice(0,160));
    return reply({error:known.includes(code)?code:'unavailable'},code==='forbidden'?403:known.includes(code)?400:503);
   }
  };
