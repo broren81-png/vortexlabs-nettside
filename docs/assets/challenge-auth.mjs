@@ -1,9 +1,9 @@
 // Supabase returns the TOTP QR code as an SVG data URI (raw, percent-encoded or base64),
 // sometimes without an SVG namespace, which <img> refuses to render. Normalize it.
 export function qrImage(value) {
- const raw=String(value || ''),m=raw.match(/^data:image\/svg\+xml([^,]*),(.*)$/s);
- if(!m) return raw;
- let svg=m[1].includes(';base64')?atob(m[2]):m[2];
+ const raw=String(value || '').trim(),m=raw.match(/^data:image\/svg\+xml([^,]*),(.*)$/s);
+ if(!m && !raw.startsWith('<')) return raw;
+ let svg=!m?raw:m[1].includes(';base64')?atob(m[2]):m[2];
  if(!svg.includes('<')) { try { svg=decodeURIComponent(svg); } catch { return raw; } }
  if(!/<svg[^>]*\sxmlns=/.test(svg)) svg=svg.replace(/<svg\b/,'<svg xmlns="http://www.w3.org/2000/svg"');
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);

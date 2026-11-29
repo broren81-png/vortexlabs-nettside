@@ -1,4 +1,4 @@
-import {createAdminAuth} from './challenge-auth.mjs?v=2026112904';
+import {createAdminAuth} from './challenge-auth.mjs?v=2026112905';
 (() => {
  'use strict';
  const root=document.querySelector('[data-admin]');if(!root) return;
@@ -37,7 +37,7 @@ import {createAdminAuth} from './challenge-auth.mjs?v=2026112904';
    }));article.append(text,b);entries.append(article);
   }
  };
- login.addEventListener('submit',e=>{e.preventDefault();const email=login.elements.email.value,password=login.elements.password.value;login.reset();run(async()=>{const enrollment=await auth.signIn(email,password);const box=root.querySelector('[data-admin-enroll]');box.hidden=!enrollment;if(enrollment){root.querySelector('[data-admin-qr]').src=enrollment.qr;root.querySelector('[data-admin-secret]').textContent=enrollment.secret;}login.hidden=true;mfa.hidden=false;mfa.elements.code.focus();clearTimeout(timer);timer=setTimeout(clear,enrollment?300000:120000);});});
+ login.addEventListener('submit',e=>{e.preventDefault();const email=login.elements.email.value,password=login.elements.password.value;login.reset();run(async()=>{const enrollment=await auth.signIn(email,password);const box=root.querySelector('[data-admin-enroll]');box.hidden=!enrollment;if(enrollment){const qr=root.querySelector('[data-admin-qr]');qr.onerror=()=>{message.textContent='QR-koden kunne ikke vises (format: '+String(enrollment.qr).slice(0,30).replace(/[^\w:;,+./<=" -]/g,'')+'). Bruk nøkkelen under.';};qr.src=enrollment.qr;root.querySelector('[data-admin-secret]').textContent=enrollment.secret;}login.hidden=true;mfa.hidden=false;mfa.elements.code.focus();clearTimeout(timer);timer=setTimeout(clear,enrollment?300000:120000);});});
  mfa.addEventListener('submit',e=>{e.preventDefault();const code=mfa.elements.code.value;mfa.reset();run(async()=>{token=await auth.verify(code);root.querySelector('[data-admin-enroll]').hidden=true;root.querySelector('[data-admin-qr]').removeAttribute('src');root.querySelector('[data-admin-secret]').textContent='';await loadCampaigns();await loadGroups();await loadProducts();await loadConfig();await list();mfa.hidden=true;});});
  root.querySelector('[data-moderation]').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;const data=Object.fromEntries(new FormData(form));data.eligibilityChecked=form.elements.eligibilityChecked.checked;run(async()=>{await request('moderate',data);form.reset();root.querySelector('[data-detail]').textContent='';await list();});});
  function download(data,name) {
