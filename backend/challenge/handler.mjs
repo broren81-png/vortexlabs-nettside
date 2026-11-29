@@ -2,7 +2,9 @@ import {cipher,sha,hmac,identityEmail,normalizeEmail,randomHex} from './crypto.m
 import {questionnaire,decodeIdea,draftCampaign,reviewedCopy} from './model.mjs';
 
 const PUBLIC = new Set(['status','submit','verify','withdraw','unsubscribe','withdraw_extras']);
-const ADMIN = new Set(['list','detail','moderate','prepare_draw','reveal_draw','draw_record','audit','purge','maintenance','retry_mail','assess','groups','create_group','campaigns','create_campaign','save_campaign_copy','campaign_config']);
+const ADMIN = new Set(['list','detail','moderate','prepare_draw','reveal_draw','draw_record','audit','purge','maintenance','retry_mail','assess','groups','create_group','campaigns','create_campaign','save_campaign_copy','campaign_config','products','save_product','link_product']);
+const PRODUCT_STATUS = ['planned','in_development','offered','discontinued'];
+const PREMIUM_STATUS = ['pending','granted','revoked','ended'];
 const MAIL = {
  nb: ['Bekreft din deltakelse','Bekreft e-postadressen din. Bidraget teller først etter godkjenning.','Bekreft e-post','Administrer deltakelsen og trekk tilbake markedsføringssamtykke'],
  en: ['Confirm your entry','Confirm your email. Your entry counts only after approval.','Confirm email','Manage your entry and withdraw marketing consent'],
@@ -83,6 +85,12 @@ export function createHandler(env, fetcher=fetch, options={}) {
       || body.adult!==true || body.onePerson!==true || body.rulesAccepted!==true || typeof body.marketing!=='boolean'
       || body.rulesVersion!==config.rulesVersion || body.privacyVersion!==config.privacyVersion || body.marketingVersion!==config.marketingVersion
       || body.website || typeof body.turnstile!=='string' || body.turnstile.length>2048 || !body.turnstile) throw new Error('invalid');
+    // Commercial idea licence: separate, versioned answer; required when the campaign says so.
+    let license={};
+    if(config.licenseVersion) {
+     if(body.licenseVersion!==config.licenseVersion || typeof body.licenseAccepted!=='boolean' || ((config.licenseMode || 'required')==='required' && body.licenseAccepted!==true)) throw new Error('invalid');
+     license={licenseAccepted:body.licenseAccepted,licenseVersion:config.licenseVersion};
+    }
     const emailKey=await hmac(env.CHALLENGE_HMAC_KEY,`${campaign}:email:${identityEmail(email)}`);
     if(!(await rpc('rate',{bucket:`email:${emailKey}:${window}`,limit:3})).allowed) return reply({error:'rate_limited'},429);
     if(!env.CHALLENGE_TURNSTILE_SECRET || !env.CHALLENGE_RESEND_KEY || !env.CHALLENGE_FROM) throw new Error('unavailable');
@@ -93,7 +101,7 @@ export function createHandler(env, fetcher=fetch, options={}) {
        || !Number.isFinite(Date.parse(verified.challenge_ts)) || now()-Date.parse(verified.challenge_ts)>300000 || Date.parse(verified.challenge_ts)>now()+30000) throw new Error('captcha');
     const token=randomHex(), tokenHash=await sha(token);
     const encrypted={emailCipher:await crypt.seal(email,`${campaign}:email`),ideaCipher:await crypt.seal(idea,`${campaign}:idea`),tokenCipher:await crypt.seal(token,`${campaign}:token`)};
-    const result=await rpc('submit',{campaign,emailKey,...encrypted,country:body.country,locale:body.locale,adult:true,onePerson:true,marketing:body.marketing,concepts,conceptsVersion:config.conceptsVersion || null,rulesVersion:body.rulesVersion,privacyVersion:body.privacyVersion,marketingVersion:body.marketingVersion,tokenHash,turnstileHash:await sha(body.turnstile)});
+    const result=await rpc('submit',{campaign,emailKey,...encrypted,country:body.country,locale:body.locale,adult:true,onePerson:true,marketing:body.marketing,concepts,conceptsVersion:config.conceptsVersion || null,rulesVersion:body.rulesVersion,privacyVersion:body.privacyVersion,marketingVersion:body.marketingVersion,...license,tokenHash,turnstileHash:await sha(body.turnstile)});
     if(result.created) {
      // The encrypted outbox survives provider failure; admin can retry. No data
      // from this request is logged, and duplicate responses are identical.
@@ -117,6 +125,18 @@ export function createHandler(env, fetcher=fetch, options={}) {
     if(!Number.isInteger(body.revision) || body.revision<0 || !['none','consider','contacted','agreed'].includes(body.heartStage) || !['none','consider','contacted','agreed'].includes(body.innovationStage) || typeof body.notes!=='string' || body.notes.length>1000 || typeof body.agreementRef!=='string' || body.agreementRef.length>120 || typeof body.premiumPromise!=='boolean' || (body.groupId!==null && !/^[a-f0-9-]{36}$/.test(body.groupId || ''))) throw new Error('invalid');
     Object.assign(safe,{revision:body.revision,humanBenefit:body.humanBenefit,commercialPotential:body.commercialPotential,feasibility:body.feasibility,groupId:body.groupId,heartStage:body.heartStage,innovationStage:body.innovationStage,agreementRef:body.agreementRef.trim(),premiumPromise:body.premiumPromise,notesCipher:body.notes?await crypt.seal(body.notes,`${campaign}:${body.id}:assessment`):''});
    }
+   if(action==='save_product') {
+    const name=typeof body.name==='string'?body.name.trim():'', scope=typeof body.premiumScope==='string'?body.premiumScope.trim():'';
+    if(name.length<2 || name.length>100 || /[<>]/.test(name) || scope.length>300 || /[<>]/.test(scope) || !PRODUCT_STATUS.includes(body.status)) throw new Error('invalid');
+    if(body.productId!==undefined && body.productId!==null && (!/^[a-f0-9-]{36}$/.test(body.productId) || !Number.isInteger(body.revision) || body.revision<1)) throw new Error('invalid');
+    Object.assign(safe,{name,premiumScope:scope,status:body.status,productId:body.productId || null,revision:body.revision ?? 0});
+   }
+   if(action==='link_product') {
+    if(!/^[a-f0-9-]{36}$/.test(body.id || '') || !/^[a-f0-9-]{36}$/.test(body.productId || '') || !Number.isInteger(body.revision) || body.revision<0
+      || typeof body.premiumEntitled!=='boolean' || !PREMIUM_STATUS.includes(body.premiumStatus) || (body.premiumStatus==='granted' && !body.premiumEntitled)
+      || typeof body.premiumRef!=='string' || body.premiumRef.length>120 || /[<>]/.test(body.premiumRef)) throw new Error('invalid');
+    Object.assign(safe,{id:body.id,productId:body.productId,revision:body.revision,premiumEntitled:body.premiumEntitled,premiumStatus:body.premiumStatus,premiumRef:body.premiumRef.trim()});
+   }
    if(action==='list') {safe.groupId=body.groupId || null;if(safe.groupId && !/^[a-f0-9-]{36}$/.test(safe.groupId)) throw new Error('invalid');}
    if(action==='list') safe.offset=Number.isInteger(body.offset)?Math.max(0,Math.min(10000,body.offset)):0;
    if(action==='moderate') {
@@ -131,7 +151,7 @@ export function createHandler(env, fetcher=fetch, options={}) {
    }
    const result=await rpc(action,safe);
    if(action==='detail') {
-    return reply({id:result.id,email:result.emailCipher?await crypt.open(result.emailCipher,`${campaign}:email`):'',...decodeIdea(result.ideaCipher?await crypt.open(result.ideaCipher,`${campaign}:idea`):''),concepts:result.concepts,assessment:result.assessment?{...result.assessment,notes:result.assessment.notes_cipher?await crypt.open(result.assessment.notes_cipher,`${campaign}:${result.id}:assessment`):'',notes_cipher:undefined}:null});
+    return reply({id:result.id,email:result.emailCipher?await crypt.open(result.emailCipher,`${campaign}:email`):'',...decodeIdea(result.ideaCipher?await crypt.open(result.ideaCipher,`${campaign}:idea`):''),concepts:result.concepts,terms:result.terms,products:result.products,assessment:result.assessment?{...result.assessment,notes:result.assessment.notes_cipher?await crypt.open(result.assessment.notes_cipher,`${campaign}:${result.id}:assessment`):'',notes_cipher:undefined}:null});
    }
    return reply(result);
   } catch(err) {

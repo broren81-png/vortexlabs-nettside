@@ -7,7 +7,7 @@ import {createAdminAuth} from '../assets/challenge-auth.mjs';
 import {answers} from './challenge-fixtures.mjs';
 const config=JSON.parse(readFileSync('config/challenge.json','utf8'));
 const env={SUPABASE_URL:'https://test.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-service-key',CHALLENGE_AUTH_PUBLIC_KEY:'test-public-key',CHALLENGE_HMAC_KEY:'test-hmac-key-not-for-production',CHALLENGE_ENCRYPTION_KEY:Buffer.alloc(32,7).toString('base64'),CHALLENGE_ORIGIN:'https://vortexlabs.no',CHALLENGE_TURNSTILE_SECRET:'test-turnstile',CHALLENGE_RESEND_KEY:'test-resend',CHALLENGE_FROM:'test@example.com',CHALLENGE_CONTROLLER_EMAIL:'controller@example.com'};
-const input={action:'submit',campaign:config.id,email:'Person@example.com',idea:answers.idea,answers,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,country:'NO',locale:'en',adult:true,onePerson:true,rulesAccepted:true,marketing:false,website:'',turnstile:'one-time-token',rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion};
+const input={action:'submit',campaign:config.id,email:'Person@example.com',idea:answers.idea,answers,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,country:'NO',locale:'en',adult:true,onePerson:true,rulesAccepted:true,marketing:false,website:'',turnstile:'one-time-token',rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion,licenseAccepted:true,licenseVersion:config.licenseVersion};
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json'}});
 const fixture=(options={})=>{
  const calls=[];
@@ -111,7 +111,7 @@ test('optional concept choices are explicit, versioned, independent from marketi
  }
 });
 test('legacy campaigns still read/write their original idea format without retroactive optional consent',async()=>{
- const f=fixture({config:{formVersion:1}});assert.equal((await f.request({...input,answers:undefined,concepts:{heart:true,innovation:true}})).status,200);
+ const f=fixture({config:{formVersion:1,licenseVersion:undefined}});assert.equal((await f.request({...input,answers:undefined,concepts:{heart:true,innovation:true}})).status,200);
  const p=f.calls.find(x=>x.body.p_action==='submit').body.p;assert.deepEqual(p.concepts,{heart:false,innovation:false});
  assert.equal(await (await cipher(env.CHALLENGE_ENCRYPTION_KEY)).open(p.ideaCipher,`${config.id}:idea`),input.idea);
 });
@@ -122,4 +122,30 @@ test('assessment inputs are bounded, encrypted and require administrator authent
  const f=fixture();assert.equal((await f.request(body,{Authorization:bearer})).status,200);
  const p=f.calls.find(x=>x.body.p_action==='assess').body.p;assert.notEqual(p.actor,'attacker');assert.equal(p.notes,undefined);assert.equal(await (await cipher(env.CHALLENGE_ENCRYPTION_KEY)).open(p.notesCipher,`${config.id}:${body.id}:assessment`),body.notes);
  for(const patch of [{humanBenefit:6},{revision:-1},{groupId:'bad-id'},{heartStage:'winner'},{notes:'x'.repeat(1001)}]) assert.equal((await fixture().request({...body,...patch},{Authorization:bearer})).status,400);
+});
+test('idea licence is a separate, versioned and required answer; it is passed to storage but never preselected',async()=>{
+ const f=fixture();assert.equal((await f.request()).status,200);
+ const p=f.calls.find(x=>x.body.p_action==='submit').body.p;assert.equal(p.licenseAccepted,true);assert.equal(p.licenseVersion,config.licenseVersion);
+ for(const patch of [{licenseAccepted:false},{licenseAccepted:undefined},{licenseAccepted:'yes'},{licenseVersion:'old'},{licenseVersion:undefined}]) {
+  const bad=fixture();assert.equal((await bad.request({...input,...patch})).status,400);assert.equal(bad.calls.some(x=>x.body.p_action==='submit'),false);
+ }
+ const optional=fixture({config:{licenseMode:'optional'}});assert.equal((await optional.request({...input,licenseAccepted:false})).status,200);
+ assert.equal(optional.calls.find(x=>x.body.p_action==='submit').body.p.licenseAccepted,false);
+ for(const [l,path] of Object.entries(config.paths)) {
+  const html=readFileSync('docs'+path+'/index.html','utf8');
+  assert.ok(html.includes('name="licenseAccepted" required'),l);assert.ok(!html.includes('name="licenseAccepted" checked'),l);
+  assert.ok(html.includes('name="adult" required'),l);assert.ok(html.includes('id="faq"'),l);
+ }
+});
+test('product registry and creator links are admin-only, bounded and cannot grant premium without entitlement',async()=>{
+ const bearer='Bearer h.'+Buffer.from(JSON.stringify({sub:'00000000-0000-0000-0000-000000000002',aal:'aal2',session_id:'00000000-0000-0000-0000-000000000003',exp:Math.floor(Date.now()/1000)+60})).toString('base64url')+'.s';
+ const product={action:'save_product',campaign:config.id,name:'Example product',status:'planned',premiumScope:'All regular premium features'};
+ assert.equal((await fixture().request(product)).status,403);
+ const f=fixture();assert.equal((await f.request({...product,actor:'attacker'},{Authorization:bearer})).status,200);
+ const p=f.calls.find(x=>x.body.p_action==='save_product').body.p;assert.notEqual(p.actor,'attacker');assert.equal(p.productId,null);
+ for(const patch of [{name:'x'},{name:'<b>bad</b>'},{status:'sold'},{premiumScope:'x'.repeat(301)},{productId:'bad'},{productId:'00000000-0000-0000-0000-000000000009',revision:0}]) assert.equal((await fixture().request({...product,...patch},{Authorization:bearer})).status,400);
+ const link={action:'link_product',campaign:config.id,id:'00000000-0000-0000-0000-000000000001',productId:'00000000-0000-0000-0000-000000000009',revision:0,premiumEntitled:true,premiumStatus:'pending',premiumRef:''};
+ assert.equal((await fixture().request(link)).status,403);
+ assert.equal((await fixture().request(link,{Authorization:bearer})).status,200);
+ for(const patch of [{premiumEntitled:false,premiumStatus:'granted'},{premiumStatus:'active'},{revision:-1},{productId:'nope'},{premiumRef:'x'.repeat(121)}]) assert.equal((await fixture().request({...link,...patch},{Authorization:bearer})).status,400);
 });

@@ -49,7 +49,7 @@ test('isolated PostgreSQL: permissions, concurrent cap, duplicates, deadline, mo
  });
  await db.exec('set role service_role');
  const newEntry=async(i,extra={})=>{
-  const token=sha(`token-${i}`),p={emailKey:sha(`email-${i}`),emailCipher:'encrypted',ideaCipher:'encrypted',tokenCipher:'encrypted',country:'NO',locale:'nb',adult:true,onePerson:true,marketing:false,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion,tokenHash:token,turnstileHash:sha(`captcha-${i}`),...extra};
+  const token=sha(`token-${i}`),p={emailKey:sha(`email-${i}`),emailCipher:'encrypted',ideaCipher:'encrypted',tokenCipher:'encrypted',country:'NO',locale:'nb',adult:true,onePerson:true,licenseAccepted:true,licenseVersion:config.licenseVersion,marketing:false,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion,tokenHash:token,turnstileHash:sha(`captcha-${i}`),...extra};
   const r=await rpc('submit',p);return {...r,tokenHash:token};
  };
  const moderate=(id,extra={})=>rpc('moderate',{...admin,id,decision:'approved',category:'other',reason:'Eligibility reviewed',eligibilityChecked:true,...extra});
@@ -118,7 +118,7 @@ test('isolated PostgreSQL: permissions, concurrent cap, duplicates, deadline, mo
   await db.exec('reset role');
   await db.query('insert into vortex_challenge_private.campaigns(id,config,opened) values($1,$2,true)',['parallel-submit',configTest]);
   await db.exec('set role service_role');
-  const p={campaign:'parallel-submit',emailKey:sha('one-person'),emailCipher:'encrypted',ideaCipher:'encrypted',tokenCipher:'encrypted',country:'NO',locale:'nb',adult:true,onePerson:true,marketing:false,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion};
+  const p={campaign:'parallel-submit',emailKey:sha('one-person'),emailCipher:'encrypted',ideaCipher:'encrypted',tokenCipher:'encrypted',country:'NO',locale:'nb',adult:true,onePerson:true,licenseAccepted:true,licenseVersion:config.licenseVersion,marketing:false,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion};
   const results=await Promise.all(Array.from({length:20},(_,i)=>concurrent('submit',{...p,turnstileHash:sha(`parallel-captcha-${i}`),tokenHash:sha(`parallel-token-${i}`)})));
   assert.equal(results.filter(x=>x.created).length,1);assert.equal((await rpc('status',{campaign:'parallel-submit'})).count,0);
   const replays=await Promise.allSettled(Array.from({length:12},(_,i)=>concurrent('submit',{...p,emailKey:sha(`different-${i}`),turnstileHash:sha('one-replayed-token'),tokenHash:sha(`replay-token-${i}`)})));
@@ -171,7 +171,7 @@ test('isolated PostgreSQL: permissions, concurrent cap, duplicates, deadline, mo
    const r=await handler(new Request(env.CHALLENGE_ORIGIN,{method:'POST',headers:{Origin:env.CHALLENGE_ORIGIN,'Content-Type':'application/json','x-real-ip':'192.0.2.10',...(isAdmin?{Authorization:bearer}:{})},body:JSON.stringify({action,campaign:httpCampaign,...p})}));
    const b=await r.json();assert.equal(r.status,200,JSON.stringify(b));return b;
   };
-  assert.deepEqual(await call('submit',{email:'synthetic@example.com',idea:answers.idea,answers,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,locale:'en',country:'NO',adult:true,onePerson:true,rulesAccepted:true,marketing:true,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion,turnstile:'test-real-db-token'}),{ok:true,message:'check_email'});
+  assert.deepEqual(await call('submit',{email:'synthetic@example.com',idea:answers.idea,answers,concepts:{heart:false,innovation:false},conceptsVersion:config.conceptsVersion,locale:'en',country:'NO',adult:true,onePerson:true,licenseAccepted:true,licenseVersion:config.licenseVersion,rulesAccepted:true,marketing:true,rulesVersion:config.rulesVersion,privacyVersion:config.privacyVersion,marketingVersion:config.marketingVersion,turnstile:'test-real-db-token'}),{ok:true,message:'check_email'});
   const e=(await db.query('select * from vortex_challenge_private.entries where campaign=$1',[httpCampaign])).rows[0];
   assert.equal(e.mail_sent_at,null);assert.equal(e.email_cipher.includes('synthetic'),false);
   mailFailure=false;assert.equal((await call('retry_mail',{},true)).sent,1);
@@ -215,6 +215,47 @@ test('isolated PostgreSQL: permissions, concurrent cap, duplicates, deadline, mo
   await assert.rejects(rpc('assess',{...review,revision:4}),/consent_required/);
   const otherGroup=await rpc('create_group',{...admin,campaign,label:'Another campaign group'});
   await assert.rejects(rpc('assess',{...review,id:second.id,revision:1,groupId:otherGroup.id,humanBenefit:null,commercialPotential:null,heartStage:'none'}),/foreign key/);
+ });
+ await t.test('idea licence is stored with version and time; products link several creators; premium entitlement survives purge',async()=>{
+  const lc='licence-test';
+  await db.exec('reset role');await db.query('insert into vortex_challenge_private.campaigns(id,config,opened) values($1,$2,true)',[lc,configTest]);await db.exec('set role service_role');
+  await assert.rejects(newEntry(4000,{campaign:lc,licenseAccepted:false}),/invalid/);
+  await assert.rejects(newEntry(4001,{campaign:lc,licenseVersion:'old'}),/invalid/);
+  const a=await newEntry(4002,{campaign:lc}),b=await newEntry(4003,{campaign:lc}),other=await newEntry(4004,{campaign:lc});
+  for(const e of [a,b,other]) {await rpc('verify',{campaign:lc,tokenHash:e.tokenHash});await rpc('moderate',{...admin,campaign:lc,id:e.id,decision:'approved',category:'other',reason:'Eligibility checked separately',eligibilityChecked:true});}
+  const stored=(await db.query('select license_accepted,license_version,terms_accepted_at from vortex_challenge_private.entries where id=$1',[a.id])).rows[0];
+  assert.equal(stored.license_accepted,true);assert.equal(stored.license_version,config.licenseVersion);assert.ok(stored.terms_accepted_at);
+  const detail=await rpc('detail',{...admin,campaign:lc,id:a.id});assert.equal(detail.terms.licenseAccepted,true);assert.equal(detail.terms.licenseVersion,config.licenseVersion);
+  // Commercial assessment allowed under the licence even without the optional Innovation contact choice.
+  await rpc('assess',{...admin,campaign:lc,id:a.id,revision:0,groupId:null,humanBenefit:null,commercialPotential:4,feasibility:3,notesCipher:'',heartStage:'none',innovationStage:'none',agreementRef:'',premiumPromise:false});
+  await assert.rejects(rpc('assess',{...admin,campaign:lc,id:b.id,revision:0,groupId:null,humanBenefit:null,commercialPotential:null,feasibility:null,notesCipher:'',heartStage:'none',innovationStage:'contacted',agreementRef:'',premiumPromise:false}),/consent_required/);
+  await assert.rejects(rpc('save_product',{...admin,aal:'aal1',campaign:lc,name:'Shared product',status:'planned',premiumScope:''}),/forbidden/);
+  const prod=await rpc('save_product',{...admin,campaign:lc,name:'Shared product',status:'in_development',premiumScope:'All regular premium features',productId:null,revision:0});
+  await assert.rejects(rpc('save_product',{...admin,campaign:lc,name:'Shared product',status:'planned',premiumScope:'',productId:null,revision:0}),/already_exists/);
+  const link={...admin,campaign:lc,productId:prod.id,revision:0,premiumEntitled:true,premiumStatus:'pending',premiumRef:''};
+  await rpc('link_product',{...link,id:a.id});await rpc('link_product',{...link,id:b.id});
+  await assert.rejects(rpc('link_product',{...link,id:a.id}),/conflict/);
+  await assert.rejects(rpc('link_product',{...link,id:a.id,revision:1,premiumEntitled:false,premiumStatus:'granted'}),/invalid/);
+  await rpc('link_product',{...link,id:a.id,revision:1,premiumStatus:'granted',premiumRef:'access-ref-1'});
+  const list=(await rpc('products',{...admin,campaign:lc})).products;assert.equal(list.length,1);assert.equal(list[0].creators,2);assert.equal(list[0].premiumGranted,1);
+  assert.equal((await rpc('status',{campaign:lc})).count,3);
+  // Without licence (legacy row) selection needs a registered separate agreement.
+  await db.exec('reset role');await db.query('update vortex_challenge_private.entries set license_accepted=false where id=$1',[other.id]);await db.exec('set role service_role');
+  await assert.rejects(rpc('link_product',{...link,id:other.id}),/consent_required/);
+  // Retention purge keeps contact and idea only for active premium entitlements.
+  await db.exec('reset role');await db.query("update vortex_challenge_private.campaigns set closed_at=clock_timestamp(),closed_reason='deadline' where id=$1",[lc]);await db.exec('set role service_role');
+  await rpc('prepare_draw',{...admin,campaign:lc,reviewComplete:true,seed:sha('licence-seed')});await rpc('reveal_draw',{...admin,campaign:lc});
+  // Retention set to 0 days for this test campaign only, so the purge is due immediately.
+  await db.exec('reset role');await db.query("update vortex_challenge_private.campaigns set config=jsonb_set(config,'{retention,afterDrawDays}','0'::jsonb) where id=$1",[lc]);await db.exec('set role service_role');
+  await rpc('purge',{...admin,campaign:lc});
+  const rows=Object.fromEntries((await db.query('select id,email_cipher,idea_cipher,token_cipher from vortex_challenge_private.entries where campaign=$1',[lc])).rows.map(r=>[r.id,r]));
+  assert.equal(rows[a.id].email_cipher,'encrypted');assert.equal(rows[a.id].idea_cipher,'encrypted');assert.equal(rows[a.id].token_cipher,'');
+  assert.equal(rows[b.id].email_cipher,'encrypted');assert.equal(rows[other.id].email_cipher,'');assert.equal(rows[other.id].idea_cipher,'');
+  // Discontinuing the product ends every active entitlement.
+  const current=(await rpc('products',{...admin,campaign:lc})).products[0];
+  await rpc('save_product',{...admin,campaign:lc,name:'Shared product',status:'discontinued',premiumScope:'',productId:prod.id,revision:current.revision});
+  const ended=(await db.query('select premium_status from vortex_challenge_private.commercial_links where campaign=$1',[lc])).rows.map(r=>r.premium_status);
+  assert.deepEqual(ended,['ended','ended']);
  });
  await t.test('admin creates an isolated closed campaign, reviews copy and exports; cannot reopen or modify a running campaign',async()=>{
   const draft=draftCampaign(configTest,{id:'next-challenge',name:'Next Challenge',target:1000,closesAt:'2027-12-31T23:59:59+01:00'});

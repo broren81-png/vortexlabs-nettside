@@ -7,8 +7,8 @@
   "launchApproved": false,
   "allowedCountries": [],
   "minimumAge": 18,
-  "rulesVersion": "draft-v2-2026-11-28",
-  "privacyVersion": "draft-v2-2026-11-28",
+  "rulesVersion": "draft-v3-2026-11-29",
+  "privacyVersion": "draft-v3-2026-11-29",
   "marketingVersion": "draft-2026-11-28",
   "endpoint": "",
   "turnstileSiteKey": "",
@@ -38,5 +38,7 @@
     "rateLimitHours": 25
   },
   "formVersion": 2,
-  "conceptsVersion": "draft-concepts-2026-11-28"
+  "conceptsVersion": "draft-concepts-v2-2026-11-29",
+  "licenseVersion": "draft-license-v1-2026-11-29",
+  "licenseMode": "required"
 }

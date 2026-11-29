@@ -16,9 +16,17 @@ The existing localized challenge pages explain three independent opportunities:
 * **Heart Project**: Vortex Labs may voluntarily develop an additional app
   without development charges for human benefit. No additional prize is guaranteed.
   Scope, timing and external costs require agreement before work starts.
-* **Innovation**: optional consideration for commercial collaboration under a
-  separate agreement. If the relevant app is realized and offered, its creator
-  receives free premium access while that app is offered.
+* **Innovation** (terms v3, 2026-11-29): every entrant grants Vortex Labs a
+  non-exclusive, royalty-free licence to develop and commercialise the submitted
+  idea (separate, versioned, required checkbox `licenseAccepted`; `licenseMode`
+  can be set to `optional` if legal review requires it). The entrant keeps the
+  right to use the idea. If Vortex Labs offers a product based on the idea, each
+  original creator gets free access to all regular premium features while the
+  product is offered. Ownership stake, commission or royalty to the creator only
+  under a separate agreement. The optional Innovation checkbox is now consent to
+  be contacted, not a condition for commercial use. Products and creator links
+  are registered in `products` / `commercial_links` (admin: save_product,
+  link_product, products). The main winner's prize app is never registered there.
 
 The required brand phrases are present on all three languages. The current
 campaign uses the exact 500-ideas phrase; future drafts adapt its target number.

@@ -36,6 +36,9 @@ create table vortex_challenge_private.entries (
  marketing_withdrawn_at timestamptz,
  concepts jsonb not null default '{"heart":false,"innovation":false}',
  concepts_version text,
+ -- Separate, versioned acceptance of the non-exclusive commercial idea licence (Vortex Innovation).
+ license_accepted boolean not null default false, license_version text,
+ terms_accepted_at timestamptz,
  created_at timestamptz not null default clock_timestamp(),
  token_hash text not null unique check(length(token_hash)=64),
  token_expires timestamptz not null,
@@ -88,6 +91,31 @@ create table vortex_challenge_private.assessments (
  check((heart_stage <> 'agreed' and innovation_stage <> 'agreed') or length(agreement_ref)>=3),
  check(innovation_stage <> 'agreed' or premium_promise)
 );
+-- Vortex Innovation: products Vortex Labs develops from licensed ideas. Several
+-- similar ideas from different participants can be linked to the same product;
+-- each original creator gets an individual premium-access entitlement record.
+create table vortex_challenge_private.products (
+ id uuid primary key default gen_random_uuid(), campaign text not null references vortex_challenge_private.campaigns(id),
+ name text not null check(length(name) between 2 and 100),
+ status text not null default 'planned' check(status in ('planned','in_development','offered','discontinued')),
+ premium_scope text not null default '' check(length(premium_scope)<=300),
+ revision integer not null default 1, updated_at timestamptz not null default clock_timestamp(), updated_by uuid not null,
+ unique(campaign,id), unique(campaign,name)
+);
+create table vortex_challenge_private.commercial_links (
+ campaign text not null, entry_id uuid not null, product_id uuid not null,
+ basis text not null check(basis in ('license','agreement')),
+ premium_entitled boolean not null default true,
+ premium_status text not null default 'pending' check(premium_status in ('pending','granted','revoked','ended')),
+ premium_ref text not null default '' check(length(premium_ref)<=120),
+ revision integer not null default 1, updated_at timestamptz not null default clock_timestamp(), updated_by uuid not null,
+ primary key(campaign,entry_id,product_id),
+ foreign key(campaign,entry_id) references vortex_challenge_private.entries(campaign,id),
+ foreign key(campaign,product_id) references vortex_challenge_private.products(campaign,id),
+ check(premium_status <> 'granted' or premium_entitled)
+);
+alter table vortex_challenge_private.products enable row level security;
+alter table vortex_challenge_private.commercial_links enable row level security;
 alter table vortex_challenge_private.idea_groups enable row level security;
 alter table vortex_challenge_private.assessments enable row level security;
 
@@ -142,6 +170,7 @@ declare
  d vortex_challenge_private.draws; n integer; t timestamptz; deadline timestamptz;
  uid uuid; sid uuid; eid uuid; result jsonb; ids uuid[]; seed text;
  b text; hits integer; cap integer; flag boolean; assessment vortex_challenge_private.assessments;
+ prod vortex_challenge_private.products; link vortex_challenge_private.commercial_links;
 begin
  if current_user <> 'service_role' then raise exception 'forbidden'; end if;
  if p_action='rate' then
@@ -179,16 +208,21 @@ begin
    if not (c.config->'allowedCountries' ? (p->>'country')) or p->>'rulesVersion'<>c.config->>'rulesVersion'
      or p->>'privacyVersion'<>c.config->>'privacyVersion' or p->>'marketingVersion'<>c.config->>'marketingVersion'
      or p->>'adult'<>'true' or p->>'onePerson'<>'true' then raise exception 'invalid'; end if;
+   -- Campaigns with a licence version require an explicit, separately versioned answer.
+   if c.config ? 'licenseVersion' then
+     if p->>'licenseVersion' is distinct from c.config->>'licenseVersion' or jsonb_typeof(p->'licenseAccepted') is distinct from 'boolean'
+       or (coalesce(c.config->>'licenseMode','required')='required' and p->>'licenseAccepted'<>'true') then raise exception 'invalid'; end if;
+   end if;
    insert into vortex_challenge_private.used_tokens values(p->>'turnstileHash',t+interval '10 minutes') on conflict do nothing;
    if not found then raise exception 'captcha_replay'; end if;
    -- Generic duplicate result never reveals whether an email has entered.
    insert into vortex_challenge_private.entries(campaign,email_key,email_cipher,idea_cipher,token_cipher,country,locale,created_at,
-     rules_version,privacy_version,marketing_version,marketing,concepts,concepts_version,token_hash,token_expires)
+     rules_version,privacy_version,marketing_version,marketing,concepts,concepts_version,license_accepted,license_version,terms_accepted_at,token_hash,token_expires)
    values(c.id,p->>'emailKey',p->>'emailCipher',p->>'ideaCipher',p->>'tokenCipher',p->>'country',p->>'locale',t,
-     p->>'rulesVersion',p->>'privacyVersion',p->>'marketingVersion',(p->>'marketing')::boolean,coalesce(p->'concepts','{"heart":false,"innovation":false}'::jsonb),p->>'conceptsVersion',p->>'tokenHash',
+     p->>'rulesVersion',p->>'privacyVersion',p->>'marketingVersion',(p->>'marketing')::boolean,coalesce(p->'concepts','{"heart":false,"innovation":false}'::jsonb),p->>'conceptsVersion',coalesce((p->>'licenseAccepted')::boolean,false),p->>'licenseVersion',t,p->>'tokenHash',
      least(t+interval '48 hours',deadline)) on conflict(campaign,email_key) do nothing returning id into eid;
    if eid is not null then
-     perform vortex_challenge_private.log_event(c.id,null,'submitted',eid,jsonb_build_object('rulesVersion',p->>'rulesVersion','privacyVersion',p->>'privacyVersion','marketingVersion',p->>'marketingVersion','marketing',(p->>'marketing')::boolean,'concepts',p->'concepts','conceptsVersion',p->>'conceptsVersion'));
+     perform vortex_challenge_private.log_event(c.id,null,'submitted',eid,jsonb_build_object('rulesVersion',p->>'rulesVersion','privacyVersion',p->>'privacyVersion','marketingVersion',p->>'marketingVersion','marketing',(p->>'marketing')::boolean,'concepts',p->'concepts','conceptsVersion',p->>'conceptsVersion','licenseAccepted',coalesce((p->>'licenseAccepted')::boolean,false),'licenseVersion',p->>'licenseVersion','acceptedAt',t));
    end if;
    return jsonb_build_object('created',eid is not null,'id',eid);
  end if;
@@ -254,7 +288,9 @@ begin
    select * into e from vortex_challenge_private.entries where campaign=c.id and id=(p->>'id')::uuid;
    if not found or e.status in ('withdrawn','rejected') or e.verified_at is null then raise exception 'invalid'; end if;
    if ((p->>'humanBenefit' is not null or p->>'heartStage'<>'none') and e.concepts->>'heart'<>'true')
-      or ((p->>'commercialPotential' is not null or p->>'innovationStage'<>'none' or p->>'premiumPromise'='true') and e.concepts->>'innovation'<>'true') then raise exception 'consent_required'; end if;
+      or ((p->>'innovationStage'<>'none' or p->>'premiumPromise'='true') and e.concepts->>'innovation'<>'true')
+      -- Commercial assessment is allowed under the accepted idea licence or the optional Innovation choice.
+      or (p->>'commercialPotential' is not null and e.concepts->>'innovation'<>'true' and not e.license_accepted) then raise exception 'consent_required'; end if;
    if (p->>'heartStage'='agreed' or p->>'innovationStage'='agreed') and length(trim(p->>'agreementRef'))<3 then raise exception 'agreement_required'; end if;
    if p->>'innovationStage'='agreed' and p->>'premiumPromise'<>'true' then raise exception 'agreement_required'; end if;
    if (p->>'heartStage' in ('contacted','agreed') or p->>'innovationStage' in ('contacted','agreed')) and e.status<>'approved' then raise exception 'closed_or_ineligible'; end if;
@@ -265,6 +301,48 @@ begin
    on conflict(campaign,entry_id) do update set group_id=excluded.group_id,human_benefit=excluded.human_benefit,commercial_potential=excluded.commercial_potential,feasibility=excluded.feasibility,notes_cipher=excluded.notes_cipher,heart_stage=excluded.heart_stage,innovation_stage=excluded.innovation_stage,agreement_ref=excluded.agreement_ref,premium_promise=excluded.premium_promise,revision=vortex_challenge_private.assessments.revision+1,updated_at=t,updated_by=uid;
    perform vortex_challenge_private.log_event(c.id,uid,'assess',e.id,jsonb_build_object('revision',coalesce(assessment.revision,0)+1,'groupId',p->>'groupId','humanBenefit',p->'humanBenefit','commercialPotential',p->'commercialPotential','feasibility',p->'feasibility','heartStage',p->>'heartStage','innovationStage',p->>'innovationStage','premiumPromise',p->'premiumPromise'));
    return jsonb_build_object('ok',true,'revision',coalesce(assessment.revision,0)+1);
+ elsif p_action='products' then
+   select coalesce(jsonb_agg(jsonb_build_object('id',pr.id,'name',pr.name,'status',pr.status,'premiumScope',pr.premium_scope,'revision',pr.revision,
+     'creators',(select count(*) from vortex_challenge_private.commercial_links l where l.campaign=c.id and l.product_id=pr.id),
+     'premiumGranted',(select count(*) from vortex_challenge_private.commercial_links l where l.campaign=c.id and l.product_id=pr.id and l.premium_status='granted')) order by pr.name),'[]')
+     into result from vortex_challenge_private.products pr where pr.campaign=c.id;
+   return jsonb_build_object('products',result);
+ elsif p_action='save_product' then
+   if length(trim(p->>'name')) not between 2 and 100 or p->>'status' not in ('planned','in_development','offered','discontinued') or length(coalesce(p->>'premiumScope',''))>300 then raise exception 'invalid'; end if;
+   if p->>'productId' is null then
+     insert into vortex_challenge_private.products(campaign,name,status,premium_scope,updated_by) values(c.id,trim(p->>'name'),p->>'status',coalesce(p->>'premiumScope',''),uid)
+     on conflict(campaign,name) do nothing returning id into eid;
+     if eid is null then raise exception 'already_exists'; end if;
+   else
+     select * into prod from vortex_challenge_private.products where campaign=c.id and id=(p->>'productId')::uuid for update;
+     if not found then raise exception 'invalid'; end if;
+     if prod.revision<>(p->>'revision')::int then raise exception 'conflict'; end if;
+     update vortex_challenge_private.products set name=trim(p->>'name'),status=p->>'status',premium_scope=coalesce(p->>'premiumScope',''),revision=revision+1,updated_at=t,updated_by=uid where id=prod.id;
+     eid := prod.id;
+     -- A discontinued product ends every still-active premium entitlement.
+     if p->>'status'='discontinued' then
+       update vortex_challenge_private.commercial_links set premium_status='ended',revision=revision+1,updated_at=t,updated_by=uid where campaign=c.id and product_id=prod.id and premium_status in ('pending','granted');
+     end if;
+   end if;
+   perform vortex_challenge_private.log_event(c.id,uid,'product_saved',eid,jsonb_build_object('name',trim(p->>'name'),'status',p->>'status'));
+   return jsonb_build_object('id',eid);
+ elsif p_action='link_product' then
+   select * into e from vortex_challenge_private.entries where campaign=c.id and id=(p->>'id')::uuid for update;
+   if not found or e.verified_at is null or e.status in ('withdrawn','rejected') then raise exception 'invalid'; end if;
+   select * into prod from vortex_challenge_private.products where campaign=c.id and id=(p->>'productId')::uuid;
+   if not found then raise exception 'invalid'; end if;
+   if p->>'premiumStatus' not in ('pending','granted','revoked','ended') or jsonb_typeof(p->'premiumEntitled') is distinct from 'boolean'
+      or length(coalesce(p->>'premiumRef',''))>120 or (p->>'premiumStatus'='granted' and p->>'premiumEntitled'<>'true') then raise exception 'invalid'; end if;
+   -- Commercial selection needs the participant's versioned licence or a separately registered agreement.
+   select * into assessment from vortex_challenge_private.assessments where campaign=c.id and entry_id=e.id;
+   if not e.license_accepted and coalesce(assessment.innovation_stage,'none')<>'agreed' then raise exception 'consent_required'; end if;
+   select * into link from vortex_challenge_private.commercial_links where campaign=c.id and entry_id=e.id and product_id=prod.id for update;
+   if coalesce(link.revision,0)<>(p->>'revision')::int then raise exception 'conflict'; end if;
+   insert into vortex_challenge_private.commercial_links(campaign,entry_id,product_id,basis,premium_entitled,premium_status,premium_ref,updated_by)
+   values(c.id,e.id,prod.id,case when e.license_accepted then 'license' else 'agreement' end,(p->>'premiumEntitled')::boolean,p->>'premiumStatus',coalesce(trim(p->>'premiumRef'),''),uid)
+   on conflict(campaign,entry_id,product_id) do update set premium_entitled=excluded.premium_entitled,premium_status=excluded.premium_status,premium_ref=excluded.premium_ref,revision=vortex_challenge_private.commercial_links.revision+1,updated_at=t,updated_by=uid;
+   perform vortex_challenge_private.log_event(c.id,uid,'product_linked',e.id,jsonb_build_object('productId',prod.id,'premiumEntitled',p->'premiumEntitled','premiumStatus',p->>'premiumStatus','revision',coalesce(link.revision,0)+1));
+   return jsonb_build_object('ok',true,'revision',coalesce(link.revision,0)+1);
  elsif p_action='maintenance' then
    delete from vortex_challenge_private.entries where campaign=c.id and verified_at is null and token_expires<t;
    get diagnostics hits = row_count;
@@ -281,7 +359,8 @@ begin
    return jsonb_build_object('entries',result);
  elsif p_action='list' then
    select coalesce(jsonb_agg(to_jsonb(x)),'[]') into result from (
-     select id,country,locale,created_at,verified_at,status,category,moderated_at,marketing
+     select id,country,locale,created_at,verified_at,status,category,moderated_at,marketing,license_accepted,license_version,
+      (select count(*) from vortex_challenge_private.commercial_links l where l.campaign=c.id and l.entry_id=ent.id) as product_links
      from vortex_challenge_private.entries ent where campaign=c.id and (p->>'groupId' is null or exists(select 1 from vortex_challenge_private.assessments a where a.campaign=c.id and a.entry_id=ent.id and a.group_id=(p->>'groupId')::uuid)) order by created_at,id limit 50 offset greatest(0,least(10000,coalesce((p->>'offset')::int,0)))
    ) x;
    perform vortex_challenge_private.log_event(c.id,uid,'list',null,jsonb_build_object('offset',p->>'offset'));
@@ -290,7 +369,9 @@ begin
    select * into e from vortex_challenge_private.entries where id=(p->>'id')::uuid and campaign=c.id;
    if not found then raise exception 'missing'; end if;
    perform vortex_challenge_private.log_event(c.id,uid,'read',e.id);
-   return jsonb_build_object('id',e.id,'emailCipher',e.email_cipher,'ideaCipher',e.idea_cipher,'concepts',e.concepts,'assessment',(select to_jsonb(a) from vortex_challenge_private.assessments a where a.campaign=c.id and a.entry_id=e.id));
+   return jsonb_build_object('id',e.id,'emailCipher',e.email_cipher,'ideaCipher',e.idea_cipher,'concepts',e.concepts,'assessment',(select to_jsonb(a) from vortex_challenge_private.assessments a where a.campaign=c.id and a.entry_id=e.id),
+     'terms',jsonb_build_object('rulesVersion',e.rules_version,'privacyVersion',e.privacy_version,'marketingVersion',e.marketing_version,'marketing',e.marketing,'conceptsVersion',e.concepts_version,'licenseAccepted',e.license_accepted,'licenseVersion',e.license_version,'acceptedAt',coalesce(e.terms_accepted_at,e.created_at)),
+     'products',(select coalesce(jsonb_agg(jsonb_build_object('productId',l.product_id,'product',pr.name,'productStatus',pr.status,'basis',l.basis,'premiumEntitled',l.premium_entitled,'premiumStatus',l.premium_status,'premiumRef',l.premium_ref,'revision',l.revision)),'[]') from vortex_challenge_private.commercial_links l join vortex_challenge_private.products pr on pr.campaign=l.campaign and pr.id=l.product_id where l.campaign=c.id and l.entry_id=e.id));
  elsif p_action='moderate' then
    if exists(select 1 from vortex_challenge_private.draws where campaign=c.id) then raise exception 'frozen'; end if;
    select * into e from vortex_challenge_private.entries where id=(p->>'id')::uuid and campaign=c.id for update;
@@ -336,9 +417,15 @@ begin
  elsif p_action='draw_record' then null;
  elsif p_action='purge' then
    if not exists(select 1 from vortex_challenge_private.draws where campaign=c.id and revealed_at is not null and revealed_at<t-make_interval(days=>(c.config->'retention'->>'afterDrawDays')::int)) then raise exception 'retention_not_due'; end if;
+   -- Creators with a pending or granted premium entitlement keep email and idea:
+   -- needed to deliver the access and to document the idea's origin (separate basis).
    update vortex_challenge_private.entries set email_cipher='',idea_cipher='',token_cipher='',marketing=false,
      email_key=encode(sha256(convert_to(gen_random_uuid()::text,'UTF8')),'hex'),
-     token_hash=encode(sha256(convert_to(gen_random_uuid()::text,'UTF8')),'hex') where campaign=c.id;
+     token_hash=encode(sha256(convert_to(gen_random_uuid()::text,'UTF8')),'hex') where campaign=c.id
+     and not exists(select 1 from vortex_challenge_private.commercial_links l where l.campaign=c.id and l.entry_id=entries.id and l.premium_entitled and l.premium_status in ('pending','granted'));
+   update vortex_challenge_private.entries set token_cipher='',marketing=false,
+     token_hash=encode(sha256(convert_to(gen_random_uuid()::text,'UTF8')),'hex') where campaign=c.id
+     and exists(select 1 from vortex_challenge_private.commercial_links l where l.campaign=c.id and l.entry_id=entries.id and l.premium_entitled and l.premium_status in ('pending','granted'));
    delete from vortex_challenge_private.assessments where campaign=c.id;
    delete from vortex_challenge_private.idea_groups where campaign=c.id;
    delete from vortex_challenge_private.rate_limits where expires_at<t;

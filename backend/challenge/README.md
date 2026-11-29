@@ -127,9 +127,12 @@ administrator cannot submit a winner or limit the snapshot to a category.
 
 Marketing is a separate, unchecked checkbox; versions, choice and timestamps
 are preserved in the record/audit. Marketing withdrawal works via the personal
-link without affecting the draw. No newsletter integration or commercial idea
-use is enabled. Publishing a winner's identity, filming development or using an
-idea commercially requires a separate agreement.
+link without affecting the draw. No newsletter integration is enabled. Commercial
+idea use follows the versioned idea licence (`licenseVersion`, `licenseAccepted`,
+`terms_accepted_at`); premium access for original creators is tracked in
+`commercial_links`. Creators with a pending or granted premium entitlement keep
+email and idea after the retention purge. Publishing a winner's identity or
+filming development requires a separate agreement.
 
 Before freezing the list, an entrant may withdraw and erase email/idea/token
 ciphertext. After freezing, rights requests go to the controller for individual
