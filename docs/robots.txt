@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://vortexlabs.no/sitemap.xml
